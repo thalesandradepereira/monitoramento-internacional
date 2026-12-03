@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-BX+9jRCxiC3FQQv2Z8agssI9'; script-src 'nonce-BX+9jRCxiC3FQQv2Z8agssI9'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="BX+9jRCxiC3FQQv2Z8agssI9">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">03/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="BX+9jRCxiC3FQQv2Z8agssI9">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Agência FAPESP","pais":"Brasil","titulo":"Parceria entre USP e universidade de Macau estuda resistência de fungos no espaço","resumo":"Uma nova pesquisa desenvolvida em conjunto pela USP e pela universidade de Macau investiga a resistência de fungos em ambiente espacial. O estudo científico traz importantes avanços para a compreensão de micro-organismos fora da Terra. A iniciativa destaca a colaboração internacional no avanço da ciência brasileira.","link":"https://agencia.fapesp.br/parceria-entre-usp-e-universidade-de-macau-estuda-resistencia-de-fungos-no-espaco/59733","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Guardian","pais":"Estados Unidos","titulo":"Legisladores dos EUA dizem que principal advogado da Nvidia contradisse Huang em depoimento","resumo":"Durante um depoimento a portas fechadas, o principal advogado da Nvidia entrou em contradição com declarações anteriores do CEO Jensen Huang. A divergência gerou atenção e questionamentos entre os legisladores norte-americanos. O episódio aumenta a pressão regulatória e o escrutínio político sobre as práticas da empresa de tecnologia nos Estados Unidos.","link":"https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang","categoria":"POLÍTICA TECH","lang":"pt"},{"fonte":"Conflits : Revue de Géopolitique","pais":"França","titulo":"As eleições de meio de mandato podem atrapalhar o boom da inteligência artificial?","resumo":"Este artigo analisa o impacto político potencial das eleições de meio de mandato sobre o desenvolvimento e o financiamento contínuo da inteligência artificial. Especialistas debatem se mudanças regulatórias ou cortes de orçamento governamental podem desacelerar o ritmo frenético de inovação tecnológica observado nos últimos anos. A discussão é crucial para investidores e empresas que dependem de um ambiente regulatório estável para continuar expandindo suas pesquisas e aplicações práticas em IA.","link":"https://www.revueconflits.com/les-elections-de-mi-mandat-peuvent-elles-faire-derailler-le-boom-de-lia/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"BRIDGE（ブリッジ）","pais":"Inglaterra","titulo":"Riverlane, empresa de correção de erros em computadores quânticos, capta 140 milhões de dólares em rodada série D","resumo":"A startup britânica Riverlane garantiu um expressivo financiamento na série D para avançar no desenvolvimento de tecnologias críticas de correção de erros em computadores quânticos. Esse aporte financeiro consolida a posição do Reino Unido na vanguarda da pesquisa quântica global. A inovação promete acelerar a transição de sistemas quânticos experimentais para plataformas comerciais altamente confiáveis e escaláveis.","link":"https://thebridge.jp/2026/12/riverlane-series-d","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"El Periódico","pais":"Espanha","titulo":"MHART Iberica entra no DFactory Barcelona focada em automação e tecnologia para intralogística da moda","resumo":"A empresa especializada em soluções automatizadas para o setor de moda agora integra o ecossistema tecnológico do DFactory Barcelona. A mudança visa fortalecer a inovação e o desenvolvimento de processos logísticos avançados na região. Com essa incorporação, o polo consolida sua posição como referência em indústria 4.0.","link":"https://www.elperiodico.com/es/consorci-zona-franca/20261203/mhart-iberica-especialista-automatizacion-tecnologia-intralogistica-moda-dfactory-bc-137064363","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"Colt oferece soluções para proteger dados corporativos contra futuras ameaças da tecnologia quântica","resumo":"A Colt introduziu novas soluções de segurança cibernética focadas em mitigar os riscos futuros impostos pela computação quântica aos dados corporativos. Essa iniciativa visa preparar empresas para um cenário onde os métodos tradicionais de criptografia podem se tornar obsoletos diante do avanço tecnológico. O impacto direto é a proteção antecipada de informações sensíveis contra invasões baseadas em novas capacidades de processamento.","link":"https://news.yahoo.co.jp/articles/03b4fd93f771d4c1b846ae750a5ba9fa0054ec86","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"chinadailyhk","pais":"China","titulo":"China lança espaçonave para experimentos de tecnologia em órbita","resumo":"A China realizou com sucesso o lançamento de uma nova espaçonave destinada a realizar testes e experimentos tecnológicos no espaço. O projeto visa avançar nas capacidades aeroespaciais do país e validar inovações de ponta em ambiente orbital. Esta iniciativa reforça o compromisso chinês com o desenvolvimento acelerado de sua infraestrutura espacial estratégica.","link":"https://www.chinadailyasia.com/article/643639","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"India Today","pais":"Índia","titulo":"Esterco de vaca bloqueia radiação de celular? O que a ciência diz sobre o boato viral","resumo":"Um boato viral na internet sugere que o esterco de vaca tem a capacidade de bloquear radiações emitidas por telefones celulares. Cientistas e especialistas analisaram essa afirmação para esclarecer os fatos reais. O estudo demonstra a importância de combater desinformações científicas nas redes sociais. A população é orientada a buscar fontes confiáveis antes de acreditar em mitos populares.","link":"https://www.indiatoday.in/health/story/cow-dung-mobile-phone-radiation-viral-claim-science-3052246-2026-12-03","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"uc.pt","pais":"Portugal","titulo":"Estágio em Inteligência Artificial e Química da UC distinguido nos Prémios Geração Ciência 2026","resumo":"Um estágio inovador que une inteligência artificial e química na Universidade de Coimbra foi premiado. A iniciativa destaca o impacto da tecnologia avançada na investigação científica nacional. O reconhecimento reforça o papel de Portugal na vanguarda da inovação tecnológica.","link":"https://noticias.uc.pt/artigos/estagio-em-inteligencia-artificial-e-quimica-da-uc-distinguido-nos-premios-geracao-ciencia-2026/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Valor Econômico","pais":"Brasil","titulo":"Brasil lidera uso de tecnologia para avaliar campanhas de marketing na América Latina","resumo":"O mercado brasileiro assumiu a liderança na adoção de novas tecnologias voltadas para a mensuração de campanhas publicitárias. A inovação impulsiona o setor de marketing em toda a região da América Latina. Empresas locais buscam maior eficiência e precisão analítica por meio de ferramentas digitais avançadas.","link":"https://valor.globo.com/empresas/marketing/noticia/2026/12/03/brasil-lidera-uso-de-tecnologia-para-avaliar-campanhas-de-marketing-na-america-latina.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Newswise","pais":"Estados Unidos","titulo":"UAH conecta ciência e operações de incêndios florestais durante campanha aérea da NASA","resumo":"A Universidade do Alabama em Huntsville integrou pesquisas científicas avançadas e operações práticas durante uma campanha aérea recente da NASA. O projeto FireSense utiliza tecnologia de ponta para monitorar e combater incêndios florestais com maior eficácia. A iniciativa visa proteger comunidades e melhorar a resposta rápida a desastres ambientais.","link":"https://www.newswise.com/articles/uah-connects-wildfire-science-and-operations-during-nasa-firesense-airborne-campaign","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"EurekAlert!","pais":"França","titulo":"A ciência das redes redefina a forma de medir a integração social de migrantes","resumo":"Pesquisadores utilizaram métodos avançados da ciência das redes complexas para criar novas métricas de avaliação da integração social de imigrantes em diferentes comunidades. O estudo mapeia interações cotidianas, laços comunitários e o acesso a recursos locais de forma mais precisa do que os métodos tradicionais de pesquisa sociológica. A abordagem inovadora oferece aos formuladores de políticas públicas ferramentas mais eficazes para compreender e melhorar a coesão social.","link":"https://www.eurekalert.org/news-releases/1154236?language=french","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Guardian","pais":"Inglaterra","titulo":"Mina de ouro de dados do telescópio Gaia desvenda mistérios da Via Láctea","resumo":"Cientistas divulgaram um conjunto sem precedentes de dados coletados pelo telescópio espacial Gaia, revelando novas perspectivas sobre a formação e evolução da nossa galáxia. As informações detalhadas mapeiam milhões de estrelas com uma precisão nunca antes alcançada pelos astrônomos. Essa descoberta monumental abre caminho para reescrever capítulos fundamentais da astrofísica moderna.","link":"https://www.theguardian.com/science/2026/dec/02/goldmine-data-gaia-space-telescope-milky-way","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"miGijón","pais":"Espanha","titulo":"Isabel Santos recebe prêmio Mulher Empresaria e destaca a importância da presença feminina na tecnologia","resumo":"A empresaria foi reconhecida nos Prêmios Gijón Impulsa por sua trajetória de destaque e impacto no ecossistema empresarial local. Em seu discurso, enfatizou que a inovação e a tecnologia também pertencem às mulheres. O reconhecimento busca inspirar novas gerações a ingressarem no setor STEM.","link":"https://migijon.com/isabel-santos-recibe-el-reconocimiento-mujer-empresaria-de-los-premios-gijon-impulsa-la-tecnologia-tambien-es-para-ellas/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"BigGo ファイナンス","pais":"Japão","titulo":"Novas entradas de veículos logísticos não tripulados reduzem custos de implementação e mudam panorama competitivo","resumo":"O mercado de logística autônoma tem recebido novos concorrentes graças ao desenvolvimento de tecnologias que dispensam o uso de mapas prévios para navegação. Essa inovação reduz drasticamente os custos de instalação em até 90 por cento, transformando a dinâmica de mercado para frotas autônomas. A mudança promete acelerar a adoção de veículos sem motorista em ambientes industriais e urbanos em larga escala.","link":"https://finance.biggo.jp/news/a73c5d55-04f6-462d-99c0-233575b7b79a","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"中国日报网","pais":"China","titulo":"China conecta à rede a primeira usina de armazenamento de ar comprimido em caverna artificial de 300 megawatts do mundo","resumo":"O projeto inovador Yuanchu No. 1 completou com sucesso a integração de toda a rota técnica de armazenamento de energia. A nova usina utiliza cavernas artificiais para otimizar o armazenamento em larga escala e fornecer energia limpa à rede elétrica. Esse marco tecnológico mundial fortalece a transição energética e a estabilidade do sistema elétrico nacional.","link":"https://cn.chinadaily.com.cn/a/202612/03/WS6b10cd68e4b0e14252fcf050.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The New Indian Express","pais":"Índia","titulo":"CM Naidu explora tecnologia de ar para água","resumo":"O líder governamental Naidu avaliou uma inovadora tecnologia capaz de extrair água potável diretamente da umidade do ar. Essa solução surge como uma alternativa promissora para regiões que enfrentam escassez hídrica severa. O projeto visa implementar sistemas sustentáveis para abastecer comunidades carentes. Especialistas acompanham os testes para garantir a viabilidade e escalabilidade do projeto.","link":"https://www.newindianexpress.com/states/andhra-pradesh/2026/Dec/03/cm-naidu-explores-air2water-technology","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"RTP","pais":"Portugal","titulo":"Conduz o Fogo do Sol - A Ciência do Padre Himalaya","resumo":"A obra relembra o legado pioneiro do Padre Himalaya e suas invenções revolucionárias baseadas na energia solar. O estudo da sua ciência demonstra como mentes visionárias moldaram o pensamento tecnológico atual. A iniciativa valoriza o patrimônio científico e histórico de Portugal.","link":"https://www.rtp.pt/play/p17470/conduz-o-fogo-do-sol-a-ciencia-do-padre-himalaya","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Times Brasil | CNBC","pais":"Brasil","titulo":"Brasil será primeira grande economia do mundo a se tornar 'cashless', diz CEO da Mastercard","resumo":"Especialistas apontam que o Brasil está na vanguarda da transição para uma economia totalmente digital sem uso de papel-moeda. A alta penetração de pagamentos instantâneos consolida essa tendência nacional. O impacto reflete a rápida modernização do sistema financeiro brasileiro perante o cenário global.","link":"https://timesbrasil.com.br/empresas-e-negocios/icones-do-mercado-brasil-sera-primeira-grande-economia-do-mundo-a-se-tornar-cashless-diz-marcelo-tangioni-ceo-da-mastercard/","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Nature","pais":"Estados Unidos","titulo":"Computação durante a captura de imagem com uma metassuperfície projetada por PSF","resumo":"Pesquisadores desenvolveram uma nova tecnologia de metassuperfície que realiza processamento computacional simultaneamente à captura de imagens. O avanço otimiza sistemas ópticos ao integrar funções de computação diretamente no hardware de captura visual. Essa inovação promete revolucionar câmeras, sensores e dispositivos de imagem de alta precisão.","link":"https://www.nature.com/articles/s41377-026-02502-3","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"BFM","pais":"França","titulo":"Stephan Kandler (K-Challenge): A Copa América e o papel central da tecnologia na competição","resumo":"Em entrevista recente, Stephan Kandler destaca como a inovação tecnológica se tornou o fator decisivo para o sucesso na prestigiada competição náutica da Copa América. O uso de materiais avançados, modelagem em tempo real e análise de dados transformou radicalmente o design dos barcos e a estratégia das equipes em alto mar. Essa convergência entre engenharia de ponta e esporte demonstra o impacto direto da tecnologia em competições de elite.","link":"https://www.bfmtv.com/economie/replay-emissions/tech-and-co/video-stephan-kandler-k-challenge-america-s-cup-la-technologie-au-c-ur-de-la-course-02-12_VN-202612020878.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"Óculos inteligentes serão banidos do Parlamento por preocupações com segurança","resumo":"O Parlamento do Reino Unido anunciou a proibição do uso de óculos inteligentes nas dependências governamentais devido a potenciais riscos cibernéticos e de espionagem. A medida preventiva visa proteger informações confidenciais contra gravações e transmissões não autorizadas por dispositivos vestíveis modernos. A decisão reflete a crescente apreensão das instituições políticas com os novos vetores de ameaças tecnológicas.","link":"https://www.bbc.com/news/articles/cjy5xg1075nko","categoria":"TRENDING","lang":"pt"},{"fonte":"Interempresas Media","pais":"Espanha","titulo":"Seis startups apresentam avanços em tecnologia alimentar durante o Demo Day do Food Tech Challengers","resumo":"O evento reuniu empresas emergentes para exibir inovações voltadas ao futuro da alimentação e sustentabilidade. As soluções apresentadas abordam desde a otimização de processos produtivos até alternativas nutricionais avançadas. A iniciativa fomenta o investimento e a colaboração no ecossistema de foodtech espanhol.","link":"https://www.interempresas.net/Alimentaria/671618-Seis-startups-presentan-avances-tecnologia-alimentaria-Demo-Day-Food-(Tech)-Challengers.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"日本経済新聞","pais":"Japão","titulo":"Agência de inteligência dos EUA alerta sobre ameaças da evolução da IA à criptografia e empresas reportam vulnerabilidades","resumo":"Autoridades de inteligência norte-americanas emitiram alertas sobre como o rápido progresso da inteligência artificial pode comprometer sistemas criptográficos atuais. Com isso, organizações ao redor do mundo começaram a relatar falhas e buscar alternativas mais robustas para proteger seus dados. O cenário exige uma revisão urgente das estratégias de segurança digital em nível global.","link":"https://www.nikkei.com/article/DGXZQOGN030AS0T01C26A2000000/","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"中国科学院","pais":"China","titulo":"Pesquisa voltada para o 6G conclui com sucesso verificação de experimento sem fio com a maior taxa de comunicação a laser do país","resumo":"Pesquisadores chineses alcançaram um marco significativo ao validar a mais alta taxa de transmissão sem fio por comunicação a laser no contexto doméstico. O avanço é crucial para o desenvolvimento da próxima geração de redes móveis, o 6G. A tecnologia promete revolucionar a velocidade de transferência de dados e a conectividade global.","link":"https://www.cas.cn/cm/202612/t20261203_5125570.shtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"News On AIR","pais":"Índia","titulo":"Cúpula Global de Tecnologia de 2026 começa em Nova Delhi","resumo":"A capital indiana sedia a edição de 2026 da Cúpula Global de Tecnologia, reunindo líderes e especialistas do setor. O evento debate o futuro da inovação digital, segurança cibernética e cooperação internacional. Espera-se que novas parcerias estratégicas sejam firmadas durante os dias de conferência. A iniciativa consolida o papel do país como um polo central para o desenvolvimento tecnológico global.","link":"https://newsonair.gov.in/global-technology-summit-2026-to-begin-tomorrow-in-new-delhi-eam-jaishankar-to-address-inaugural-session/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Correio da Manhã","pais":"Portugal","titulo":"Rede social Instagram restringe conteúdos de inteligência artificial sem etiqueta","resumo":"O Instagram implementou novas regras rigorosas para limitar a visibilidade de conteúdos gerados por inteligência artificial que não estejam devidamente identificados. A medida visa combater a desinformação e aumentar a transparência nas redes sociais. Usuários e criadores agora precisam adaptar-se às exigências de rotulagem digital.","link":"https://www.cmjornal.pt/tecnologia/detalhe/rede-social-instagram-restringe-conteudos-de-inteligencia-artificial-sem-etiqueta","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brasil","titulo":"Polícia Militar do Rio recebe nova tecnologia de drones","resumo":"A Polícia Militar do Rio de Janeiro incorporou novos equipamentos de drones para reforçar as operações de segurança pública. A tecnologia de ponta visa ampliar o monitoramento aéreo e a eficiência policial. A medida busca mitigar riscos e modernizar a atuação das forças de segurança do estado.","link":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVnBCMHhCTnpWaGItd1NKLURPbmwxS05vVFNKTGt6LVFkX3hzTE1pTlo5dm9IbDNOSWYweWZycnNOYjNmWHVJY1VsaXItLUo5bmJuR1pBV0ZuX3UxM013T1Z5TlpOVlFmYlRRZVBvVXJsdHBoMkxMLVFiMnR6VHM3c0hyZGRkTEVZdTBzNE5kbzd6QWRZSFdnU0tDdk5WNUV5Q1p5ZUl2QVE?oc=5","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Reuters","pais":"Estados Unidos","titulo":"OpenAI volta atrás e decide manter acesso de ferramenta da SpaceX aos seus modelos","resumo":"A OpenAI cancelou os planos iniciais de restringir o acesso da tecnologia Grok Build, de propriedade da SpaceX, aos seus modelos de linguagem. A decisão garante a continuidade da integração entre as plataformas de inteligência artificial das duas empresas. O recuo demonstra a complexidade e a interdependência do ecossistema tecnológico atual.","link":"https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Euronews.com","pais":"França","titulo":"França e Países Baixos organizam cúpula de criadores de tecnologia em Paris","resumo":"Governos da França e dos Países Baixos uniram forças para sediar um encontro de destaque focado em reunir os principais inovadores e criadores de tecnologia da Europa. O evento visa fortalecer a cooperação transfronteiriça, atrair investimentos estratégicos e promover um ecossistema digital mais independente e competitivo globalmente. A iniciativa reforça o compromisso europeu com o desenvolvimento soberano de soluções tecnológicas de ponta.","link":"https://pt.euronews.com/2026/12/02/franca-e-paises-baixos-organizam-cimeira-de-criadores-de-tecnologia-em-paris","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"Canadá alerta que alguns sites públicos podem ficar offline após ameaças cibernéticas com inteligência artificial","resumo":"O governo canadense emitiu um alerta oficial sobre a vulnerabilidade de portais públicos diante do aumento de ataques cibernéticos sofisticados impulsionados por inteligência artificial. A situação exigiu medidas imediatas de fortalecimento das defesas digitais para evitar interrupções prolongadas em serviços essenciais à população. O episódio evidencia como os riscos associados à IA generativa já afetam diretamente a infraestrutura crítica dos governos.","link":"https://www.bbc.com/news/articles/cqpv9dyxm4e3o","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"CARM.es","pais":"Espanha","titulo":"Governo regional reúne centenas de empresas inovadoras e investidores internacionais no Waykup Forum","resumo":"O fórum serviu como ponto de encontro estratégico para conectar projetos altamente inovadores a redes globais de investimento. A iniciativa busca impulsionar o crescimento econômico regional por meio de parcerias tecnológicas e aportes financeiros. O evento destacou o potencial da Espanha como polo de atração de capital.","link":"https://www.carm.es/web/pagina?IDCONTENIDO=126766\u0026IDTIPO=10\u0026RASTRO=c3262$s3$m","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"物流ニュースのLNEWS","pais":"Japão","titulo":"T2 faz parceria com a PlusAI dos EUA e busca direção autônoma de Nível 4 usando tecnologia de ponta a ponta","resumo":"A empresa T2 firmou uma importante aliança estratégica com a norte-americana PlusAI para integrar sistemas avançados de condução autônoma. O objetivo central é o desenvolvimento de soluções completas de ponta a ponta que viabilizem a operação comercial de veículos de Nível 4. Essa tecnologia representa um salto significativo para o transporte de carga automatizado e seguro nas rodovias.","link":"https://www.lnews.jp/2026/12/s1203603.html","categoria":"AUTOMOTIVO","lang":"pt"},{"fonte":"Público","pais":"China","titulo":"A China de hoje: autoritarismo, capitalismo e tecnologia","resumo":"Uma análise profunda sobre a intersecção entre o modelo político centralizado da China, sua economia de mercado dinâmica e a rápida expansão tecnológica. O estudo aborda como essas forças moldam a sociedade contemporânea e projetam o país no cenário geopolítico global. A tecnologia surge como ferramenta central de transformação e controle socioeconômico.","link":"https://www.publico.pt/2026/12/03/opiniao/opiniao/china-hoje-autoritarismo-capitalismo-tecnologia-2196894","categoria":"SOCIEDADE","lang":"pt"},{"fonte":"News On AIR","pais":"Índia","titulo":"Índia mantém status de economia principal de crescimento mais rápido com alta de 7,9% no PIB","resumo":"A economia indiana registrou um crescimento robusto de 7,9% no segundo trimestre do ano fiscal de 2026-27. Esse desempenho reafirma a posição do país como a grande economia de maior expansão no cenário global. O avanço foi impulsionado por setores chave de produção, consumo interno e investimentos tecnológicos. Analistas econômicos preveem estabilidade e continuidade no desenvolvimento financeiro nacional.","link":"https://newsonair.gov.in/india-retains-fastest-growing-major-economy-status-with-7-9-gdp-growth-in-q2-of-fy-2026-27/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Idealista","pais":"Portugal","titulo":"Deloitte traz ao Porto um novo centro de tecnologia e cibersegurança","resumo":"A Deloitte inaugurou um polo estratégico focado em inovação tecnológica e defesa cibernética na cidade do Porto. O investimento reforça o ecossistema digital português e atrai talentos altamente qualificados. A iniciativa promete impulsionar a economia local através de serviços avançados.","link":"https://www.idealista.pt/news/imobiliario/escritorios/2026/12/02/79308-deloitte-traz-ao-porto-um-novo-centro-de-tecnologia-e-ciberseguranca","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Embrapa","pais":"Brasil","titulo":"Capacitação gratuita da Embrapa em tecnologia pós-colheita amplia atuação internacional","resumo":"A Embrapa lançou um programa de capacitação voltado para tecnologias avançadas de pós-colheita no setor agrícola. A iniciativa fortalece a projeção internacional do agronegócio brasileiro na difusão de conhecimento técnico. O impacto direto é a redução de perdas de alimentos e o aumento da eficiência produtiva.","link":"https://www.embrapa.br/busca-de-noticias/-/noticia/150886121/capacitacao-gratuita-da-embrapa-em-tecnologia-pos-colheita-amplia-atuacao-internacional","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"CNN","pais":"Estados Unidos","titulo":"Tapper pressiona Secretário de Energia sobre acordos com a Nvidia","resumo":"O jornalista Jake Tapper questionou severamente o Secretário de Energia dos Estados Unidos a respeito de parcerias governamentais firmadas com a Nvidia. A discussão aborda a transparência e o impacto estratégico de contratos tecnológicos de grande porte com o setor público. O tema levanta debates sobre a influência corporativa nas políticas energéticas e de inovação.","link":"https://www.cnn.com/2026/12/02/politics/video/tapper-presses-energy-secretary-on-deals-with-nvidia-lead-jake-tapper","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"British Heart Foundation","pais":"Inglaterra","titulo":"Tecnologia de inteligência artificial que previne ataques cardíacos é aprovada para uso no NHS","resumo":"O sistema de saúde público britânico, NHS, aprovou o uso de uma ferramenta inovadora baseada em inteligência artificial capaz de prever ataques cardíacos com antecedência. A tecnologia analisa exames complexos em segundos para identificar sinais precoces de doenças cardiovasculares antes dos sintomas se manifestarem. Essa aprovação representa um marco importante na integração de soluções de ponta para otimizar diagnósticos na medicina pública.","link":"https://www.bhf.org.uk/what-we-do/news-from-the-bhf/news-archive/2026/december/ai-technology-that-predicts-heart-attacks-approved-for-nhs-use","categoria":"SAÚDE","lang":"pt"},{"fonte":"El Mundo","pais":"Espanha","titulo":"Sonda espacial Gaia revela mapa estelar sem precedentes com dois bilhões de estrelas","resumo":"A missão da Agência Espacial Europeia entregou dados detalhados que revolucionam a compreensão da Via Láctea. O catálogo astronômico oferece informações cruciais sobre a posição, movimento e composição de bilhões de corpos celestes. Esse marco tecnológico amplia significativamente as fronteiras da astrofísica moderna.","link":"https://www.elmundo.es/ciencia/2026/12/02/6b104defe85ecee47f8b456e.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"SATELYX, que oferece ambiente de teste de tecnologia espacial em órbita, planeja fortalecer expansão na Ásia, incluindo o Japão","resumo":"A empresa SATELYX anunciou planos para intensificar suas operações na região asiática, com forte foco no mercado japonês, oferecendo infraestrutura espacial para testes. A iniciativa permite que desenvolvedores validem hardwares e softwares diretamente no ambiente orbital real com maior agilidade. Esse movimento facilita o acesso de startups e corporações ao setor aeroespacial comercial.","link":"https://news.yahoo.co.jp/articles/a5c4789470890a277698c2ca6a4f11eddda05221","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"军网","pais":"China","titulo":"Unidade naval chinesa utiliza tecnologia de IA para impulsionar treinamento adaptativo","resumo":"As forças navais da China passaram a incorporar inteligência artificial para otimizar os programas de treinamento físico e tático de seu pessoal. A ferramenta permite personalizar o desenvolvimento dos soldados com base em métricas de desempenho em tempo real. Essa modernização reflete a integração de tecnologias avançadas nas operações cotidianas.","link":"http://www.81.cn/yw_208727/16503540.html","categoria":"DEFESA","lang":"pt"},{"fonte":"pib.gov.in","pais":"Índia","titulo":"Revolução de Semicondutores e Inteligência Artificial","resumo":"O ecossistema tecnológico passa por uma transformação profunda impulsionada pela união entre semicondutores e inteligência artificial. A demanda por novos chips de alta performance cresce rapidamente para sustentar algoritmos avançados de aprendizado de máquina. Governos e empresas investem pesadamente na infraestrutura necessária para dominar essa cadeia produtiva. Essa revolução promete redefinir a capacidade de processamento digital em escala global.","link":"https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860\u0026reg=48\u0026lang=2","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Logística Moderna","pais":"Portugal","titulo":"STIHL acelera transformação industrial e canaliza dois terços da I\u0026D para tecnologia de baterias","resumo":"A STIHL redirecionou a maior parte dos seus investimentos em pesquisa e desenvolvimento para a tecnologia de baterias. O movimento acelera a transição industrial rumo a soluções mais sustentáveis e eficientes. A estratégia reflete o compromisso global da marca com a eletrificação.","link":"http://logisticamoderna.com/stihl-acelera-transformacao-industrial-e-canaliza-dois-tercos-da-id-para-tecnologia-de-baterias/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brasil","titulo":"St George negocia com americana tecnologia para refinar terras raras em MG","resumo":"A empresa St George firmou negociações para adquirir tecnologia estadunidense focada no refino de terras raras em Minas Gerais. O projeto visa impulsionar a cadeia de minerais estratégicos e de alta tecnologia no Brasil. A inovação industrial promete atrair novos investimentos para o setor extrativo regional.","link":"https://www.cnnbrasil.com.br/infra/st-george-negocia-com-americana-tecnologia-para-refinar-terras-raras-em-mg/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Yahoo Finance","pais":"Estados Unidos","titulo":"Resultados do terceiro trimestre da Marvell Technology fortalecem sua tese de crescimento em IA","resumo":"A Marvell Technology divulgou relatórios financeiros referentes ao terceiro trimestre que superaram as expectativas do mercado. Os números sólidos foram impulsionados principalmente pela alta demanda e expansão nos segmentos voltados para inteligência artificial. O desempenho reforça a confiança dos investidores na capacidade de inovação da empresa.","link":"https://finance.yahoo.com/technology/ai/articles/marvell-technology-mrvl-q3-results-232056450.html","categoria":"MERCADO","lang":"pt"},{"fonte":"Jornal PT50","pais":"Espanha","titulo":"Sindicato revela planos do Grupo Santander de cortar 35 porcento dos recursos humanos na unidade tecnológica espanhola","resumo":"Representantes sindicais expuseram a intenção do banco de reestruturar sua divisão de tecnologia na Espanha de forma expressiva. A medida gerou preocupação quanto ao impacto nos postos de trabalho qualificados do setor financeiro. Discussões e negociações continuam em andamento para avaliar alternativas à reestruturação.","link":"https://jornalpt50.pt/noticia/sindicato-revela-que-grupo-santander-pretende-cortar-35-dos-recursos-humanos-da-unidade-de-tecnologia-espanhola/","categoria":"MERCADO","lang":"pt"},{"fonte":"日本経済新聞","pais":"Japão","titulo":"Fundos mútuos de novembro atraem investimentos com foco na revolução quântica","resumo":"O mês de novembro registrou um influxo expressivo de capital em fundos de investimento voltados especificamente para o setor de tecnologias quânticas. O movimento reflete o otimismo crescente dos mercados financeiros em relação à comercialização de inovações baseadas na física quântica. Analistas apontam que o setor está se consolidando como um dos principais destinos para capital de risco e investimentos tecnológicos.","link":"https://www.nikkei.com/article/DGXZQOUB0120D0R01C26A2000000/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Agência Brasil","pais":"China","titulo":"Ações da China se consolidam; setor de chips impulsiona tecnologia","resumo":"O mercado financeiro chinês apresentou estabilização com destaque positivo para as empresas do setor de semicondutores e tecnologia. Os avanços na produção de chips têm atraído investimentos e fortalecido a posição do mercado local frente aos desafios globais da cadeia de suprimentos. O desempenho reflete a resiliência tecnológica do país.","link":"https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/acoes-da-china-se-consolidam-setor-de-chips-impulsiona-tecnologia","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Jornal de Negócios","pais":"Portugal","titulo":"Ciência portuguesa cruza o Atlântico para desvendar os segredos dos tubarões-tigre em Cabo Verde","resumo":"Pesquisadores portugueses lideram uma expedição científica em Cabo Verde para monitorar e estudar o comportamento de tubarões-tigre. O projeto utiliza tecnologia de ponta para rastreamento marinho e conservação da espécie. Os dados recolhidos são fundamentais para a preservação dos oceanos no Atlântico.","link":"https://www.jornaldenegocios.pt/comunicados-de-imprensa/detalhe/ciencia-portuguesa-cruza-o-atlantico-para-desvendar-os-segredos-dos-tubaroes-tigre-em-cabo-verde","categoria":"PESQUISA","lang":"pt"},{"fonte":"Agência FAPESP","pais":"Brazil","titulo":"Partnership between USP and University of Macau studies fungal resistance in space","resumo":"New research jointly developed by USP and the University of Macau investigates fungal resistance in a space environment. The scientific study brings important advancements to the understanding of microorganisms beyond Earth. The initiative highlights international collaboration in advancing Brazilian science.","link":"https://agencia.fapesp.br/parceria-entre-usp-e-universidade-de-macau-estuda-resistencia-de-fungos-no-espaco/59733","categoria":"SCIENCE","lang":"en"},{"fonte":"The Guardian","pais":"United States","titulo":"US lawmakers say Nvidia chief lawyer contradicted Huang in testimony","resumo":"During a closed-door deposition, Nvidia's chief lawyer contradicted previous statements made by CEO Jensen Huang. The divergence has drawn attention and questions among U.S. lawmakers. This episode increases regulatory pressure and political scrutiny over the technology company's practices in the United States.","link":"https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang","categoria":"TECH POLICY","lang":"en"},{"fonte":"Conflits : Revue de Géopolitique","pais":"France","titulo":"Could the midterms derail the artificial intelligence boom?","resumo":"This article analyzes the potential political impact of the midterm elections on the ongoing development and financing of artificial intelligence. Experts debate whether regulatory changes or government budget cuts could slow down the frantic pace of technological innovation seen in recent years. The discussion is crucial for investors and companies that rely on a stable regulatory environment to continue expanding their AI research and practical applications.","link":"https://www.revueconflits.com/les-elections-de-mi-mandat-peuvent-elles-faire-derailler-le-boom-de-lia/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"BRIDGE（ブリッジ）","pais":"United Kingdom","titulo":"Quantum error correction firm Riverlane raises $140 million in Series D round","resumo":"British startup Riverlane has secured significant Series D funding to advance the development of critical error-correction technologies in quantum computing. This financial backing consolidates the UK's position at the forefront of global quantum research. The innovation promises to accelerate the transition from experimental quantum systems to highly reliable and scalable commercial platforms.","link":"https://thebridge.jp/2026/12/riverlane-series-d","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"El Periódico","pais":"Spain","titulo":"MHART Iberica joins DFactory Barcelona focusing on automation and technology for fashion intralogistics","resumo":"The company specializing in automated solutions for the fashion sector is now part of the DFactory Barcelona technological ecosystem. The move aims to strengthen innovation and the development of advanced logistics processes in the region. With this incorporation, the hub consolidates its position as a benchmark in Industry 4.0.","link":"https://www.elperiodico.com/es/consorci-zona-franca/20261203/mhart-iberica-especialista-automatizacion-tecnologia-intralogistica-moda-dfactory-bc-137064363","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"Colt offers solutions to protect enterprise data against future quantum technology threats","resumo":"Colt has introduced new cybersecurity solutions focused on mitigating the future risks posed by quantum computing to corporate data. This initiative aims to prepare businesses for a scenario where traditional encryption methods may become obsolete in the face of technological advancement. The direct impact is the proactive protection of sensitive information against breaches based on new processing capabilities.","link":"https://news.yahoo.co.jp/articles/03b4fd93f771d4c1b846ae750a5ba9fa0054ec86","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"chinadailyhk","pais":"China","titulo":"China launches spacecraft for in-orbit technology experiments","resumo":"China has successfully launched a new spacecraft designed to conduct technological tests and experiments in space. The project aims to advance the country's aerospace capabilities and validate cutting-edge innovations in an orbital environment. This initiative reinforces China's commitment to the accelerated development of its strategic space infrastructure.","link":"https://www.chinadailyasia.com/article/643639","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"India Today","pais":"India","titulo":"Does cow dung block cell phone radiation? What science says about the viral rumor","resumo":"A viral internet rumor suggests that cow dung has the ability to block radiation emitted by mobile phones. Scientists and experts analyzed this claim to clarify the actual facts. The study demonstrates the importance of combating scientific misinformation on social media. The public is advised to seek reliable sources before believing popular myths.","link":"https://www.indiatoday.in/health/story/cow-dung-mobile-phone-radiation-viral-claim-science-3052246-2026-12-03","categoria":"SCIENCE","lang":"en"},{"fonte":"uc.pt","pais":"Portugal","titulo":"UC Artificial Intelligence and Chemistry internship honored at the 2026 Generation Science Awards","resumo":"An innovative internship bridging artificial intelligence and chemistry at the University of Coimbra has been recognized. The initiative highlights the impact of advanced technology on national scientific research. The recognition reinforces Portugal's role at the forefront of technological innovation.","link":"https://noticias.uc.pt/artigos/estagio-em-inteligencia-artificial-e-quimica-da-uc-distinguido-nos-premios-geracao-ciencia-2026/","categoria":"SCIENCE","lang":"en"},{"fonte":"Valor Econômico","pais":"Brazil","titulo":"Brazil leads the use of technology to evaluate marketing campaigns in Latin America","resumo":"The Brazilian market has taken the lead in adopting new technologies aimed at measuring advertising campaigns. The innovation is boosting the marketing sector across the entire Latin American region. Local companies seek greater efficiency and analytical precision through advanced digital tools.","link":"https://valor.globo.com/empresas/marketing/noticia/2026/12/03/brasil-lidera-uso-de-tecnologia-para-avaliar-campanhas-de-marketing-na-america-latina.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Newswise","pais":"United States","titulo":"UAH connects wildfire science and operations during NASA airborne campaign","resumo":"The University of Alabama in Huntsville integrated advanced scientific research and practical operations during a recent NASA airborne campaign. The FireSense project uses cutting-edge technology to monitor and combat wildfires with greater efficacy. The initiative aims to protect communities and improve rapid response to environmental disasters.","link":"https://www.newswise.com/articles/uah-connects-wildfire-science-and-operations-during-nasa-firesense-airborne-campaign","categoria":"SCIENCE","lang":"en"},{"fonte":"EurekAlert!","pais":"France","titulo":"Network science redefines how to measure the social integration of migrants","resumo":"Researchers used advanced methods from complex network science to create new metrics for evaluating the social integration of immigrants in different communities. The study maps daily interactions, community ties, and access to local resources more accurately than traditional sociological survey methods. The innovative approach offers policymakers more effective tools to understand and improve social cohesion.","link":"https://www.eurekalert.org/news-releases/1154236?language=french","categoria":"SCIENCE","lang":"en"},{"fonte":"The Guardian","pais":"United Kingdom","titulo":"Gaia telescope goldmine of data unlocks Milky Way mysteries","resumo":"Scientists have released an unprecedented set of data collected by the Gaia space telescope, revealing new perspectives on the formation and evolution of our galaxy. The detailed information maps millions of stars with a precision never before achieved by astronomers. This monumental discovery paves the way to rewrite fundamental chapters of modern astrophysics.","link":"https://www.theguardian.com/science/2026/dec/02/goldmine-data-gaia-space-telescope-milky-way","categoria":"SCIENCE","lang":"en"},{"fonte":"miGijón","pais":"Spain","titulo":"Isabel Santos receives Businesswoman Award and highlights the importance of female presence in technology","resumo":"The businesswoman was recognized at the Gijón Impulsa Awards for her prominent career and impact on the local business ecosystem. In her speech, she emphasized that innovation and technology also belong to women. The recognition seeks to inspire new generations to enter the STEM sector.","link":"https://migijon.com/isabel-santos-recibe-el-reconocimiento-mujer-empresaria-de-los-premios-gijon-impulsa-la-tecnologia-tambien-es-para-ellas/","categoria":"INNOVATION","lang":"en"},{"fonte":"BigGo ファイナンス","pais":"Japan","titulo":"New entries of unmanned logistics vehicles reduce implementation costs and change competitive landscape","resumo":"The autonomous logistics market has welcomed new competitors thanks to the development of technologies that eliminate the need for prior maps for navigation. This innovation drastically reduces installation costs by up to 90 percent, transforming market dynamics for autonomous fleets. The change promises to accelerate the adoption of driverless vehicles in industrial and urban environments on a large scale.","link":"https://finance.biggo.jp/news/a73c5d55-04f6-462d-99c0-233575b7b79a","categoria":"INNOVATION","lang":"en"},{"fonte":"中国日报网","pais":"China","titulo":"China connects world's first 300-megawatt artificial cavern compressed air energy storage plant to the grid","resumo":"The groundbreaking Yuanchu No. 1 project has successfully completed the integration of its entire energy storage technical route. The new power plant uses artificial caverns to optimize large-scale storage and supply clean energy to the power grid. This global technological milestone strengthens the energy transition and the stability of the national electrical system.","link":"https://cn.chinadaily.com.cn/a/202612/03/WS6b10cd68e4b0e14252fcf050.html","categoria":"SCIENCE","lang":"en"},{"fonte":"The New Indian Express","pais":"India","titulo":"CM Naidu explores air-to-water technology","resumo":"Government leader Naidu evaluated an innovative technology capable of extracting drinking water directly from air humidity. This solution emerges as a promising alternative for regions facing severe water scarcity. The project aims to implement sustainable systems to supply disadvantaged communities. Experts are monitoring tests to ensure the viability and scalability of the project.","link":"https://www.newindianexpress.com/states/andhra-pradesh/2026/Dec/03/cm-naidu-explores-air2water-technology","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"RTP","pais":"Portugal","titulo":"Driving the Fire of the Sun: The Science of Padre Himalaya","resumo":"The work recalls the pioneering legacy of Padre Himalaya and his revolutionary inventions based on solar energy. The study of his science demonstrates how visionary minds shaped current technological thinking. The initiative values Portugal's scientific and historical heritage.","link":"https://www.rtp.pt/play/p17470/conduz-o-fogo-do-sol-a-ciencia-do-padre-himalaya","categoria":"SCIENCE","lang":"en"},{"fonte":"Times Brasil | CNBC","pais":"Brazil","titulo":"Brazil will be the world's first major economy to become cashless, says Mastercard CEO","resumo":"Experts point out that Brazil is at the forefront of the transition to a fully digital economy without paper currency. The high penetration of instant payments consolidates this national trend. The impact reflects the rapid modernization of the Brazilian financial system on the global stage.","link":"https://timesbrasil.com.br/empresas-e-negocios/icones-do-mercado-brasil-sera-primeira-grande-economia-do-mundo-a-se-tornar-cashless-diz-marcelo-tangioni-ceo-da-mastercard/","categoria":"TRENDS","lang":"en"},{"fonte":"Nature","pais":"United States","titulo":"Image-capture computation using a PSF-designed metasurface","resumo":"Researchers have developed a new metasurface technology that performs computational processing simultaneously with image capture. The advancement optimizes optical systems by integrating computation functions directly into visual capture hardware. This innovation promises to revolutionize high-precision cameras, sensors, and imaging devices.","link":"https://www.nature.com/articles/s41377-026-02502-3","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"BFM","pais":"France","titulo":"Stephan Kandler (K-Challenge): The America's Cup and the central role of technology in the competition","resumo":"In a recent interview, Stephan Kandler highlights how technological innovation has become the decisive factor for success in the prestigious America's Cup sailing competition. The use of advanced materials, real-time modeling, and data analysis has radically transformed boat design and team strategy on the high seas. This convergence of cutting-edge engineering and sport demonstrates the direct impact of technology in elite competitions.","link":"https://www.bfmtv.com/economie/replay-emissions/tech-and-co/video-stephan-kandler-k-challenge-america-s-cup-la-technologie-au-c-ur-de-la-course-02-12_VN-202612020878.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"BBC","pais":"England","titulo":"Smart glasses to be banned from Parliament over security concerns","resumo":"The UK Parliament has announced a ban on the use of smart glasses on government premises due to potential cybersecurity and espionage risks. The preventive measure aims to protect confidential information against unauthorized recording and transmission by modern wearable devices. The decision reflects the growing apprehension of political institutions regarding new technological threat vectors.","link":"https://www.bbc.com/news/articles/cjy5xg1075nko","categoria":"TRENDING","lang":"en"},{"fonte":"Interempresas Media","pais":"Spain","titulo":"Six startups showcase food technology advancements at the Food Tech Challengers Demo Day","resumo":"The event brought together emerging companies to display innovations focused on the future of food and sustainability. The solutions presented range from the optimization of production processes to advanced nutritional alternatives. The initiative fosters investment and collaboration in the Spanish foodtech ecosystem.","link":"https://www.interempresas.net/Alimentaria/671618-Seis-startups-presentan-avances-tecnologia-alimentaria-Demo-Day-Food-(Tech)-Challengers.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"日本経済新聞","pais":"Japan","titulo":"US intelligence agency warns about AI evolution threats to encryption as companies report vulnerabilities","resumo":"US intelligence authorities have issued warnings about how the rapid progress of artificial intelligence could compromise current cryptographic systems. Consequently, organizations around the world have started reporting flaws and seeking more robust alternatives to protect their data. The scenario demands an urgent review of digital security strategies on a global scale.","link":"https://www.nikkei.com/article/DGXZQOGN030AS0T01C26A2000000/","categoria":"SECURITY","lang":"en"},{"fonte":"中国科学院","pais":"China","titulo":"6G-focused research successfully concludes wireless experiment verification with the country's highest laser communication rate","resumo":"Chinese researchers have achieved a significant milestone by validating the highest wireless transmission rate via laser communication in the domestic context. The advancement is crucial for the development of the next generation of mobile networks, 6G. The technology promises to revolutionize data transfer speeds and global connectivity.","link":"https://www.cas.cn/cm/202612/t20261203_5125570.shtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"News On AIR","pais":"India","titulo":"2026 Global Technology Summit kicks off in New Delhi","resumo":"The Indian capital is hosting the 2026 edition of the Global Technology Summit, gathering industry leaders and experts. The event discusses the future of digital innovation, cybersecurity, and international cooperation. New strategic partnerships are expected to be forged during the conference days. The initiative consolidates the country's role as a central hub for global technological development.","link":"https://newsonair.gov.in/global-technology-summit-2026-to-begin-tomorrow-in-new-delhi-eam-jaishankar-to-address-inaugural-session/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Correio da Manhã","pais":"Portugal","titulo":"Instagram restricts unlabeled artificial intelligence content","resumo":"Instagram has implemented strict new rules to limit the visibility of artificial intelligence-generated content that is not properly labeled. The measure aims to combat misinformation and increase transparency on social media. Users and creators must now adapt to digital labeling requirements.","link":"https://www.cmjornal.pt/tecnologia/detalhe/rede-social-instagram-restringe-conteudos-de-inteligencia-artificial-sem-etiqueta","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"CNN Brasil","pais":"Brazil","titulo":"Rio Military Police receive new drone technology","resumo":"The Rio de Janeiro Military Police have incorporated new drone equipment to reinforce public security operations. The cutting-edge technology aims to expand aerial monitoring and police efficiency. The measure seeks to mitigate risks and modernize the state's security forces.","link":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVnBCMHhCTnpWaGItd1NKLURPbmwxS05vVFNKTGt6LVFkX3hzTE1pTlo5dm9IbDNOSWYweWZycnNOYjNmWHVJY1VsaXItLUo5bmJuR1pBV0ZuX3UxM013T1Z5TlpOVlFmYlRRZVBvVXJsdHBoMkxMLVFiMnR6VHM3c0hyZGRkTEVZdTBzNE5kbzd6QWRZSFdnU0tDdk5WNUV5Q1p5ZUl2QVE?oc=5","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Reuters","pais":"United States","titulo":"OpenAI reverses course and decides to keep SpaceX tool's access to its models","resumo":"OpenAI has canceled initial plans to restrict the access of Grok Build technology, owned by SpaceX, to its language models. The decision ensures the continuity of integration between the artificial intelligence platforms of both companies. The retreat demonstrates the complexity and interdependence of the current technological ecosystem.","link":"https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Euronews.com","pais":"France","titulo":"France and Netherlands organize tech creators summit in Paris","resumo":"The governments of France and the Netherlands have joined forces to host a prominent gathering focused on bringing together Europe's leading tech innovators and creators. The event aims to strengthen cross-border cooperation, attract strategic investments, and promote a more independent and globally competitive digital ecosystem. The initiative reinforces Europe's commitment to the sovereign development of cutting-edge technological solutions.","link":"https://pt.euronews.com/2026/12/02/franca-e-paises-baixos-organizam-cimeira-de-criadores-de-tecnologia-em-paris","categoria":"BUSINESS","lang":"en"},{"fonte":"BBC","pais":"England","titulo":"Canada warns some public websites could go offline following AI cyber threats","resumo":"The Canadian government has issued an official warning regarding the vulnerability of public portals amid a surge in sophisticated cyberattacks driven by artificial intelligence. The situation has required immediate measures to strengthen digital defenses to prevent prolonged disruptions in essential services for the population. This episode highlights how the risks associated with generative AI are already directly affecting critical government infrastructure.","link":"https://www.bbc.com/news/articles/cqpv9dyxm4e3o","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"CARM.es","pais":"Spain","titulo":"Regional government gathers hundreds of innovative companies and international investors at Waykup Forum","resumo":"The forum served as a strategic meeting point to connect highly innovative projects with global investment networks. The initiative seeks to boost regional economic growth through technological partnerships and financial contributions. The event highlighted Spain's potential as a hub for attracting capital.","link":"https://www.carm.es/web/pagina?IDCONTENIDO=126766\u0026IDTIPO=10\u0026RASTRO=c3262$s3$m","categoria":"BUSINESS","lang":"en"},{"fonte":"物流ニュースのLNEWS","pais":"Japan","titulo":"T2 partners with US-based PlusAI to pursue Level 4 autonomous driving using end-to-end technology","resumo":"The company T2 has forged a major strategic alliance with America's PlusAI to integrate advanced autonomous driving systems. The core objective is the development of complete end-to-end solutions that enable the commercial operation of Level 4 vehicles. This technology represents a significant leap forward for automated and safe cargo transport on highways.","link":"https://www.lnews.jp/2026/12/s1203603.html","categoria":"AUTOMOTIVE","lang":"en"},{"fonte":"Público","pais":"China","titulo":"Today's China: Authoritarianism, Capitalism, and Technology","resumo":"A deep analysis of the intersection between China's centralized political model, its dynamic market economy, and rapid technological expansion. The study addresses how these forces shape contemporary society and project the country onto the global geopolitical stage. Technology emerges as a central tool for socioeconomic transformation and control.","link":"https://www.publico.pt/2026/12/03/opiniao/opiniao/china-hoje-autoritarismo-capitalismo-tecnologia-2196894","categoria":"SOCIETY","lang":"en"},{"fonte":"News On AIR","pais":"India","titulo":"India retains fastest-growing major economy status with 7.9% GDP growth","resumo":"The Indian economy registered robust growth of 7.9% in the second quarter of the 2026-27 fiscal year. This performance reaffirms the country's position as the major economy with the highest expansion on the global stage. The advance was driven by key production sectors, domestic consumption, and technological investments. Economic analysts predict stability and continuity in national financial development.","link":"https://newsonair.gov.in/india-retains-fastest-growing-major-economy-status-with-7-9-gdp-growth-in-q2-of-fy-2026-27/","categoria":"ECONOMY","lang":"en"},{"fonte":"Idealista","pais":"Portugal","titulo":"Deloitte brings a new technology and cybersecurity center to Porto","resumo":"Deloitte has inaugurated a strategic hub focused on technological innovation and cyber defense in the city of Porto. The investment reinforces the Portuguese digital ecosystem and attracts highly qualified talent. The initiative promises to boost the local economy through advanced services.","link":"https://www.idealista.pt/news/imobiliario/escritorios/2026/12/02/79308-deloitte-traz-ao-porto-um-novo-centro-de-tecnologia-e-ciberseguranca","categoria":"BUSINESS","lang":"en"},{"fonte":"Embrapa","pais":"Brazil","titulo":"Embrapa's free training in post-harvest technology expands international reach","resumo":"Embrapa has launched a training program focused on advanced post-harvest technologies in the agricultural sector. The initiative strengthens the international projection of Brazilian agribusiness in disseminating technical knowledge. The direct impact is the reduction of food waste and increased production efficiency.","link":"https://www.embrapa.br/busca-de-noticias/-/noticia/150886121/capacitacao-gratuita-da-embrapa-em-tecnologia-pos-colheita-amplia-atuacao-internacional","categoria":"SCIENCE","lang":"en"},{"fonte":"CNN","pais":"United States","titulo":"Tapper presses Energy Secretary on deals with Nvidia","resumo":"Journalist Jake Tapper severely questioned the United States Secretary of Energy regarding government partnerships established with Nvidia. The discussion addresses the transparency and strategic impact of large-scale technology contracts with the public sector. The topic raises debates on corporate influence in energy and innovation policies.","link":"https://www.cnn.com/2026/12/02/politics/video/tapper-presses-energy-secretary-on-deals-with-nvidia-lead-jake-tapper","categoria":"BUSINESS","lang":"en"},{"fonte":"British Heart Foundation","pais":"England","titulo":"Artificial intelligence technology that prevents heart attacks approved for NHS use","resumo":"The British public health system, the NHS, has approved the use of an innovative artificial intelligence-based tool capable of predicting heart attacks in advance. The technology analyzes complex scans in seconds to identify early signs of cardiovascular disease before symptoms manifest. This approval represents a major milestone in integrating cutting-edge solutions to optimize diagnostics in public medicine.","link":"https://www.bhf.org.uk/what-we-do/news-from-the-bhf/news-archive/2026/december/ai-technology-that-predicts-heart-attacks-approved-for-nhs-use","categoria":"HEALTH","lang":"en"},{"fonte":"El Mundo","pais":"Spain","titulo":"Gaia space probe reveals unprecedented star map with two billion stars","resumo":"The European Space Agency mission has delivered detailed data that revolutionizes the understanding of the Milky Way. The astronomical catalog offers crucial information on the position, movement, and composition of billions of celestial bodies. This technological milestone significantly expands the frontiers of modern astrophysics.","link":"https://www.elmundo.es/ciencia/2026/12/02/6b104defe85ecee47f8b456e.html","categoria":"SCIENCE","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"SATELYX, which offers an in-orbit space technology testing environment, plans to strengthen Asian expansion, including Japan","resumo":"The company SATELYX has announced plans to intensify its operations in the Asian region, with a strong focus on the Japanese market, by offering space infrastructure for testing. The initiative allows developers to validate hardware and software directly in the real orbital environment with greater agility. This move facilitates access for startups and corporations to the commercial aerospace sector.","link":"https://news.yahoo.co.jp/articles/a5c4789470890a277698c2ca6a4f11eddda05221","categoria":"SCIENCE","lang":"en"},{"fonte":"军网","pais":"China","titulo":"Chinese naval unit uses AI technology to boost adaptive training","resumo":"China's naval forces have begun incorporating artificial intelligence to optimize physical and tactical training programs for their personnel. The tool allows for personalized development of soldiers based on real-time performance metrics. This modernization reflects the integration of advanced technologies into everyday operations.","link":"http://www.81.cn/yw_208727/16503540.html","categoria":"DEFENSE","lang":"en"},{"fonte":"pib.gov.in","pais":"India","titulo":"Semiconductor and Artificial Intelligence Revolution","resumo":"The technological ecosystem is undergoing a profound transformation driven by the union of semiconductors and artificial intelligence. The demand for new high-performance chips is growing rapidly to sustain advanced machine learning algorithms. Governments and companies are investing heavily in the infrastructure needed to master this production chain. This revolution promises to redefine digital processing capabilities on a global scale.","link":"https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860\u0026reg=48\u0026lang=2","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Logística Moderna","pais":"Portugal","titulo":"STIHL accelerates industrial transformation and channels two-thirds of R\u0026D into battery technology","resumo":"STIHL has redirected most of its research and development investments toward battery technology. The move accelerates the industrial transition toward more sustainable and efficient solutions. The strategy reflects the brand's global commitment to electrification.","link":"http://logisticamoderna.com/stihl-acelera-transformacao-industrial-e-canaliza-dois-tercos-da-id-para-tecnologia-de-baterias/","categoria":"INNOVATION","lang":"en"},{"fonte":"CNN Brasil","pais":"Brazil","titulo":"St George negotiates American technology to refine rare earths in Minas Gerais","resumo":"The company St George has entered into negotiations to acquire American technology focused on refining rare earths in Minas Gerais. The project aims to boost the strategic and high-tech mineral chain in Brazil. Industrial innovation promises to attract new investments to the regional extractive sector.","link":"https://www.cnnbrasil.com.br/infra/st-george-negocia-com-americana-tecnologia-para-refinar-terras-raras-em-mg/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Yahoo Finance","pais":"United States","titulo":"Marvell Technology's third-quarter results strengthen its AI growth thesis","resumo":"Marvell Technology released financial reports for the third quarter that beat market expectations. The solid numbers were primarily driven by high demand and expansion in artificial intelligence-focused segments. The performance reinforces investor confidence in the company's innovation capabilities.","link":"https://finance.yahoo.com/technology/ai/articles/marvell-technology-mrvl-q3-results-232056450.html","categoria":"MARKET","lang":"en"},{"fonte":"Jornal PT50","pais":"Spain","titulo":"Union reveals Grupo Santander plans to cut 35 percent of human resources at its Spanish tech unit","resumo":"Union representatives exposed the bank's intention to significantly restructure its technology division in Spain. The measure has raised concerns regarding the impact on skilled jobs in the financial sector. Discussions and negotiations remain ongoing to evaluate alternatives to the restructuring.","link":"https://jornalpt50.pt/noticia/sindicato-revela-que-grupo-santander-pretende-cortar-35-dos-recursos-humanos-da-unidade-de-tecnologia-espanhola/","categoria":"MARKET","lang":"en"},{"fonte":"日本経済新聞","pais":"Japan","titulo":"November mutual funds attract investments focused on the quantum revolution","resumo":"November recorded a significant influx of capital into investment funds specifically targeting the quantum technology sector. The movement reflects growing financial market optimism regarding the commercialization of innovations based on quantum physics. Analysts point out that the sector is consolidating as one of the main destinations for venture capital and technological investments.","link":"https://www.nikkei.com/article/DGXZQOUB0120D0R01C26A2000000/","categoria":"ECONOMY","lang":"en"},{"fonte":"Agência Brasil","pais":"China","titulo":"Chinese stocks consolidate; chip sector boosts technology","resumo":"The Chinese financial market showed stabilization with positive highlights for companies in the semiconductor and technology sector. Advances in chip production have attracted investments and strengthened the local market's position against global supply chain challenges. The performance reflects the country's technological resilience.","link":"https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/acoes-da-china-se-consolidam-setor-de-chips-impulsiona-tecnologia","categoria":"BUSINESS","lang":"en"},{"fonte":"Jornal de Negócios","pais":"Portugal","titulo":"Portuguese science crosses the Atlantic to unlock the secrets of tiger sharks in Cape Verde","resumo":"Portuguese researchers are leading a scientific expedition in Cape Verde to monitor and study the behavior of tiger sharks. The project uses cutting-edge technology for marine tracking and species conservation. The data collected is essential for ocean preservation in the Atlantic.","link":"https://www.jornaldenegocios.pt/comunicados-de-imprensa/detalhe/ciencia-portuguesa-cruza-o-atlantico-para-desvendar-os-segredos-dos-tubaroes-tigre-em-cabo-verde","categoria":"RESEARCH","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
