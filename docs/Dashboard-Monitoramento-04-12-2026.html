@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-dAql7XZ85Jy9gBcG3EPbB9rm'; script-src 'nonce-dAql7XZ85Jy9gBcG3EPbB9rm'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="dAql7XZ85Jy9gBcG3EPbB9rm">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">04/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="dAql7XZ85Jy9gBcG3EPbB9rm">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"G1","pais":"Brasil","titulo":"Oito gigantes da tecnologia recomendam a adoção de criptografia pós-quântica","resumo":"Empresas líderes do setor de tecnologia uniram forças para orientar a transição global para a criptografia pós-quântica. A medida visa proteger dados confidenciais contra futuras ameaças impostas pelos computadores quânticos de altíssimo desempenho. A iniciativa estabelece novos parâmetros internacionais para a segurança da informação na era digital. Organizações públicas e privadas são incentivadas a atualizar suas infraestruturas preventivamente.","link":"https://g1.globo.com/jornal-nacional/noticia/2026/12/03/oito-gigantes-da-tecnologia-recomendam-que-organizacoes-adotem-a-criptografia-pos-quantica-saiba-o-que-e.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"TimesTech","pais":"Estados Unidos","titulo":"Sensores PMUT em Dispositivos Médicos: Miniaturização de Transdutores de Ultrassom via MEMS","resumo":"A integração de transdutores de ultrassom usinados com micro-órgãos (PMUT) representa um avanço significativo na medicina diagnóstica. Essa inovação permite miniaturizar equipamentos de ultrassom mantendo alta precisão e eficiência energética. Com isso, dispositivos vestíveis e ferramentas portáteis ganham maior capacidade de monitoramento contínuo de pacientes. O impacto estende-se à melhoria do acesso a exames preventivos em áreas remotas ou com poucos recursos.","link":"https://timestech.in/pmut-sensors-in-medical-devices-miniaturizing-ultrasound-transducers-through-mems-technology/","categoria":"TECNOLOGIA MÉDICA","lang":"pt"},{"fonte":"Ouest-France","pais":"França","titulo":"REPORTAGEM. “Estamos em uma economia real”: diante da turbulência de Wall Street, a IA francesa demonstra confiança","resumo":"A indústria francesa de inteligência artificial reforça seu otimismo mesmo diante das oscilações de mercado enfrentadas pelas gigantes de tecnologia em Wall Street. Executivos e startups do país destacam que suas soluções estão fundamentadas na economia real e em aplicações práticas do setor produtivo. Esse posicionamento visa atrair novos investimentos estratégicos ao demonstrar sustentabilidade técnica e financeira no crescimento de longo prazo.","link":"https://www.ouest-france.fr/high-tech/intelligence-artificielle/reportage-on-est-sur-une-economie-reelle-face-aux-remous-de-wall-street-lia-francaise-affiche-sa-confiance-062327de-ee6c-11f1-abac-4b71c6510ef6","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Nature","pais":"Inglaterra","titulo":"Medição do índice de refração com sensibilidade sem precedentes","resumo":"Pesquisadores desenvolveram um novo método altamente preciso para medir o índice de refração de materiais com um nível de sensibilidade nunca antes alcançado. Essa inovação tecnológica promete transformar diversas áreas da ciência, facilitando a análise de fluidos biológicos e materiais ópticos avançados. O avanço abre portas para novas aplicações na medicina diagnóstica e no desenvolvimento de componentes fotônicos mais eficientes.","link":"https://www.nature.com/articles/s41377-026-02588-9","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"20 Minutos","pais":"Espanha","titulo":"A exposição da economia espanhola a empresas de inteligência artificial atinge 3,3% do PIB","resumo":"Um estudo revela que a relevância das empresas focadas em inteligência artificial na Espanha já representa 3,3% da produção econômica nacional. Esse avanço reflete a rápida adoção de tecnologias emergentes em diversos setores produtivos do país. O impacto no PIB destaca a transformação digital acelerada e o peso crescente do setor tecnológico no mercado espanhol.","link":"https://www.20minutos.es/lainformacion/economia-y-finanzas/exposicion-economia-espanola-empresas-ia_7069313_0.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"Cibersegurança: Associação Bancária Alemã Alerta que IA Torna Golpistas Mais Rápidos","resumo":"A Associação de Bancos da Alemanha emitiu um alerta significativo sobre o aumento de ataques cibernéticos impulsionados por inteligência artificial. A tecnologia permite que criminosos automatizem golpes, criem conteúdos falsos altamente convincentes e ajam com uma velocidade sem precedentes contra instituições financeiras e clientes. Especialistas reforçam a necessidade urgente de investimentos em sistemas defensivos de segurança e de maior conscientização dos usuários para mitigar fraudes complexas.","link":"https://www.sueddeutsche.de/wirtschaft/cybersicherheit-bankenverband-warnt-ki-macht-betrueger-schneller-dpa.urn-newsml-dpa-com-20090101-261204-930-93970","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"ZDNET Japan","pais":"Japão","titulo":"Fujitsu apresenta nova tecnologia que acelera LLMs em até 10 vezes","resumo":"A Fujitsu anunciou uma nova arquitetura de IA capaz de acelerar os modelos de linguagem em até dez vezes. A tecnologia busca otimizar o uso de recursos computacionais sem comprometer a precisão das respostas. O impacto principal é viabilizar o uso corporativo de LLMs de forma significativamente mais rápida e econômica.","link":"https://japan.zdnet.com/article/35255838/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"news.zdwang.com","pais":"China","titulo":"Novas tecnologias da Xiaomi para eletrodomésticos inteligentes iniciam nova fase em dezembro","resumo":"A Xiaomi anunciou o lançamento de inovações tecnológicas voltadas para sua linha de eletrodomésticos inteligentes a partir de dezembro. A empresa busca expandir seu ecossistema conectado oferecendo soluções de automação residencial mais eficientes e integradas. Essa iniciativa visa fortalecer a presença da marca no mercado global e atender à crescente demanda por casas inteligentes. O movimento destaca o avanço contínuo do setor de eletrônicos de consumo na China.","link":"http://news.zdwang.com/a/202612/04103703.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"ChiniMandi","pais":"Índia","titulo":"Índia projeta US$ 1 trilhão em exportações no ano fiscal atual, afirma Piyush Goyal","resumo":"Durante a Cúpula Global de Tecnologia, o ministro Piyush Goyal destacou a meta ambiciosa da Índia de atingir US$ 1 trilhão em exportações no ano fiscal em vigor. O avanço impulsionado pela inovação tecnológica fortalece a posição do país no comércio internacional. A estratégia reflete o crescimento contínuo do ecossistema de tecnologia e manufatura indiano globalmente.","link":"https://www.chinimandi.com/india-targets-1-trillion-in-exports-in-current-fiscal-year-piyush-goyal-at-global-technology-summit/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"SAPO","pais":"Portugal","titulo":"OpenAI adquire startup de planejamento de viagens com IA","resumo":"A OpenAI anunciou a aquisição de uma startup especializada no planejamento de viagens utilizando inteligência artificial. A movimentação visa integrar capacidades avançadas de personalização e logística aos modelos de linguagem da empresa. Especialistas apontam que a novidade pode transformar o setor de turismo global ao automatizar roteiros complexos. Além disso, a iniciativa reforça a estratégia da OpenAI em expandir sua atuação para ecossistemas de serviços práticos.","link":"https://sapo.pt/artigo/openai-compra-startup-de-planeamento-de-viagens-com-ai-6b12047d9d23ce4b8ad1dcab","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"G1","pais":"Brasil","titulo":"O escândalo da Nvidia e a guerra tecnológica entre Estados Unidos e China","resumo":"As tensões geopolíticas entre as duas maiores potências econômicas ganham um novo capítulo no setor de semicondutores. Investigações e restrições comerciais envolvendo a Nvidia evidenciam a disputa estratégica pelo domínio do mercado de inteligência artificial. O cenário afeta diretamente as cadeias de suprimento globais de hardware avançado. Analistas alertam para o impacto dessas disputas nas inovações tecnológicas globais nos próximos anos.","link":"https://g1.globo.com/podcast/o-assunto/noticia/2026/12/04/o-escandalo-da-nvidia-e-a-guerra-tecnologica-entre-estados-unidos-e-china-o-assunto-1859.ghtml","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"CBS News","pais":"Estados Unidos","titulo":"Empresa de Berkeley desenvolve tecnologia para elevar o nível do solo em áreas vulneráveis a enchentes","resumo":"Uma empresa de engenharia baseada em Berkeley criou uma solução tecnológica promissora para combater as inundações decorrentes das mudanças climáticas. O método consiste em injetar materiais no subsolo de forma controlada para elevar fisicamente a altura dos terrenos vulneráveis. Essa abordagem inovadora pode proteger infraestruturas críticas e áreas urbanas sem a necessidade de evacuações em massa. A tecnologia se destaca como uma alternativa viável para aumentar a resiliência de comunidades litorâneas.","link":"https://www.cbsnews.com/sanfrancisco/news/berkeley-terranova-ground-level-raising-technology-flood/","categoria":"INOVAÇÃO AMBIENTAL","lang":"pt"},{"fonte":"Le Parisien","pais":"França","titulo":"“O mundo precisa da ciência do clima mais do que nunca”: divergências no IPCC sobre o calendário de relatórios","resumo":"Divergências internas no Painel Intergovernamental sobre Mudanças Climáticas (IPCC) ameaçam o cronograma das próximas avaliações globais. Cientistas e diplomatas debatem se os prazos devem ser encurtados para acelerar decisões políticas ou mantidos para garantir o rigor analítico. O impasse ocorre em um momento crítico, com o aumento de eventos climáticos extremos exigindo respostas rápidas da comunidade internacional.","link":"https://www.leparisien.fr/environnement/le-monde-a-plus-que-jamais-besoin-de-la-science-du-climat-fractures-au-sein-du-giec-sur-le-calendrier-de-ses-rapports-04-12-2026-GDTN5WBIABATFFOSNCZUCBIAM4.php","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Guardian","pais":"Inglaterra","titulo":"Os seis maiores momentos do interrogatório de Jensen Huang no Congresso","resumo":"O CEO da Nvidia, Jensen Huang, enfrentou uma sabatina intensa no Congresso americano sobre o avanço da inteligência artificial e a rivalidade tecnológica global. Durante a sessão, parlamentares questionaram o executivo sobre segurança nacional, monopólio de semicondutores e controle de exportações. O evento destacou as crescentes tensões geopolíticas e o papel central dos chips na economia global.","link":"https://www.theguardian.com/technology/2026/dec/03/jensen-huang-congress-biggest-moments","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"El Debate","pais":"Espanha","titulo":"«Quanto mais duradouros forem seus segredos, maior é o seu risco»: como a revolução quântica ameaça nossos dados","resumo":"Os avanços no processamento quântico prometem quebrar os métodos tradicionais de criptografia utilizados para proteger dados confidenciais na internet. Especialistas alertam sobre a urgência de migrar para algoritmos pós-quânticos a fim de resguardar informações críticas antes que a nova tecnologia se torne viável. A transição tecnológica exige investimentos imediatos e a reformulação de protocolos globais de segurança cibernética.","link":"https://www.eldebate.com/ciencia/20261204/cuanto-duraderos-sean-tus-secretos-mayor-riesgo-asi-amenaza-revolucion-cuantica-nuestros-datos_488182.html","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"クラウド Watch","pais":"Japão","titulo":"Hitachi desenvolve tecnologia de segurança voltada para infraestruturas críticas","resumo":"A Hitachi criou uma solução inovadora de cibersegurança projetada para proteger infraestruturas essenciais contra ataques avançados. Durante os testes, o sistema alcançou uma taxa de 81,3% na reprodução autônoma de cenários de ataque simulados. Essa avanço promete reforçar a resiliência operacional de serviços públicos e industriais vitais.","link":"https://cloud.watch.impress.co.jp/docs/news/2161709.html","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"新浪网","pais":"China","titulo":"Associação de Internet da China cria Comitê de Tecnologia de Internet Inteligente","resumo":"A Associação de Internet da China iniciou oficialmente os preparativos para a criação do Comitê de Tecnologia de Internet Inteligente. O novo órgão terá a missão de promover a padronização e o avanço de tecnologias emergentes de inteligência artificial aplicadas à rede. A iniciativa pretende acelerar o desenvolvimento de infraestruturas digitais de próxima geração no país. Espera-se que a medida fortaleça a colaboração entre grandes empresas de tecnologia e institutos de pesquisa.","link":"https://k.sina.com.cn/article_1718493627_666e21bb04001qh2j.html?from=tech","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"News On AIR","pais":"Índia","titulo":"Ministro da Ciência parabeniza ISRO por testes bem-sucedidos em órbita do satélite NVS-03","resumo":"O Ministro da Ciência da Índia parabenizou publicamente a equipe da agência ISRO pela conclusão dos testes em órbita do satélite NVS-03. O equipamento representa um avanço crucial na infraestrutura de navegação e telecomunicações espaciais do país. A missão bem-sucedida reforça o papel estratégico da tecnologia espacial na expansão nacional.","link":"https://newsonair.gov.in/science-minister-dr-jitendra-singh-congratulates-isro-team-on-successful-in-orbit-tests-of-nvs-03-satellite/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"CNN Portugal","pais":"Portugal","titulo":"Seus dados estão seguros por enquanto, mas empresas de IA emitem alerta global","resumo":"Empresas líderes no desenvolvimento de inteligência artificial emitiram um alerta urgente sobre a vulnerabilidade de dados digitais. Apesar de as proteções atuais ainda funcionarem, especialistas afirmam que atores maliciosos já têm acesso a ferramentas altamente sofisticadas. O cenário exige que governos e organizações corporativas revisem imediatamente suas políticas de cibersegurança. A rápida evolução tecnológica impõe novos desafios para a garantia da privacidade individual.","link":"https://cnnportugal.iol.pt/inteligencia-artificial/ia/os-seus-dados-estao-seguros-para-ja-mas-ha-um-alerta-das-empresas-de-ia-que-nao-podemos-subestimar-neste-momento-alguem-ja-tera-esta-tecnologia/20261203/6b11a9df0cf29f111c0f59e8","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"Governo do Estado do Rio de Janeiro","pais":"Brasil","titulo":"Hospital Universitário Pedro Ernesto usa tecnologia 3D para auxiliar cirurgias","resumo":"A impressão tridimensional e o planejamento digital estão transformando os procedimentos cirúrgicos no hospital universitário. A tecnologia permite criar modelos anatômicos precisos dos pacientes antes das intervenções complexas. Com isso, os médicos reduzem substancialmente o tempo de operação e os riscos de complicações pós-operatórias. O avanço representa um grande marco no uso de medicina personalizada no sistema público de saúde.","link":"https://www.rj.gov.br/saude/node/4397","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Reuters","pais":"Estados Unidos","titulo":"NSA e grandes empresas de tecnologia alertam sobre ameaças da inteligência artificial à criptografia","resumo":"A Agência de Segurança Nacional dos EUA juntamente com líderes da indústria de tecnologia emitiram um alerta crucial sobre os riscos que a IA traz aos padrões atuais de criptografia. Os avanços acelerados no processamento algorítmico podem permitir que agentes maliciosos quebrem chaves de segurança tradicionais. Diante desse cenário, especialistas recomendam a transição urgente para métodos criptográficos de nova geração. A medida visa proteger dados confidenciais e garantir a soberania da informação global.","link":"https://www.reuters.com/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"France 24","pais":"França","titulo":"Economia - Jensen Huang admite contrabando de chips da Nvidia para a China: “provavelmente chegaram lá”","resumo":"O CEO da Nvidia, Jensen Huang, reconheceu publicamente a probabilidade de semicondutores avançados da empresa estarem sendo contrabandeados para o mercado chinês. As restrições impostas pelos Estados Unidos tentam limitar o acesso da China a hardware essencial para o avanço da inteligência artificial. O episódio expõe as enormes dificuldades de fiscalização e controle sobre as cadeias globais de suprimento sob sanções geopolíticas.","link":"https://www.france24.com/es/programas/econom%C3%ADa/20261204-jensen-huang-admiti%C3%B3-contrabando-de-chips-de-nvidia-a-china-probablemente-llegaron-all%C3%A1","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"Ex-prestador de serviços da Nasa roubou roda do robô lunar para vender no Facebook","resumo":"Um antigo contrator da agência espacial americana foi acusado de roubar uma roda projetada para um robô de exploração lunar com o objetivo de vendê-la em redes sociais. A peça histórica e de alto valor tecnológico foi recuperada pelas autoridades após investigações federais. O caso bizarro chamou a atenção para a segurança das instalações espaciais e a proteção de patrimônios científicos.","link":"https://www.bbc.com/news/articles/c6rmgld3l4p1o","categoria":"CURIOSIDADES","lang":"pt"},{"fonte":"Las Provincias","pais":"Espanha","titulo":"O escudo térmico da nave Orion: a tecnologia da NASA que protegerá os astronautas ao retornar da Lua","resumo":"A NASA desenvolveu um inovador sistema de proteção térmica para garantir a segurança dos astronautas no retorno de missões lunares profundas. A estrutura foi projetada para suportar temperaturas extremas durante a reentrada na atmosfera terrestre a velocidades sem precedentes. Essa inovação é fundamental para o sucesso do programa Artemis e para a futura exploração humana do espaço.","link":"https://www.lasprovincias.es/ciencia/escudo-termico-nave-orion-rlt_esp-20261203051248-nt_amp.html","categoria":"CIÊNCIA ESPACIAL","lang":"pt"},{"fonte":"Business Wire","pais":"Japão","titulo":"Kioxia desenvolve tecnologia de IA visual interpretável e de alta precisão","resumo":"A Kioxia anunciou a criação de uma nova tecnologia de inteligência artificial voltada para análise visual avançada. O sistema combina elevada precisão diagnóstica com a capacidade de explicar os motivos de suas decisões. A novidade representa um passo importante para a adoção confiável da IA em setores industriais críticos.","link":"https://www.businesswire.com/news/home/20261202619552/en/Kioxia-Develops-High-Accuracy-Interpretable-Visual-AI-Technology","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"新华网","pais":"China","titulo":"Células solares de filme fino orgânico são apontadas como energia do futuro","resumo":"O acadêmico Ling Wen da Academia Chinesa de Engenharia destacou o potencial das células solares orgânicas de filme fino para a transição energética. A tecnologia se caracteriza pelo baixo consumo de materiais, processo de fabricação simplificado e elevada eficiência de geração. A inovação promete reduzir significativamente os custos de produção em larga escala de energia limpa. Especialistas apontam a solução como um pilar estratégico para o alcance de metas de descarbonização.","link":"https://www.news.cn/energy/20261204/9d920e4af9304900b49fecb3831fb41b/c.html","categoria":"ENERGIA","lang":"pt"},{"fonte":"Reuters","pais":"Índia","titulo":"JSW da Índia lança carro de marca própria utilizando tecnologia chinesa","resumo":"A gigante indiana JSW anunciou o lançamento de seu primeiro automóvel de marca própria alavancando tecnologia desenvolvida na China. O movimento busca acelerar a transição da empresa no setor automotivo moderno e de veículos elétricos. A iniciativa evidencia a crescente colaboração industrial e transferência tecnológica entre empresas na Ásia.","link":"https://www.reuters.com/world/china/indias-jsw-launches-own-brand-car-leveraging-chinese-technology-2026-12-03/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"TV Europa","pais":"Portugal","titulo":"IPO de Lisboa adota tecnologia avançada de imagem mamária","resumo":"O Instituto Português de Oncologia de Lisboa passou a dispor de equipamentos de ponta voltados para a imagiologia mamária. A nova tecnologia permite diagnósticos mais precisos e precoces de lesões tumorais complexas. A inovação beneficia diretamente as equipes médicas e melhora significativamente o conforto dos pacientes durante os exames. Trata-se de um avanço crucial para a medicina diagnóstica e preventiva na região.","link":"https://www.tveuropa.pt/noticias/ipo-lisboa-passa-a-dispor-de-avancada-tecnologia-de-imagiologia-mamaria-com-vantagem-para-medicos-e-pacientes/","categoria":"SAÚDE E CIÊNCIA","lang":"pt"},{"fonte":"Universidade Federal de Pelotas","pais":"Brasil","titulo":"UFPel e Polícia Civil unem pesquisa e tecnologia contra crimes cibernéticos","resumo":"Uma nova parceria acadêmica e policial busca desenvolver soluções tecnológicas no combate a fraudes e delitos digitais. Pesquisadores da universidade atuarão no desenvolvimento de softwares e metodologias avançadas de perícia computacional. A cooperação visa acelerar investigações de crimes cibernéticos cada vez mais sofisticados no país. A iniciativa reforça o papel da ciência aplicada na segurança pública.","link":"https://ccs2.ufpel.edu.br/wp/2026/12/03/ufpel-e-policia-civil-unem-pesquisa-e-tecnologia-no-enfrentamento-aos-crimes-ciberneticos/","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"NASA Science (.gov)","pais":"Estados Unidos","titulo":"Europa Clipper da NASA conclui com sucesso manobra de assistência gravitacional da Terra","resumo":"A sonda Europa Clipper da NASA atingiu um marco crucial ao concluir com êxito a sua manobra de assistência gravitacional com a Terra. Esse procedimento utiliza a força da gravidade terrestre para impulsionar a espaçonave em direção a Europa, a promissora lua oceânica de Júpiter. A missão busca investigar o potencial de habitabilidade do oceano subterrâneo existente sob a crosta de gelo do astro. Os dados coletados durante essa etapa confirmam a saúde perfeita de todos os instrumentos de bordo.","link":"https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/","categoria":"EXPLORAÇÃO ESPACIAL","lang":"pt"},{"fonte":"TradingView","pais":"França","titulo":"Inteligência Artificial: crescem as dúvidas em relação à tecnologia","resumo":"O entusiasmo inicial em torno da inteligência artificial generativa começa a ceder espaço a questionamentos sobre retorno financeiro e viabilidade comercial. Investidores expressam receio quanto aos custos elevados de infraestrutura computacional e ao risco de uma bolha especulativa no setor. O mercado exige agora demonstrações concretas de ganhos de produtividade e aplicações operacionais sustentáveis.","link":"https://fr.tradingview.com/news/reuters.com,2026:newsml_L8N47E2JG:0/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Sky News","pais":"Inglaterra","titulo":"Devemos nos preocupar com a IA superando a tecnologia que protege nossas informações?","resumo":"Especialistas em segurança cibernética alertam para os riscos crescentes da inteligência artificial superar os métodos tradicionais de criptografia e proteção de dados. À medida que os modelos de IA se tornam mais sofisticados, a capacidade de quebrar senhas e explorar vulnerabilidades aumenta drasticamente. O cenário exige o desenvolvimento urgente de novas defesas digitais para conter possíveis ataques globais.","link":"https://news.sky.com/video/should-we-be-worried-about-ai-outsmarting-technology-that-keeps-our-information-safe-13619761","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"Xataka","pais":"Espanha","titulo":"Opel demite 600 funcionários para adotar tecnologia chinesa","resumo":"A fabricante de automóveis Opel anunciou a redução de 600 funcionários como parte de uma reestruturação para integrar tecnologias de origem chinesa. A decisão reflete a forte pressão competitiva e a transição acelerada da indústria automobilística europeia rumo aos veículos elétricos. O movimento sinaliza a crescente dependência do setor ocidental em relação ao ecossistema tecnológico asiático.","link":"https://www.xataka.com/movilidad/despedir-al-40-sus-ingenieros-opel-anuncia-que-empezara-a-utilizar-tecnologia-china","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"客观日本","pais":"Japão","titulo":"Universidade de Tóquio descobre nova espécie de alga marinha no Japão","resumo":"Pesquisadores da Universidade de Ciência e Tecnologia Marinha de Tóquio identificaram uma nova espécie de alga verde Aonori. A planta aquática revelou-se amplamente distribuída ao longo de todo o arquipélago japonês. A descoberta traz novas perspectivas para a biodiversidade marinha e a indústria alimentícia local.","link":"https://www.keguanjp.com/kgjp_keji/kgjp_kj_smkx/pt20261204000011.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"福州大学","pais":"China","titulo":"Pesquisa da Universidade de Fuzhou é publicada na prestigiada revista Science","resumo":"A equipe de pesquisa liderada pelo professor Bai Songyan da Universidade de Fuzhou teve seu estudo mais recente publicado na revista Science. O trabalho traz avanços expressivos na área de ciência de materiais, apresentando descobertas com alto potencial de aplicação industrial. A publicação reforça a posição de destaque do ecossistema acadêmico chinês no cenário científico internacional. Os resultados abrem novas fronteiras para o desenvolvimento de materiais tecnológicos avançados.","link":"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5aWUR3UDNXUUJQd2dENVRrRldIdEJpM1hBeUp1MG9Ob2UwUEZDaG9FeVM2Z0lQcGx1Z2N5eXBkRGNwNVd5SVRpRG1iamxwWmRiREg4LXk0cw?oc=5","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Textile Magazine","pais":"Índia","titulo":"Tesco revelará tecnologia de ponta em lâminas CF-PAG na India ITME 2026","resumo":"A Tesco se prepara para apresentar a sua inovadora tecnologia de lâminas CF-PAG durante o evento internacional India ITME 2026. A novidade promete elevar os padrões industriais ao oferecer maior eficiência e alto rendimento operacional. O anúncio projeta a Índia como um importante centro global para exibições e avanços de engenharia.","link":"https://www.indiantextilemagazine.in/tesco-set-to-unveil-cutting-edge-cf-pag-blade-technology-at-india-itme-2026/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Expresso","pais":"Portugal","titulo":"EUA alertam para riscos da IA na segurança de dados e questionam preparo de Portugal","resumo":"Um relatório emitido por autoridades dos Estados Unidos alertou para os riscos crescentes da IA na proteção de dados estratégicos. O documento levanta questionamentos sobre a capacidade de resposta e preparação de países europeus, incluindo Portugal. Especialistas locais destacam a necessidade premente de investimentos em governança digital e infraestrutura de defesa. A pressão internacional deve acelerar a implementação de novas diretrizes de segurança no país.","link":"https://expresso.pt/podcasts/economia-dia-a-dia/2026-12-03-eua-alertam-para-os-riscos-da-ia-na-seguranca-dos-dados-portugal-esta-preparado--4e82f79f","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"BBC","pais":"Brasil","titulo":"Empresas de tecnologia exigem medidas urgentes de segurança contra ameaças de IA","resumo":"Líderes do setor de tecnologia emitiram um alerta conjunto exigindo padrões mais rigorosos de segurança digital. O avanço acelerado das ferramentas de inteligência artificial tem facilitado ataques cibernéticos altamente automatizados e complexos. O grupo defende a criação imediata de regulamentações e proteções técnicas reforçadas. A colaboração global é vista como fundamental para conter riscos emergentes.","link":"https://www.bbc.com/portuguese/articles/cm5y12d2y90yo","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"NASA (.gov)","pais":"Estados Unidos","titulo":"NASA X-59: A ciência por trás da aerodinâmica supersônica silenciosa da aeronave","resumo":"O projeto experimental X-59 da NASA está redefinindo os limites da aviação supersônica ao focar na redução substancial do estrondo sônico. Seu design alongado e superfícies aerodinâmicas exclusivas distribuem as ondas de choque antes que elas se unam e causem um barulho ensurdecedor no solo. Essa inovação visa viabilizar voos comerciais acima da velocidade do som sobre áreas habitadas sem causar perturbações sonoras. Os testes práticos prometem abrir caminho para uma nova era de viagens aéreas ultrarrápidas.","link":"https://www.nasa.gov/blogs/quesst/2026/12/03/nasa-x-59-explainer-science-behind-x-59s-quiet-supersonic-shape/","categoria":"AEROSPACIAL","lang":"pt"},{"fonte":"Univers Freebox","pais":"França","titulo":"Freebox e Free Mobile: Free revela nova política de privacidade e dados de assinantes poderão treinar modelos de IA","resumo":"A operadora francesa de telecomunicações Free atualizou sua política de privacidade para permitir o uso de dados de usuários no treinamento de seus modelos de IA. A mudança causou forte reação entre defensores da proteção de dados e consumidores preocupados com a privacidade de suas conexões. A medida reacende o debate sobre os limites legais do uso de informações pessoais pelas empresas de tecnologia na Europa.","link":"https://www.universfreebox.com/article/602159/freebox-et-free-mobile-free-devoile-sa-nouvelle-politique-de-confidentialite-les-donnees-de-ses-abonnes-pourront-servir-a-entrainer-ses-modeles-dia","categoria":"PRIVACIDADE","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"Tecnologia de reconhecimento facial da polícia leva a prisões em Wisbech","resumo":"A polícia britânica utilizou sistemas avançados de reconhecimento facial em tempo real para identificar e prender suspeitos de crimes na cidade de Wisbech. A operação bem-sucedida demonstra o impacto direto da tecnologia na segurança pública do Reino Unido. No entanto, o uso ostensivo dessas ferramentas continua a alimentar debates sobre privacidade e vigilância estatal.","link":"https://www.bbc.com/news/articles/cqd01y2rj0lmo","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Ayuntamiento de Puertollano","pais":"Espanha","titulo":"Pessoas com deficiência em Puertollano reivindicam tecnologia e inteligência artificial com foco social","resumo":"Diversos grupos comunitários reuniram-se para exigir o desenvolvimento de ferramentas tecnológicas inclusivas que atendam às necessidades de pessoas com deficiência. O foco principal é direcionar as inovações em inteligência artificial para a criação de soluções que promovam acessibilidade e autonomia. O movimento busca garantir que o avanço tecnológico proporcione um impacto social verdadeiramente positivo.","link":"https://www.puertollano.es/las-personas-con-discapacidad-de-puertollano-reivindican-una-tecnologia-y-una-inteligencia-artificial-con-enfoque-social/","categoria":"INCLUSÃO DIGITAL","lang":"pt"},{"fonte":"客观日本","pais":"Japão","titulo":"Japão cria Instituto de Estratégia de Tecnologias Críticas para segurança econômica","resumo":"O governo japonês estabeleceu formalmente o Instituto de Estratégia de Tecnologias Críticas para fortalecer a formulação de políticas públicas. A instituição concentrará esforços na pesquisa de tecnologias essenciais para garantir a segurança nacional e econômica. A iniciativa busca posicionar o país de maneira soberana diante das transformações tecnológicas globais.","link":"https://www.keguanjp.com/kgjp_zhengc/kgjp_zhengc/pt20261204000014.html","categoria":"POLÍTICA TECNOLÓGICA","lang":"pt"},{"fonte":"中国新闻网","pais":"China","titulo":"Consenso em normas acelera validação da tecnologia 6G em cenários industriais","resumo":"O avanço na padronização técnica está acelerando a realização de testes de validação do 6G focados em aplicações industriais. As novas especificações visam garantir ultra-baixa latência e conexões massivas essenciais para fábricas inteligentes. A iniciativa coloca o setor fabril na vanguarda da adoção de redes móveis de próxima geração. Espera-se que esses testes impulsionem a integração da manufatura pesada com a economia digital.","link":"https://www.chinanews.com.cn/cj/2026/12-04/10742545.shtml","categoria":"TELECOMUNICAÇÕES","lang":"pt"},{"fonte":"HR News","pais":"Índia","titulo":"GCCs da Índia em 2027: 6 mudanças estratégicas em talento, tecnologia e liderança","resumo":"Um relatório recente destaca como os Centros Globais de Capacidade (GCCs) na Índia passarão por transformações relevantes até o ano de 2027. O estudo aponta seis grandes transições focadas na atração de talentos, integração tecnológica e evolução da liderança corporativa. O movimento consolida a Índia como um hub global estratégico para grandes empresas.","link":"https://www.peoplematters.in/article/business/indias-gccs-in-2027-6-talent-technology-and-leadership-shifts-to-watch-53738","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Público","pais":"Portugal","titulo":"Como a tecnologia está dando voz a estudantes com limitações de fala","resumo":"Ferramentas tecnológicas de comunicação alternativa estão transformando a inclusão educacional ao dar voz a alunos com deficiências severas. Os sistemas adaptativos utilizam síntese de voz e algoritmos inteligentes para permitir a interação em tempo real nas salas de aula. A implementação desses recursos melhora o desenvolvimento cognitivo e a socialização dos estudantes afetados. A iniciativa consolida a acessibilidade digital como pilar fundamental no ensino moderno.","link":"https://www.publico.pt/2026/12/03/estudiop/noticia/tecnologia-voz-alunos-nao-conseguem-falar-2196430","categoria":"TECNOLOGIA ASSISTIVA","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brasil","titulo":"Indústria química receberá incentivos do governo para investimentos em ciência e inovação","resumo":"O governo federal anunciou novas medidas de estímulo econômico direcionadas ao setor químico nacional. Empresas que aplicarem recursos em pesquisa científica e desenvolvimento de produtos inovadores terão benefícios fiscais exclusivos. O objetivo central da política pública é modernizar a indústria e aumentar a competitividade no mercado internacional. A ação estimula parcerias diretas entre corporações e centros de pesquisa.","link":"https://www.cnnbrasil.com.br/ciencia/industria-quimica-que-investir-em-ciencia-recebera-incentivos-do-governo-medida-busca-impulsionar-o-setor-com-pesquisa-e-inovacao/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"USC Viterbi School of Engineering","pais":"Estados Unidos","titulo":"USC lança novo programa de mestrado em Ciência e Tecnologia de Semicondutores","resumo":"A University of Southern California (USC) anunciou a criação de um programa acadêmico avançado focado na fabricação e design de semicondutores. A iniciativa atende à crescente demanda global por profissionais qualificados na cadeia de suprimentos de chips essenciais. O currículo combina teoria avançada em física de materiais e práticas diretas em laboratórios de ponta. Essa medida busca fortalecer a soberania tecnológica e impulsionar a inovação no setor microeletrônico.","link":"https://viterbischool.usc.edu/news/2026/12/usc-viterbi-launches-masters-in-semiconductor-science-and-technology/","categoria":"EDUCAÇÃO E TECNOLOGIA","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"Empresas de tecnologia fazem apelo urgente por segurança avançada diante da ameaça da IA","resumo":"Líderes do setor de tecnologia emitiram um alerta global solicitando a implementação imediata de protocolos de segurança reforçados para conter os riscos da inteligência artificial. O avanço acelerado de sistemas autônomos levanta preocupações sobre ataques cibernéticos em grande escala e desinformação. As corporações pedem cooperação internacional para regulamentar e proteger a infraestrutura digital crítica.","link":"https://www.bbc.com/news/articles/cm9w9xrkqk5no","categoria":"IA E SEGURANÇA","lang":"pt"},{"fonte":"Interempresas Media","pais":"Espanha","titulo":"Sicnova assina acordo de distribuição exclusiva da tecnologia CFIP da Reinforce3D na Espanha e Portugal","resumo":"A empresa espanhola Sicnova fechou uma parceria estratégica para comercializar com exclusividade a tecnologia de reforço de fibras da Reinforce3D na Península Ibérica. O processo patenteado permite aumentar drasticamente a resistência mecânica de peças produzidas por impressão 3D industrial. A aliança fortalece a cadeia de suprimentos avançada e impulsiona a fabricação aditiva na região.","link":"https://www.interempresas.net/Fabricacion-aditiva/671755-Sicnova-firma-acuerdo-distribucion-exclusivo-tecnologia-CFIP-Reinforce3D-Espana-Portugal.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"G1","pais":"Brazil","titulo":"Eight tech giants recommend adopting post-quantum cryptography","resumo":"Leading technology companies have joined forces to guide the global transition to post-quantum cryptography. The measure aims to protect sensitive data against future threats posed by high-performance quantum computers. The initiative establishes new international parameters for information security in the digital age. Public and private organizations are encouraged to proactively upgrade their infrastructures.","link":"https://g1.globo.com/jornal-nacional/noticia/2026/12/03/oito-gigantes-da-tecnologia-recomendam-que-organizacoes-adotem-a-criptografia-pos-quantica-saiba-o-que-e.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"TimesTech","pais":"United States","titulo":"PMUT Sensors in Medical Devices: Miniaturizing Ultrasound Transducers via MEMS","resumo":"The integration of piezoelectric micromachined ultrasonic transducers (PMUTs) represents a significant breakthrough in diagnostic medicine. This innovation makes it possible to miniaturize ultrasound equipment while maintaining high precision and energy efficiency. As a result, wearable devices and portable tools gain enhanced capabilities for continuous patient monitoring. The impact extends to improving access to preventive screenings in remote or resource-limited areas.","link":"https://timestech.in/pmut-sensors-in-medical-devices-miniaturizing-ultrasound-transducers-through-mems-technology/","categoria":"MEDICAL TECHNOLOGY","lang":"en"},{"fonte":"Ouest-France","pais":"France","titulo":"REPORT. 'We are in a real economy': amid Wall Street turbulence, French AI displays confidence","resumo":"The French artificial intelligence industry is reinforcing its optimism even in the face of market fluctuations faced by tech giants on Wall Street. Executives and startups in the country emphasize that their solutions are grounded in the real economy and practical applications within the productive sector. This positioning aims to attract new strategic investments by demonstrating technical and financial sustainability for long-term growth.","link":"https://www.ouest-france.fr/high-tech/intelligence-artificielle/reportage-on-est-sur-une-economie-reelle-face-aux-remous-de-wall-street-lia-francaise-affiche-sa-confiance-062327de-ee6c-11f1-abac-4b71c6510ef6","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Nature","pais":"England","titulo":"Refractive index measurement with unprecedented sensitivity","resumo":"Researchers have developed a highly precise new method for measuring the refractive index of materials with a level of sensitivity never before achieved. This technological innovation promises to transform various areas of science by facilitating the analysis of biological fluids and advanced optical materials. The breakthrough opens doors to new applications in diagnostic medicine and the development of more efficient photonic components.","link":"https://www.nature.com/articles/s41377-026-02588-9","categoria":"SCIENCE","lang":"en"},{"fonte":"20 Minutos","pais":"Spain","titulo":"Spanish economy's exposure to artificial intelligence companies reaches 3.3% of GDP","resumo":"A study reveals that the relevance of companies focused on artificial intelligence in Spain already accounts for 3.3% of national economic output. This progress reflects the rapid adoption of emerging technologies across various productive sectors in the country. The impact on GDP highlights accelerated digital transformation and the growing weight of the technology sector in the Spanish market.","link":"https://www.20minutos.es/lainformacion/economia-y-finanzas/exposicion-economia-espanola-empresas-ia_7069313_0.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"Cybersecurity: German Banking Association Warns That AI Makes Scammers Faster","resumo":"The Association of German Banks has issued a strong warning regarding the increase in cyberattacks driven by artificial intelligence. The technology enables criminals to automate scams, create highly convincing deepfakes, and act with unprecedented speed against financial institutions and customers. Experts emphasize the urgent need for investments in defensive security systems and greater user awareness to mitigate complex fraud.","link":"https://www.sueddeutsche.de/wirtschaft/cybersicherheit-bankenverband-warnt-ki-macht-betrueger-schneller-dpa.urn-newsml-dpa-com-20090101-261204-930-93970","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"ZDNET Japan","pais":"Japan","titulo":"Fujitsu unveils new technology that accelerates LLMs by up to 10 times","resumo":"Fujitsu has announced a new AI architecture capable of accelerating language models by up to ten times. The technology aims to optimize the use of computational resources without compromising the accuracy of responses. The main impact is making the corporate use of LLMs significantly faster and more cost-effective.","link":"https://japan.zdnet.com/article/35255838/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"news.zdwang.com","pais":"China","titulo":"Xiaomi's new smart home appliance technologies kick off a new phase in December","resumo":"Xiaomi has announced the launch of technological innovations aimed at its line of smart appliances starting in December. The company seeks to expand its connected ecosystem by offering more efficient and integrated home automation solutions. This initiative aims to strengthen the brand's presence in the global market and meet the growing demand for smart homes. The move highlights the continuous advancement of the consumer electronics sector in China.","link":"http://news.zdwang.com/a/202612/04103703.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"ChiniMandi","pais":"India","titulo":"India projects $1 trillion in exports in the current fiscal year, says Piyush Goyal","resumo":"During the Global Technology Summit, Minister Piyush Goyal highlighted India's ambitious goal of reaching $1 trillion in exports in the current fiscal year. The progress driven by technological innovation strengthens the country's position in international trade. The strategy reflects the continuous growth of India's technology and manufacturing ecosystem globally.","link":"https://www.chinimandi.com/india-targets-1-trillion-in-exports-in-current-fiscal-year-piyush-goyal-at-global-technology-summit/","categoria":"ECONOMY","lang":"en"},{"fonte":"SAPO","pais":"Portugal","titulo":"OpenAI acquires AI travel planning startup","resumo":"OpenAI has announced the acquisition of a startup specializing in AI-driven travel planning. The move aims to integrate advanced personalization and logistics capabilities into the company's language models. Experts point out that this development could transform the global tourism industry by automating complex itineraries. Furthermore, the initiative reinforces OpenAI's strategy to expand its footprint into practical service ecosystems.","link":"https://sapo.pt/artigo/openai-compra-startup-de-planeamento-de-viagens-com-ai-6b12047d9d23ce4b8ad1dcab","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"G1","pais":"Brazil","titulo":"The Nvidia scandal and the tech war between the United States and China","resumo":"Geopolitical tensions between the two major economic powers have entered a new chapter in the semiconductor sector. Investigations and trade restrictions involving Nvidia highlight the strategic battle for dominance in the artificial intelligence market. The scenario directly affects global supply chains for advanced hardware. Analysts warn of the impact these disputes will have on global technological innovations in the coming years.","link":"https://g1.globo.com/podcast/o-assunto/noticia/2026/12/04/o-escandalo-da-nvidia-e-a-guerra-tecnologica-entre-estados-unidos-e-china-o-assunto-1859.ghtml","categoria":"TRENDS","lang":"en"},{"fonte":"CBS News","pais":"United States","titulo":"Berkeley company develops technology to raise ground levels in flood-prone areas","resumo":"A Berkeley-based engineering company has created a promising technological solution to combat flooding driven by climate change. The method involves injecting materials into the subsurface in a controlled manner to physically raise the elevation of vulnerable terrain. This innovative approach can protect critical infrastructure and urban areas without the need for mass evacuations. The technology stands out as a viable alternative to increase the resilience of coastal communities.","link":"https://www.cbsnews.com/sanfrancisco/news/berkeley-terranova-ground-level-raising-technology-flood/","categoria":"ENVIRONMENTAL INNOVATION","lang":"en"},{"fonte":"Le Parisien","pais":"France","titulo":"'The world needs climate science more than ever': divisions within the IPCC over report schedule","resumo":"Internal divisions within the Intergovernmental Panel on Climate Change (IPCC) threaten the schedule of upcoming global assessments. Scientists and diplomats are debating whether deadlines should be shortened to accelerate political decisions or maintained to ensure analytical rigor. The impasse comes at a critical time, with the rise of extreme weather events demanding rapid responses from the international community.","link":"https://www.leparisien.fr/environnement/le-monde-a-plus-que-jamais-besoin-de-la-science-du-climat-fractures-au-sein-du-giec-sur-le-calendrier-de-ses-rapports-04-12-2026-GDTN5WBIABATFFOSNCZUCBIAM4.php","categoria":"SCIENCE","lang":"en"},{"fonte":"The Guardian","pais":"England","titulo":"The six biggest moments from Jensen Huang's congressional grilling","resumo":"Nvidia CEO Jensen Huang faced intense questioning in the US Congress regarding the advancement of artificial intelligence and global tech rivalry. During the hearing, lawmakers questioned the executive on national security, semiconductor monopolies, and export controls. The event highlighted growing geopolitical tensions and the central role of chips in the global economy.","link":"https://www.theguardian.com/technology/2026/dec/03/jensen-huang-congress-biggest-moments","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"El Debate","pais":"Spain","titulo":"'The longer your secrets last, the greater the risk': how the quantum revolution threatens our data","resumo":"Advances in quantum processing promise to break traditional encryption methods used to protect sensitive data on the internet. Experts are warning about the urgency of migrating to post-quantum algorithms in order to safeguard critical information before the new technology becomes viable. The technological transition requires immediate investments and the overhaul of global cybersecurity protocols.","link":"https://www.eldebate.com/ciencia/20261204/cuanto-duraderos-sean-tus-secretos-mayor-riesgo-asi-amenaza-revolucion-cuantica-nuestros-datos_488182.html","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"クラウド Watch","pais":"Japan","titulo":"Hitachi develops security technology targeting critical infrastructure","resumo":"Hitachi has created an innovative cybersecurity solution designed to protect essential infrastructure against advanced attacks. During testing, the system achieved an 81.3% success rate in the autonomous reproduction of simulated attack scenarios. This breakthrough promises to bolster the operational resilience of vital public and industrial services.","link":"https://cloud.watch.impress.co.jp/docs/news/2161709.html","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"新浪网","pais":"China","titulo":"China Internet Association establishes Intelligent Internet Technology Committee","resumo":"The Internet Society of China has officially initiated preparations for the creation of the Intelligent Internet Technology Committee. The new body will be tasked with promoting the standardization and advancement of emerging artificial intelligence technologies applied to the network. The initiative aims to accelerate the development of next-generation digital infrastructure in the country. The measure is expected to strengthen collaboration between major technology companies and research institutes.","link":"https://k.sina.com.cn/article_1718493627_666e21bb04001qh2j.html?from=tech","categoria":"INNOVATION","lang":"en"},{"fonte":"News On AIR","pais":"India","titulo":"Science Minister congratulates ISRO on successful in-orbit tests of NVS-03 satellite","resumo":"India's Science Minister publicly congratulated the ISRO agency team on the completion of the in-orbit tests of the NVS-03 satellite. The equipment represents a crucial advancement in the country's space navigation and telecommunications infrastructure. The successful mission reinforces the strategic role of space technology in national expansion.","link":"https://newsonair.gov.in/science-minister-dr-jitendra-singh-congratulates-isro-team-on-successful-in-orbit-tests-of-nvs-03-satellite/","categoria":"SCIENCE","lang":"en"},{"fonte":"CNN Portugal","pais":"Portugal","titulo":"Your data is safe for now, but AI companies issue global warning","resumo":"Leading artificial intelligence development companies have issued an urgent warning about the vulnerability of digital data. Although current protections still function, experts state that malicious actors already have access to highly sophisticated tools. The scenario requires governments and corporate organizations to immediately review their cybersecurity policies. Rapid technological evolution imposes new challenges for guaranteeing individual privacy.","link":"https://cnnportugal.iol.pt/inteligencia-artificial/ia/os-seus-dados-estao-seguros-para-ja-mas-ha-um-alerta-das-empresas-de-ia-que-nao-podemos-subestimar-neste-momento-alguem-ja-tera-esta-tecnologia/20261203/6b11a9df0cf29f111c0f59e8","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"Governo do Estado do Rio de Janeiro","pais":"Brazil","titulo":"Pedro Ernesto University Hospital uses 3D technology to assist surgeries","resumo":"Three-dimensional printing and digital planning are transforming surgical procedures at the university hospital. The technology makes it possible to create precise anatomical models of patients prior to complex interventions. As a result, doctors substantially reduce operating times and the risks of post-operative complications. The advancement represents a major milestone in the use of personalized medicine in the public health system.","link":"https://www.rj.gov.br/saude/node/4397","categoria":"SCIENCE","lang":"en"},{"fonte":"Reuters","pais":"United States","titulo":"NSA and major tech companies warn of artificial intelligence threats to encryption","resumo":"The U.S. National Security Agency, along with technology industry leaders, issued a crucial warning regarding the risks that AI poses to current encryption standards. Accelerated advances in algorithmic processing could allow malicious agents to break traditional security keys. Faced with this scenario, experts recommend an urgent transition to next-generation cryptographic methods. The measure aims to protect confidential data and ensure global information sovereignty.","link":"https://www.reuters.com/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"France 24","pais":"France","titulo":"Economy - Jensen Huang admits Nvidia chip smuggling to China: 'probably got there'","resumo":"Nvidia CEO Jensen Huang publicly acknowledged the probability that the company's advanced semiconductors are being smuggled into the Chinese market. Restrictions imposed by the United States attempt to limit China's access to hardware essential for the advancement of artificial intelligence. The episode exposes the enormous difficulties of oversight and control over global supply chains under geopolitical sanctions.","link":"https://www.france24.com/es/programas/econom%C3%ADa/20261204-jensen-huang-admiti%C3%B3-contrabando-de-chips-de-nvidia-a-china-probablemente-llegaron-all%C3%A1","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"BBC","pais":"England","titulo":"Former NASA contractor stole lunar rover wheel to sell on Facebook","resumo":"A former contractor for the U.S. space agency has been accused of stealing a wheel designed for a lunar exploration rover with the intent of selling it on social media. The historic piece of high technological value was recovered by authorities after federal investigations. The bizarre case drew attention to the security of space facilities and the protection of scientific heritage.","link":"https://www.bbc.com/news/articles/c6rmgld3l4p1o","categoria":"CURIOSITIES","lang":"en"},{"fonte":"Las Provincias","pais":"Spain","titulo":"The Orion spacecraft heat shield: NASA technology that will protect astronauts returning from the Moon","resumo":"NASA has developed an innovative thermal protection system to ensure astronaut safety upon returning from deep lunar missions. The structure was designed to withstand extreme temperatures during reentry into Earth's atmosphere at unprecedented speeds. This innovation is fundamental to the success of the Artemis program and future human space exploration.","link":"https://www.lasprovincias.es/ciencia/escudo-termico-nave-orion-rlt_esp-20261203051248-nt_amp.html","categoria":"SPACE SCIENCE","lang":"en"},{"fonte":"Business Wire","pais":"Japan","titulo":"Kioxia develops high-accuracy, interpretable visual AI technology","resumo":"Kioxia announced the creation of a new artificial intelligence technology aimed at advanced visual analysis. The system combines high diagnostic accuracy with the ability to explain the reasoning behind its decisions. The novelty represents an important step toward the reliable adoption of AI in critical industrial sectors.","link":"https://www.businesswire.com/news/home/20261202619552/en/Kioxia-Develops-High-Accuracy-Interpretable-Visual-AI-Technology","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"新华网","pais":"China","titulo":"Organic thin-film solar cells highlighted as energy of the future","resumo":"Chinese Academy of Engineering academic Ling Wen highlighted the potential of organic thin-film solar cells for the energy transition. The technology is characterized by low material consumption, a simplified manufacturing process, and high generation efficiency. The innovation promises to significantly reduce large-scale production costs for clean energy. Experts point to the solution as a strategic pillar for achieving decarbonization goals.","link":"https://www.news.cn/energy/20261204/9d920e4af9304900b49fecb3831fb41b/c.html","categoria":"ENERGY","lang":"en"},{"fonte":"Reuters","pais":"India","titulo":"India's JSW launches own-brand car utilizing Chinese technology","resumo":"Indian giant JSW announced the launch of its first own-brand automobile, leveraging technology developed in China. The move seeks to accelerate the company's transition in the modern automotive and electric vehicle sector. The initiative highlights growing industrial collaboration and technology transfer between companies in Asia.","link":"https://www.reuters.com/world/china/indias-jsw-launches-own-brand-car-leveraging-chinese-technology-2026-12-03/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"TV Europa","pais":"Portugal","titulo":"Lisbon IPO adopts advanced breast imaging technology","resumo":"The Portuguese Institute of Oncology in Lisbon has acquired cutting-edge equipment focused on breast imaging. The new technology enables more precise and early diagnoses of complex tumor lesions. The innovation directly benefits medical teams and significantly improves patient comfort during examinations. This is a crucial advancement for diagnostic and preventive medicine in the region.","link":"https://www.tveuropa.pt/noticias/ipo-lisboa-passa-a-dispor-de-avancada-tecnologia-de-imagiologia-mamaria-com-vantagem-para-medicos-e-pacientes/","categoria":"HEALTH AND SCIENCE","lang":"en"},{"fonte":"Universidade Federal de Pelotas","pais":"Brazil","titulo":"UFPel and Civil Police unite research and technology against cybercrimes","resumo":"A new academic and law enforcement partnership seeks to develop technological solutions to combat digital fraud and crimes. University researchers will work on developing software and advanced computer forensics methodologies. The cooperation aims to accelerate investigations into increasingly sophisticated cybercrimes in the country. The initiative reinforces the role of applied science in public safety.","link":"https://ccs2.ufpel.edu.br/wp/2026/12/03/ufpel-e-policia-civil-unem-pesquisa-e-tecnologia-no-enfrentamento-aos-crimes-ciberneticos/","categoria":"SECURITY","lang":"en"},{"fonte":"NASA Science (.gov)","pais":"United States","titulo":"NASA's Europa Clipper successfully completes Earth gravity assist maneuver","resumo":"NASA's Europa Clipper spacecraft reached a crucial milestone by successfully completing its Earth gravity assist maneuver. This procedure utilizes the force of Earth's gravity to propel the spacecraft toward Europa, Jupiter's promising ocean moon. The mission seeks to investigate the habitability potential of the subterranean ocean existing beneath the celestial body's ice crust. Data collected during this stage confirm the perfect health of all onboard instruments.","link":"https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/","categoria":"SPACE EXPLORATION","lang":"en"},{"fonte":"TradingView","pais":"France","titulo":"Artificial Intelligence: Doubts Growing Regarding the Technology","resumo":"The initial enthusiasm surrounding generative artificial intelligence is beginning to give way to questions about financial return and commercial viability. Investors are expressing concern over the high costs of computing infrastructure and the risk of a speculative bubble in the sector. The market is now demanding concrete demonstrations of productivity gains and sustainable operational applications.","link":"https://fr.tradingview.com/news/reuters.com,2026:newsml_L8N47E2JG:0/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Sky News","pais":"England","titulo":"Should We Be Worried About AI Outsmarting the Technology That Keeps Our Information Safe?","resumo":"Cybersecurity experts are warning of the growing risks of artificial intelligence surpassing traditional encryption and data protection methods. As AI models become more sophisticated, the ability to crack passwords and exploit vulnerabilities increases dramatically. This scenario requires the urgent development of new digital defenses to curb potential global attacks.","link":"https://news.sky.com/video/should-we-be-worried-about-ai-outsmarting-technology-that-keeps-our-information-safe-13619761","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"Xataka","pais":"Spain","titulo":"Opel Lays Off 600 Employees to Adopt Chinese Technology","resumo":"Automaker Opel has announced the reduction of 600 employees as part of a restructuring to integrate technology of Chinese origin. The decision reflects intense competitive pressure and the European automotive industry's accelerated transition toward electric vehicles. The move signals the Western sector's growing dependence on the Asian technological ecosystem.","link":"https://www.xataka.com/movilidad/despedir-al-40-sus-ingenieros-opel-anuncia-que-empezara-a-utilizar-tecnologia-china","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"客观日本","pais":"Japan","titulo":"University of Tokyo Discovers New Species of Marine Algae in Japan","resumo":"Researchers at the Tokyo University of Marine Science and Technology have identified a new species of Aonori green algae. The aquatic plant was found to be widely distributed throughout the entire Japanese archipelago. The discovery opens new perspectives for marine biodiversity and the local food industry.","link":"https://www.keguanjp.com/kgjp_keji/kgjp_kj_smkx/pt20261204000011.html","categoria":"SCIENCE","lang":"en"},{"fonte":"福州大学","pais":"China","titulo":"Fuzhou University Research Published in Prestigious Science Journal","resumo":"The research team led by Professor Bai Songyan from Fuzhou University has had its latest study published in Science magazine. The work brings expressive advancements in the field of materials science, presenting discoveries with high potential for industrial application. The publication reinforces the prominent position of the Chinese academic ecosystem in the international scientific arena. The results open new frontiers for the development of advanced technological materials.","link":"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5aWUR3UDNXUUJQd2dENVRrRldIdEJpM1hBeUp1MG9Ob2UwUEZDaG9FeVM2Z0lQcGx1Z2N5eXBkRGNwNVd5SVRpRG1iamxwWmRiREg4LXk0cw?oc=5","categoria":"SCIENCE","lang":"en"},{"fonte":"The Textile Magazine","pais":"India","titulo":"Tesco to Reveal Cutting-Edge CF-PAG Blade Technology at India ITME 2026","resumo":"Tesco is preparing to showcase its innovative CF-PAG blade technology during the international India ITME 2026 event. The new development promises to raise industrial standards by offering greater efficiency and high operational yield. The announcement projects India as an important global hub for engineering exhibitions and advancements.","link":"https://www.indiantextilemagazine.in/tesco-set-to-unveil-cutting-edge-cf-pag-blade-technology-at-india-itme-2026/","categoria":"INNOVATION","lang":"en"},{"fonte":"Expresso","pais":"Portugal","titulo":"US Warns of AI Risks in Data Security and Questions Portugal's Readiness","resumo":"A report issued by United States authorities has warned of the growing risks of AI in the protection of strategic data. The document raises questions regarding the response capacity and preparedness of European countries, including Portugal. Local experts highlight the pressing need for investments in digital governance and defense infrastructure. International pressure is expected to accelerate the implementation of new security guidelines in the country.","link":"https://expresso.pt/podcasts/economia-dia-a-dia/2026-12-03-eua-alertam-para-os-riscos-da-ia-na-seguranca-dos-dados-portugal-esta-preparado--4e82f79f","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"BBC","pais":"Brazil","titulo":"Tech Companies Demand Urgent Security Measures Against AI Threats","resumo":"Technology sector leaders have issued a joint alert demanding more rigorous digital security standards. The accelerated advancement of artificial intelligence tools has facilitated highly automated and complex cyberattacks. The group advocates for the immediate creation of regulations and reinforced technical protections. Global collaboration is seen as fundamental to curbing emerging risks.","link":"https://www.bbc.com/portuguese/articles/cm5y12d2y90yo","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"NASA (.gov)","pais":"United States","titulo":"NASA X-59: The Science Behind the Aircraft's Quiet Supersonic Aerodynamics","resumo":"NASA's experimental X-59 project is redefining the limits of supersonic aviation by focusing on the substantial reduction of the sonic boom. Its elongated design and unique aerodynamic surfaces distribute shock waves before they can merge and cause a deafening noise on the ground. This innovation aims to make commercial flights above the speed of sound viable over populated areas without causing sound disturbances. Practical tests promise to pave the way for a new era of ultra-fast air travel.","link":"https://www.nasa.gov/blogs/quesst/2026/12/03/nasa-x-59-explainer-science-behind-x-59s-quiet-supersonic-shape/","categoria":"AEROSPACE","lang":"en"},{"fonte":"Univers Freebox","pais":"France","titulo":"Freebox and Free Mobile: Free Reveals New Privacy Policy and Subscriber Data Can Train AI Models","resumo":"French telecommunications operator Free has updated its privacy policy to allow the use of user data in training its AI models. The change caused a strong reaction among data protection advocates and consumers concerned about the privacy of their connections. The measure rekindles the debate over the legal limits of the use of personal information by technology companies in Europe.","link":"https://www.universfreebox.com/article/602159/freebox-et-free-mobile-free-devoile-sa-nouvelle-politique-de-confidentialite-les-donnees-de-ses-abonnes-pourront-servir-a-entrainer-ses-modeles-dia","categoria":"PRIVACY","lang":"en"},{"fonte":"BBC","pais":"England","titulo":"Police Facial Recognition Technology Leads to Arrests in Wisbech","resumo":"British police used advanced real-time facial recognition systems to identify and arrest crime suspects in the town of Wisbech. The successful operation demonstrates the direct impact of technology on public safety in the United Kingdom. However, the ostensible use of these tools continues to fuel debates regarding privacy and state surveillance.","link":"https://www.bbc.com/news/articles/cqd01y2rj0lmo","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Ayuntamiento de Puertollano","pais":"Spain","titulo":"People with Disabilities in Puertollano Demand Technology and Artificial Intelligence with a Social Focus","resumo":"Various community groups gathered to demand the development of inclusive technological tools that meet the needs of people with disabilities. The primary focus is to direct innovations in artificial intelligence toward the creation of solutions that promote accessibility and autonomy. The movement seeks to ensure that technological advancement provides a truly positive social impact.","link":"https://www.puertollano.es/las-personas-con-discapacidad-de-puertollano-reivindican-una-tecnologia-y-una-inteligencia-artificial-con-enfoque-social/","categoria":"DIGITAL INCLUSION","lang":"en"},{"fonte":"客观日本","pais":"Japan","titulo":"Japan Creates Critical Technology Strategy Institute for Economic Security","resumo":"The Japanese government has formally established the Critical Technology Strategy Institute to strengthen public policy formulation. The institution will concentrate efforts on researching essential technologies to guarantee national and economic security. The initiative seeks to position the country in a sovereign manner amid global technological transformations.","link":"https://www.keguanjp.com/kgjp_zhengc/kgjp_zhengc/pt20261204000014.html","categoria":"TECH POLICY","lang":"en"},{"fonte":"中国新闻网","pais":"China","titulo":"Consensus on Standards Accelerates 6G Technology Validation in Industrial Scenarios","resumo":"Advancements in technical standardization are accelerating the execution of 6G validation tests focused on industrial applications. The new specifications aim to guarantee ultra-low latency and massive connections essential for smart factories. The initiative places the manufacturing sector at the forefront of next-generation mobile network adoption. These tests are expected to boost the integration of heavy manufacturing with the digital economy.","link":"https://www.chinanews.com.cn/cj/2026/12-04/10742545.shtml","categoria":"TELECOMMUNICATIONS","lang":"en"},{"fonte":"HR News","pais":"India","titulo":"India's GCCs in 2027: 6 Strategic Shifts in Talent, Technology, and Leadership","resumo":"A recent report highlights how Global Capability Centers (GCCs) in India will undergo significant transformations by the year 2027. The study points to six major transitions focused on talent attraction, technological integration, and corporate leadership evolution. The movement consolidates India as a strategic global hub for large corporations.","link":"https://www.peoplematters.in/article/business/indias-gccs-in-2027-6-talent-technology-and-leadership-shifts-to-watch-53738","categoria":"TRENDS","lang":"en"},{"fonte":"Público","pais":"Portugal","titulo":"How Technology is Giving a Voice to Students with Speech Impairments","resumo":"Alternative communication tech tools are transforming educational inclusion by giving a voice to students with severe disabilities. Adaptive systems use speech synthesis and smart algorithms to allow real-time interaction in classrooms. The implementation of these resources improves cognitive development and socialization for the affected students. The initiative solidifies digital accessibility as a fundamental pillar in modern education.","link":"https://www.publico.pt/2026/12/03/estudiop/noticia/tecnologia-voz-alunos-nao-conseguem-falar-2196430","categoria":"ASSISTIVE TECHNOLOGY","lang":"en"},{"fonte":"CNN Brasil","pais":"Brazil","titulo":"Chemical Industry to Receive Government Incentives for Science and Innovation Investments","resumo":"The federal government announced new economic stimulus measures targeted at the domestic chemical sector. Companies that invest resources in scientific research and innovative product development will receive exclusive tax benefits. The primary goal of the public policy is to modernize the industry and increase competitiveness in the international market. The action stimulates direct partnerships between corporations and research centers.","link":"https://www.cnnbrasil.com.br/ciencia/industria-quimica-que-investir-em-ciencia-recebera-incentivos-do-governo-medida-busca-impulsionar-o-setor-com-pesquisa-e-inovacao/","categoria":"INNOVATION","lang":"en"},{"fonte":"USC Viterbi School of Engineering","pais":"United States","titulo":"USC Launches New Master's Program in Semiconductor Science and Technology","resumo":"The University of Southern California (USC) has announced the creation of an advanced academic program focused on semiconductor manufacturing and design. The initiative addresses the growing global demand for qualified professionals in the supply chain of essential chips. The curriculum combines advanced theory in materials physics with hands-on practice in cutting-edge laboratories. This measure aims to strengthen technological sovereignty and drive innovation in the microelectronics sector.","link":"https://viterbischool.usc.edu/news/2026/12/usc-viterbi-launches-masters-in-semiconductor-science-and-technology/","categoria":"EDUCATION AND TECHNOLOGY","lang":"en"},{"fonte":"BBC","pais":"United Kingdom","titulo":"Tech Companies Make Urgent Plea for Advanced Security Amid AI Threat","resumo":"Leaders in the technology sector have issued a global warning requesting the immediate implementation of reinforced security protocols to contain the risks of artificial intelligence. The accelerated advancement of autonomous systems raises concerns about large-scale cyberattacks and misinformation. Corporations are calling for international cooperation to regulate and protect critical digital infrastructure.","link":"https://www.bbc.com/news/articles/cm9w9xrkqk5no","categoria":"AI AND SECURITY","lang":"en"},{"fonte":"Interempresas Media","pais":"Spain","titulo":"Sicnova Signs Exclusive Distribution Agreement for Reinforce3D's CFIP Technology in Spain and Portugal","resumo":"Spanish company Sicnova has closed a strategic partnership to exclusively commercialize Reinforce3D's fiber reinforcement technology in the Iberian Peninsula. The patented process dramatically increases the mechanical strength of parts produced by industrial 3D printing. The alliance strengthens the advanced supply chain and boosts additive manufacturing in the region.","link":"https://www.interempresas.net/Fabricacion-aditiva/671755-Sicnova-firma-acuerdo-distribucion-exclusivo-tecnologia-CFIP-Reinforce3D-Espana-Portugal.html","categoria":"INNOVATION","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
