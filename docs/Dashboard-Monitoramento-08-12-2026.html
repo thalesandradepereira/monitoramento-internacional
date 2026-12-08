@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-0Te+XXUtEf46R4JMOQ5CEl7X'; script-src 'nonce-0Te+XXUtEf46R4JMOQ5CEl7X'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="0Te+XXUtEf46R4JMOQ5CEl7X">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">08/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="0Te+XXUtEf46R4JMOQ5CEl7X">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Notebookcheck.info","pais":"Brasil","titulo":"Mini PC com tecnologia Nvidia é revelado com até 128 GB de RAM e potente GPU Blackwell","resumo":"Um novo Mini PC equipado com a arquitetura Blackwell da Nvidia foi anunciado, oferecendo até 128 GB de memória RAM e alto desempenho gráfico. O dispositivo promete revolucionar o mercado de computadores compactos voltados para tarefas pesadas de inteligência artificial e jogos. Com essa inovação, profissionais e entusiastas ganham uma alternativa potente e de espaço reduzido para processamento de ponta.","link":"https://www.notebookcheck.info/Mini-PC-com-tecnologia-Nvidia-e-revelado-com-ate-128-GB-de-RAM-e-potente-GPU-Blackwell.1471422.0.html","categoria":"HARDWARE","lang":"pt"},{"fonte":"Business Today","pais":"Estados Unidos","titulo":"Acordo secreto da Nvidia com a China teria mantido tecnologia crítica de IA fora dos EUA","resumo":"Um acordo confidencial firmado pela Nvidia com autoridades chinesas durante a aquisição da Mellanox teria impedido a transferência de tecnologias avançadas de inteligência artificial para os Estados Unidos. A revelação surgiu a partir de depoimentos judiciais e levanta preocupações no cenário político e tecnológico americano. O caso intensifica os debates sobre segurança nacional, soberania tecnológica e regulação de grandes empresas no mercado global.","link":"https://www.businesstoday.in/technology/news/story/nvidias-secret-china-deal-reportedly-kept-critical-ai-technology-out-of-the-us-raising-questions-571781-2026-12-08","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"France 24","pais":"França","titulo":"Nvidia aceitou condições chinesas não divulgadas para garantir tecnologia essencial","resumo":"A Nvidia concordou com termos sigilosos impostos pelo governo chinês para assegurar o acesso e o desenvolvimento de tecnologias cruciais em suas operações. Essa concessão reflete a complexa dependência das gigantes de tecnologia dos EUA em relação à cadeia de suprimentos e ao mercado da China. O movimento gera intensos debates geopolíticos sobre segurança de dados, regulação comercial e soberania tecnológica entre as grandes potências globais.","link":"https://www.france24.com/en/technology/20261208-nvidia-agreed-undisclosed-chinese-conditions-secure-key-technology","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"RFI","pais":"Inglaterra","titulo":"Corrida de galgos na Inglaterra é marcada pela incerteza","resumo":"O setor de corridas de galgos na Inglaterra enfrenta um período de grande incerteza sobre o seu futuro. Pressões crescentes de grupos de bem-estar animal e a diminuição do público têm colocado a atividade sob forte escrutínio. Com o fechamento de diversas pistas históricas, o esporte busca alternativas para se reestruturar no país. A discussão levanta debates sobre tradição cultural, economia local e a proteção dos direitos dos animais.","link":"https://www.rfi.fr/en/sports/20261208-greyhound-racing-in-england-dogged-by-uncertainty","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Investing.com España","pais":"Espanha","titulo":"Presidente da Gigacloud Tecnologia vende US$ 216.243 em ações","resumo":"O presidente da Gigacloud Tecnologia realizou a venda de um lote de ações da empresa totalizando 216.243 dólares. A movimentação financeira reflete ajustes na gestão acionária e atrai a atenção de investidores do setor tecnológico. Operações deste tipo são monitoradas de perto por analistas de mercado para avaliar a confiança interna na empresa. O movimento pode impactar o comportamento das ações no curto prazo e a percepção geral sobre a companhia.","link":"https://es.investing.com/news/insider-trading-news/el-presidente-de-gigacloud-tecnologia-vende-216243-dolares-en-acciones-93CH-3956473","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"SAPO","pais":"Alemanha","titulo":"Volkswagen considera tecnologia chinesa da Xpeng para o próximo Golf","resumo":"A Volkswagen está avaliando o uso de arquiteturas eletrônicas da fabricante chinesa Xpeng para equipar a próxima geração do modelo Golf. Essa mudança estratégica visa acelerar o desenvolvimento de veículos elétricos e reduzir custos operacionais em um mercado altamente competitivo. Se concretizada, a parceria marcará uma transformação significativa na engenharia do tradicional modelo alemão. A iniciativa reforça a crescente colaboração tecnológica entre montadoras europeias e empresas da China.","link":"https://sapo.pt/artigo/volkswagen-pondera-tecnologia-chinesa-da-xpeng-para-o-proximo-golf-6b16e71d9d23ce4b8a280b0a","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"AIST： 産業技術総合研究所","pais":"Japão","titulo":"Sensores Quânticos de Diamante Trazem Nova Era para a Medição de Corrente Elétrica","resumo":"Pesquisadores do AIST desenvolveram uma nova abordagem utilizando sensores quânticos baseados em diamantes para medições precisas de corrente elétrica. A fusão entre tecnologia quântica e técnicas de metrologia promete transformar a precisão no monitoramento de sistemas elétricos complexos. Essa inovação abre caminho para avanços em eletrônica de alta eficiência e diagnósticos industriais.","link":"https://www.aist.go.jp/aist_j/magazine/20261208.html","categoria":"TECNOLOGIA QUÂNTICA","lang":"pt"},{"fonte":"Yahoo!ファイナンス","pais":"China","titulo":"China: Nova tecnologia para prolongar a vida útil de perovskitas mantém 95% de eficiência após 1000 horas de operação","resumo":"Pesquisadores chineses desenvolveram uma nova tecnologia voltada para prolongar a durabilidade de células solares de perovskita. A inovação permitiu que os dispositivos mantivessem 95% de sua eficiência energética mesmo após operarem continuamente por 1000 horas. O avanço representa um passo significativo para a comercialização e viabilidade de painéis solares de próxima geração.","link":"https://finance.yahoo.co.jp/news/detail/b2cf5e159b970611af750b3f83d184c3e0e1d057","categoria":"ENERGIA RENOVÁVEL","lang":"pt"},{"fonte":"The Times of India","pais":"Índia","titulo":"Impulso aos mísseis da Índia: Rajnath inaugura novas instalações de testes e concede 67 transferências de tecnologia","resumo":"O ministro da Defesa da Índia anunciou um avanço significativo no setor militar com a inauguração de novas instalações de testes para sistemas de mísseis. A iniciativa incluiu a concessão de 67 transferências de tecnologia para a indústria nacional, visando fortalecer a autonomia defensiva do país. O movimento reforça o ecossistema de inovação e pesquisa tecnológica estratégica indiana.","link":"https://timesofindia.indiatimes.com/defence/news/indias-big-missile-push-rajnath-launches-new-testing-facilities-awards-67-technology-transfers/articleshow/136530351.cms","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Idealista","pais":"Portugal","titulo":"Tecnologia nacional de IA ajuda Vila Galé a reduzir o consumo de água","resumo":"A rede hoteleira Vila Galé implementou uma solução inovadora de inteligência artificial desenvolvida em Portugal para otimizar o consumo de água em suas unidades. Essa tecnologia permite monitorar e prever desperdícios de forma eficiente, promovendo a sustentabilidade no setor de turismo. A iniciativa destaca o impacto positivo da inteligência artificial aplicada à gestão de recursos naturais e reforça o compromisso ambiental da empresa.","link":"https://www.idealista.pt/news/imobiliario/empresas/2026/12/07/79391-tecnologia-nacional-de-ia-ajuda-vila-gale-a-reduzir-o-consumo-de-agua","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Motorola começa a vender hoje o Signature 27 no Brasil: conheça o celular ultrapremium que custa até R$ 11.999","resumo":"A Motorola iniciou oficialmente a venda do seu mais novo smartphone ultrapremium no mercado brasileiro, o Signature 27. Com preço fixado em até R$ 11.999, o aparelho se destaca pelo hardware de altíssimo nível e design sofisticado. O lançamento visa capturar o público de topo de linha que busca inovação tecnológica máxima e exclusividade no país.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/08/motorola-comeca-a-vender-hoje-o-signature-27-no-brasil-conheca-o-celular-ultrapremium-que-custa-ate-r-11999.ghtml","categoria":"LANÇAMENTO","lang":"pt"},{"fonte":"SWI swissinfo.ch","pais":"Estados Unidos","titulo":"The New York Times compra a plataforma Letterboxd por US$ 330 milhões","resumo":"O conglomerado de mídia The New York Times anunciou a aquisição da popular rede social de cinema Letterboxd pelo valor de 330 milhões de dólares. A movimentação visa expandir a presença digital da empresa de comunicação e diversificar sua base de assinantes entre os públicos jovens e cinéfilos. O negócio representa um marco na estratégia de crescimento e investimento em plataformas digitais engajadas.","link":"https://www.swissinfo.ch/por/the-new-york-times-compra-letterboxd-por-us%24-330-milh%C3%B5es/92503789","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"lanouvellerepublique.fr","pais":"França","titulo":"Inteligência artificial e conflitos: Emmanuel Macron fará discurso nesta quinta-feira na Escola de Guerra","resumo":"O presidente francês Emmanuel Macron apresentará diretrizes estratégicas sobre o uso militar e a defesa cibernética baseada em inteligência artificial. O pronunciamento ocorrerá na tradicional Escola de Guerra da França e abordará o impacto transformador das novas tecnologias nos cenários de combate modernos. A iniciativa reforça a intenção da França de liderar os debates estratégicos, éticos e operacionais sobre a militarização da IA na Europa.","link":"https://www.lanouvellerepublique.fr/a-la-une/intelligence-artificielle-et-conflits-emmanuel-macron-prononcera-un-discours-jeudi-a-l-ecole-de-guerre-1796664983","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"RTVE.es","pais":"Inglaterra","titulo":"Chavismo e oposição aprovam uso de ouro venezuelano retido na Inglaterra pelo Banco Central","resumo":"Em um acordo raro, o governo venezuelano e a oposição aprovaram a liberação do ouro retido em Londres. Os recursos sob custódia do Banco da Inglaterra serão gerenciados para combater crises econômicas e de saúde. A decisão representa um avanço diplomático significativo após anos de disputas judiciais no Reino Unido. O impacto financeiro é visto como crucial para a estabilização de serviços essenciais na Venezuela.","link":"https://www.rtve.es/noticias/20261208/venezuela-chavismo-oposicion-aprueban-oro-retenido-inglaterra/17348152.shtml","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"EL PAÍS","pais":"Espanha","titulo":"O matemático que enfrentou a IA e outros protagonistas da ciência em 2026","resumo":"Uma lista especial destaca os principais nomes da ciência que marcaram o ano com descobertas e debates relevantes. Entre os destaques está um matemático que desafiou os limites e avanços dos modelos de inteligência artificial. As contribuições mostram o embate e a cooperação entre o pensamento humano e a automação computacional. A seleção reforça a importância dos pesquisadores frente às transformações tecnológicas globais aceleradas.","link":"https://elpais.com/ciencia/2026-12-07/el-matematico-que-se-enfrento-a-la-ia-y-otros-protagonistas-de-la-ciencia-en-2026.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"DIE ZEIT","pais":"Alemanha","titulo":"BaFin alerta setor financeiro sobre riscos de segurança da computação quântica","resumo":"A autoridade de supervisão financeira da Alemanha, BaFin, emitiu um alerta urgente sobre as ameaças que os computadores quânticos representam para os sistemas bancários. A instituição enfatiza que o setor financeiro precisa iniciar imediatamente a transição para a criptografia pós-quântica. O avanço acelerado dessa tecnologia pode tornar obsoletos os métodos atuais de proteção de dados confidenciais. O órgão orienta que os bancos elaborem estratégias preventivas para garantir a segurança cibernética a longo prazo.","link":"https://www.zeit.de/digital/2026-12/quantencomputer-bafin-finanzbranche-verschluesselung","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"Intel se Prepara para Semicondutores de IA Maiores com Nova Tecnologia de Empacotamento e Progresso na Fábrica da Malásia","resumo":"A Intel apresentou novos avanços em tecnologia de empacotamento projetados para dar suporte à próxima geração de chips de inteligência artificial de grande escala. Além disso, a empresa detalhou o progresso da construção de sua nova unidade fabril localizada na Malásia. O movimento visa fortalecer a cadeia de suprimentos global de semicondutores e atender à crescente demanda por computação intensiva.","link":"https://news.yahoo.co.jp/articles/172597998ae657d8ba68dcc3a904f957a35a4db2","categoria":"SEMICONDUTORES","lang":"pt"},{"fonte":"中国科技网","pais":"China","titulo":"Física de partículas chinesa Huang Yanping é nomeada entre os dez principais cientistas do ano pela Nature","resumo":"A física de partículas chinesa Huang Yanping, integrante da Academia Chinesa de Ciências, foi incluída na prestigiada lista da revista Nature. O reconhecimento destaca a relevância de suas contribuições fundamentais para pesquisas avançadas na área da física de altas energias. A nomeação celebra o papel crescente dos cientistas chineses na vanguarda da pesquisa científica e tecnológica mundial.","link":"https://www.stdaily.com/web/gdxw/2026-12/08/content_625769.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Hindu","pais":"Índia","titulo":"Quando a pesquisa é falsa, o paciente sofre: o que está afetando as publicações de ciências da saúde","resumo":"A proliferação de artigos acadêmicos fraudulentos e dados manipulados está ameaçando a integridade da ciência médica e colocando a saúde pública em risco. Investigações apontam para um aumento alarmante de retratações e práticas antiéticas em periódicos científicos. O fenômeno exige reformas urgentes nos processos de revisão por pares para proteger os pacientes e resgatar a confiança na pesquisa.","link":"https://www.thehindu.com/sci-tech/health/when-the-research-is-fake-the-patient-suffers-whats-ailing-health-science-publications/article71711074.ece","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Jornal Económico","pais":"Portugal","titulo":"Henrique Zacarias junta-se ao Grupo Brisa para liderar Transformação e Tecnologia","resumo":"O Grupo Brisa anunciou a contratação de Henrique Zacarias para assumir a liderança das áreas de Transformação e Tecnologia da organização. O executivo chega com a missão de acelerar a digitalização e modernizar a infraestrutura tecnológica do grupo no setor de mobilidade. A movimentação estratégica visa fortalecer a inovação contínua e otimizar a experiência e os serviços prestados aos usuários.","link":"https://jornaleconomico.sapo.pt/noticias/henrique-zacarias-junta-se-ao-grupo-brisa-para-liderar-transformacao-e-tecnologia/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Agência Brasil","pais":"Brasil","titulo":"Pix bate recorde e supera 330 milhões de transações em um dia","resumo":"O sistema de pagamentos instantâneos do Banco Central do Brasil alcançou uma marca histórica ao ultrapassar 330 milhões de transações registradas em um único dia. O resultado consolida o Pix como a principal ferramenta financeira utilizada pela população brasileira em suas rotinas diárias. O constante crescimento reforça a transformação digital no setor bancário e a eficiência da infraestrutura tecnológica nacional.","link":"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pix-bate-recorde-e-supera-330-milhoes-de-transacoes-em-um-dia","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Popular Science","pais":"Estados Unidos","titulo":"NASA revela as primeiras e impressionantes imagens do Telescópio Espacial Roman","resumo":"A agência espacial americana divulgou os primeiros registros capturados pelo Telescópio Espacial Nancy Grace Roman, impressionando a comunidade científica mundial. As imagens detalhadas oferecem novos insights sobre a evolução de galáxias distantes e a dinâmica do universo profundo. A missão promete revolucionar a astrofísica nos próximos anos ao mapear grandes áreas do cosmos com precisão inédita.","link":"https://www.popsci.com/science/first-images-roman-space-telescope/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Plein Champ","pais":"França","titulo":"Sob nossos pés, uma revolução: quando a ciência aproxima a agricultura e o meio ambiente","resumo":"Avanços científicos recentes no estudo da microbiologia dos solos estão transformando as práticas agrícolas tradicionais ao integrar a sustentabilidade ambiental na produção de alimentos. Pesquisadores demonstram como microrganismos e novas técnicas regenerativas ajudam na recuperação de terrenos degradados e no combate à erosão. Essa convergência entre inovação científica e cultivo promete mitigar os impactos das mudanças climáticas, garantindo a segurança alimentar.","link":"https://www.pleinchamp.com/actualite/sous-nos-pieds-une-revolution-quand-la-science-rapproche-l-agriculture-et-l-environnement2","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"G1","pais":"Inglaterra","titulo":"Como vai funcionar a proibição de redes sociais para menores de 16 anos no Reino Unido","resumo":"O Reino Unido prepara regras rigorosas para proibir o acesso de menores de 16 anos a redes sociais. A medida visa proteger crianças e adolescentes contra conteúdos nocivos e os impactos do vício digital. Empresas de tecnologia serão obrigadas a implementar sistemas eficazes de verificação de idade. A iniciativa serve como um precedente global para a regulamentação e segurança de plataformas digitais.","link":"https://g1.globo.com/mundo/noticia/2026/12/08/como-vai-funcionar-proibicao-de-redes-sociais-para-menores-de-16-anos-no-reino-unido.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"SINC","pais":"Espanha","titulo":"Das equações de fluidos ao sobrevoo da Lua: os dez protagonistas da ciência em 2026 segundo a Nature","resumo":"A prestigiada revista Nature revelou os dez cientistas que lideraram grandes avanços ao longo do ano de 2026. Os destaques variam desde pesquisas teóricas sobre equações de fluidos até missões de exploração espacial na Lua. A lista reconhece o impacto direto desses trabalhos na resolução de problemas complexos e no futuro da humanidade. O levantamento serve como um panorama global das áreas científicas mais promissoras e influentes da atualidade.","link":"https://www.agenciasinc.es/Noticias/de-las-ecuaciones-de-fluidos-al-sobrevuelo-de-la-luna-los-diez-protagonistas-de-la-ciencia-en-2026-segun-nature","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"BigGo ファイナンス","pais":"Japão","titulo":"KAIST Desenvolve Tecnologia de Rastreamento de Erros de IA Capaz de Reproduzir 98% das Decisões de Modelos de Linguagem","resumo":"Pesquisadores do KAIST criaram uma ferramenta inovadora capaz de rastrear as causas exatas por trás de respostas incorretas geradas por inteligência artificial. A tecnologia consegue reproduzir até 98% do processo de tomada de decisão dos modelos de linguagem em grande escala. Essa descoberta melhora significativamente a auditabilidade e a confiabilidade de sistemas baseados em IA.","link":"https://finance.biggo.jp/news/1d56c604-d9fe-417a-8a2e-cd1da154f922","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"China","titulo":"China acelera comercialização de tecnologia cérebro-computador e avança na criação de centros de dados nacionais","resumo":"A China está impulsionando a aplicação comercial de interfaces cérebro-computador como parte de sua estratégia de inovação tecnológica. Para apoiar o processamento massivo de dados neurais, o país promove a construção de infraestruturas e centros de dados de nível nacional. A iniciativa posiciona a nação na liderança do desenvolvimento de neurotecnologias com forte aplicação médica e computacional.","link":"https://news.yahoo.co.jp/articles/19b212a5427b3b8e7c266c9df5ff9552eacfd7f0","categoria":"BIOTECNOLOGIA","lang":"pt"},{"fonte":"Telegraph India","pais":"Índia","titulo":"Data do exame do conselho CBSE alterada! Prova de ciências será reagendada devido a conflito com festival","resumo":"O Conselho Central de Educação Secundária da Índia anunciou a revisão do calendário de exames nacionais para a turma do 10º ano. A alteração afeta diretamente a avaliação de ciências, que precisou ser remanejada para evitar a coincidência de datas com celebrações festivas regionais. A decisão visa garantir o bem-estar dos estudantes e a participação plena nos exames sem prejuízos acadêmicos.","link":"https://www.telegraphindia.com/edugraph/news/cbse-class-10-science-exam-2027-to-be-rescheduled-over-attukal-pongala-festival-clash/cid/2193279","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Observador","pais":"Portugal","titulo":"Engenharia: talento e tecnologia vão definir o futuro","resumo":"O setor de engenharia passa por uma transformação profunda impulsionada pela convergência entre a qualificação humana e novas ferramentas tecnológicas. Especialistas apontam que o desenvolvimento de novas competências e a adoção de tecnologias emergentes serão essenciais para enfrentar os desafios globais. O futuro da área dependerá da capacidade de integrar inovação técnica com visão estratégica sustentável.","link":"https://observador.pt/especiais/engenharia-portuguesa-talento-e-tecnologia-vao-definir-o-futuro/","categoria":"ENGENHARIA","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"Das vizinhanças às profundezas, Roman revela novas vistas do Universo","resumo":"O telescópio espacial Nancy Grace Roman forneceu novas imagens impressionantes que revelam detalhes inéditos sobre o Universo. As observações abrem precedentes para a compreensão de galáxias distantes e fenômenos astrofísicos complexos. A comunidade científica internacional comemora os dados obtidos, que prometem expandir significativamente o estudo da energia escura e exoplanetas nos próximos anos.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/das-vizinhancas-as-profundezas-roman-revela-novas-vistas-do-universo.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Le Monde.fr","pais":"Estados Unidos","titulo":"Legisladores da Califórnia propõem leis para conter a auto-evolução da inteligência artificial","resumo":"Membros do legislativo californiano apresentaram propostas de lei com o objetivo de regulamentar e impor limites ao desenvolvimento autônomo de sistemas de IA. A iniciativa busca conter riscos associados a tecnologias capazes de aprimorar seu próprio código sem supervisão humana direta. A medida abre um precedente importante para a governança tecnológica e segurança do setor no polo de inovação americano.","link":"https://www.lemonde.fr/pixels/article/2026/12/08/intelligence-artificielle-des-elus-californiens-proposent-des-lois-pour-freiner-l-auto-amelioration-de-la-technologie_6819256_4408996.html","categoria":"LEGISLAÇÃO","lang":"pt"},{"fonte":"O GLOBO","pais":"Inglaterra","titulo":"Reino Unido proíbe acesso a redes sociais para menores de 16 anos; entenda","resumo":"A nova legislação britânica proíbe formalmente que menores de 16 anos criem contas em redes sociais. A lei impõe sanções severas para as gigantes de tecnologia que descumprirem as diretrizes de proteção infantil. Especialistas e pais apoiam a decisão diante do aumento de problemas de saúde mental entre jovens. A mudança exige reformulações profundas na forma como as Big Techs operam em território britânico.","link":"https://oglobo.globo.com/google/amp/economia/tecnologia/noticia/2026/12/07/reino-unido-proibe-que-menores-de-16-anos-acessem-redes-sociais-entenda.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"MediaHub de la Fundación \"la Caixa\"","pais":"Espanha","titulo":"Da ciência ao mercado: os treinamentos do CaixaImpulse preparam pesquisadores para dar o salto","resumo":"O programa CaixaImpulse oferece treinamentos estratégicos para capacitar pesquisadores a transferirem suas descobertas para o mercado. A iniciativa visa transformar projetos acadêmicos e científicos em soluções comerciais viáveis para a sociedade. Com o suporte adequado, os cientistas adquirem habilidades de gestão, empreendedorismo e negociação de patentes. O modelo fortalece a ponte entre universidades e o setor privado, impulsionando a inovação tecnológica no país.","link":"https://mediahub.fundacionlacaixa.org/es/investigacion-becas/salud/innovacion-cientifica/2026-12-07/fundacion-caixa-caixaimpulse-formaciones-investigadores-empresarios-8928.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Reuters","pais":"Japão","titulo":"Foco: Enorme Aporte Financeiro em Tecnologia de Defesa dos EUA Deve Acelerar Reestruturação com Fusões e Aquisições","resumo":"Grandes volumes de investimento estão sendo direcionados para o setor de tecnologia de defesa nos Estados Unidos, impulsionando uma forte onda de reestruturação industrial. Executivos do setor preveem um aumento nas aquisições e na consolidação de empresas menores nos próximos anos. Esse movimento reflete a urgência global na modernização de sistemas militares estratégicos.","link":"https://www.reuters.com/jp/world/us/HIY6MLX3GJK4BI4N6EOXWASJLY-2026-12-08/","categoria":"DEFESA E NEGÓCIOS","lang":"pt"},{"fonte":"西藏自治区科学技术厅","pais":"China","titulo":"Hefei impulsiona a inovação e aplicação industrial de tecnologias de agentes autônomos de inteligência artificial","resumo":"A cidade de Hefei, na província de Anhui, está acelerando a integração de inteligência científica com soluções industriais avançadas. O foco está na inovação tecnológica voltada para agentes de inteligência artificial e sua implementação prática no setor produtivo. A estratégia visa consolidar o polo de alta tecnologia local como referência na transformação digital da indústria chinesa.","link":"https://sti.xizang.gov.cn/xwdt/kjdt/202612/t20261208_572440.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Reuters","pais":"Índia","titulo":"A economia da terceira idade cresce na Índia, mas os cuidados com idosos permanecem inalcançáveis para a maioria","resumo":"A chamada economia prateada apresenta forte expansão na Índia, impulsionada pelo aumento da expectativa de vida e novas demandas de mercado. Contudo, relatórios apontam que os serviços especializados de assistência e cuidados contínuos continuam fora do alcance financeiro de grande parte das famílias. O cenário evidencia a urgência de políticas públicas inclusivas para acolher a crescente população idosa.","link":"https://www.reuters.com/world/india/indias-silver-economy-grows-senior-care-is-out-reach-most-people-2026-12-08/","categoria":"SOCIEDADE","lang":"pt"},{"fonte":"Meteored Portugal","pais":"Portugal","titulo":"A ciência desvenda a resistência dos ovos","resumo":"Um novo estudo científico revelou os mecanismos biológicos e físicos que conferem a surpreendente resistência estrutural às cascas de ovos. Pesquisadores analisaram a composição mineral em nível microscópico para compreender como a estrutura suporta grandes pressões externas. As descobertas prometem inspirar o desenvolvimento de novos materiais ultra-resistentes para a engenharia e a indústria.","link":"https://www.tempo.pt/noticias/ciencia/a-ciencia-desvenda-a-resistencia-dos-ovos.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"L'Oréal","pais":"Brasil","titulo":"Conheça as oito vencedoras do Para Mulheres na Ciência 2026","resumo":"A premiação Para Mulheres na Ciência revelou as oito pesquisadoras de destaque da edição de 2026 por suas contribuições inovadoras. O programa busca promover a equidade de gênero e valorizar pesquisas de alto impacto em diversas áreas do conhecimento. As vencedoras receberão auxílio financeiro para alavancar seus projetos e inspirar novas gerações de cientistas no país.","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE9IM0I4a3QxNzRVdHp6SEMwbGowUlRNcUp1THFjd2hzZVNZWHpUN21QRmRVbUphc2dhTWlwRm9uYnhmMGVTR3RsZU9mS0g1U2k0TS1DRlV0VG1GbEJIWWRxS0J6eG9tVlp1M3c?oc=5","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Guardian","pais":"Estados Unidos","titulo":"Novo projeto de lei exige tecnologia de detecção de tráfego em aeronaves civis e militares dos EUA","resumo":"Uma nova proposta legislativa nos Estados Unidos pretende tornar obrigatória a instalação de tecnologias modernas de detecção de tráfego aéreo em todas as aeronaves civis e militares. A medida surge em resposta a incidentes recentes e visa aumentar drasticamente a segurança nos céus do país. Se aprovado, o projeto exigirá atualizações tecnológicas significativas em frotas governamentais e comerciais.","link":"https://www.theguardian.com/us-news/2026/dec/07/military-civilian-aircraft-traffic-detention-bill","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"The Independent","pais":"Inglaterra","titulo":"Deputados apoiam novo acordo do Brexit proposto por Burnham, prevendo impulso de £9 bi na economia do Reino Unido","resumo":"Parlamentares britânicos deram suporte a uma nova proposta de alinhamento com a União Europeia. O plano busca mitigar barreiras comerciais geradas pelo Brexit e destravar o crescimento econômico. Ministros estimam um impacto positivo de 9 bilhões de libras para os cofres públicos do país. A medida reflete um esforço pragmático para fortalecer laços comerciais e atrair novos investimentos.","link":"https://www.independent.co.uk/news/uk/politics/brexit-reset-vote-today-andy-burnham-b3098340.html","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Expansión","pais":"Espanha","titulo":"'Spin-offs' que transferem a ciência para a indústria","resumo":"Empresas do tipo spin-off ganham destaque ao converter pesquisas científicas em tecnologias aplicadas à indústria. Esse movimento acelera a modernização de processos industriais por meio de inovações desenvolvidas no meio acadêmico. A criação dessas novas companhias gera empregos de alta qualificação e atrai investimentos em inteligência e ciência. O ecossistema demonstra a relevância da integração contínua entre a produção científica e o mercado consumidor.","link":"https://www.expansion.com/expansion-empleo/emprendedores/2026/12/07/spin-off-trasladan-ciencia-industria.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"ナショナルジオグラフィック日本版","pais":"Japão","titulo":"Aviso Importante: Vazamento de Dados Pessoais de Usuários devido a Acesso Não Autorizado ao Nikkei","resumo":"O Nikkei emitiu um novo relatório detalhando um incidente de segurança cibernética que resultou no acesso não autorizado aos seus sistemas. O ataque comprometeu informações pessoais de usuários de seus serviços e plataformas associadas. As autoridades e a empresa continuam investigando a extensão da violação enquanto reforçam os protocolos de proteção.","link":"https://natgeo.nikkeibp.co.jp/atcl/topics/15/271114/120800380/","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"El Mundo","pais":"China","titulo":"De soldados humanoides a mosquitos espiões: China exibe arsenal com tecnologia futurista","resumo":"A China apresentou avanços recentes em equipamentos e protótipos militares que parecem saídos da ficção científica. Entre as exibições destacam-se robôs humanoides de combate e dispositivos biomiméticos em escala microscópica, como insetos espiões. As demonstrações refletem a pesada aposta do país no uso de robótica e nanotecnologia aplicadas à defesa e vigilância.","link":"https://www.elmundo.es/internacional/2026/12/07/6b161755e9cf4ac80f8b4580.html","categoria":"INOVAÇÃO MILITAR","lang":"pt"},{"fonte":"ETCFO.com","pais":"Índia","titulo":"Índia está na melhor posição entre as principais economias para os próximos 12 a 18 meses, afirma especialista","resumo":"Análises do mercado financeiro indicam que a Índia lidera as perspectivas de crescimento global no curto e médio prazo frente a outras grandes potências econômicas. De acordo com especialistas do setor, a estabilidade macroeconômica e o forte consumo interno sustentam este otimismo. A projeção reforça a atratividade do país para novos investimentos de impacto internacional.","link":"https://cfo.economictimes.indiatimes.com/news/economy/india-best-placed-among-major-economies-over-next-12-18-months-kotak-neos-anindya-banerjee/136545658","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"RTP","pais":"Portugal","titulo":"Conversas com Ciência de 07 de dezembro de 2026","resumo":"A edição do programa Conversas com Ciência traz um debate aprofundado sobre as mais recentes descobertas e inovações da comunidade científica. O episódio conta com a participação de pesquisadores que discutem os avanços da pesquisa tecnológica e seus impactos diretos na sociedade. A iniciativa busca aproximar o conhecimento científico do público geral através de uma linguagem acessível.","link":"https://www.rtp.pt/play/p16228/e972909/conversas-com-ciencia","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Movimento Econômico","pais":"Brasil","titulo":"Recife Space Tech: capital pernambucana mira oportunidades na economia espacial","resumo":"A cidade do Recife lançou a iniciativa Recife Space Tech para impulsionar a participação local e regional na crescente economia espacial global. O projeto busca atrair startups, investimentos e formar mão de obra qualificada para o desenvolvimento de tecnologias de satélites e dados orbitais. Com essa ação, a capital pernambucana posiciona-se como um polo promissor do setor aeroespacial no Brasil.","link":"https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSlF0SmR2ZnExNmtLWW5yOG9uajJPcDE2N1FwNUlrN0dvQjlUVEhmSmZZTG5raG1FRWhrRlFMWEJWSnY5S3N4dWpocnNZdjVxbWNkRE9nbWloNGJhUkJ1Tm5UWW1wYk1fc0t5SUJTZEZ5UGZZb2FUSDBzb2VtdE84Q3N4bWJZbmJ3aUNHMV84d2hxT21JS1E4MjNTd1NvMG12SGJsOWo0Mzl0NGVBLU9uU2JRTUVpa19RWUtQWUJmMnlTYktHY1FjRy1lMDF1VVha?oc=5","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"WSJ","pais":"Estados Unidos","titulo":"O que acontece com a economia dos EUA se a bolha da inteligência artificial estourar?","resumo":"Especialistas e analistas financeiros discutem os potenciais impactos econômicos caso o atual boom de investimentos em IA desacelere drasticamente nos Estados Unidos. A grande concentração de capital em infraestrutura de tecnologia e semicondutores gera temores sobre vulnerabilidades no mercado acionário. O cenário levanta alertas sobre a sustentabilidade a longo prazo e os riscos para o crescimento econômico global.","link":"https://www.wsj.com/finance/investing/what-happens-to-u-s-economy-if-ai-boom-goes-bust-bbf29973","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Newscast.jp","pais":"Japão","titulo":"Relatório de Pesquisa do Mercado de eSports do Japão 2027: Tamanho do Setor, Participação e Projeções até 2035","resumo":"Um novo estudo detalhado analisa o cenário de esportes eletrônicos no Japão, projetando tendências consolidadas de crescimento de mercado até o ano de 2035. O relatório destaca os principais atores da indústria, fatias de mercado e dinâmicas de demanda do consumidor. Espera-se que a expansão contínua do ecossistema de games impulsione investimentos e novas infraestruturas.","link":"https://newscast.jp/smart/news/6588501","categoria":"GAMES E MERCADO","lang":"pt"},{"fonte":"Jornal SOL","pais":"China","titulo":"Nvidia teria realizado acordo secreto com a China em 2020","resumo":"Novas revelações indicam que a gigante dos semicondutores Nvidia firmou um acordo confidencial com entidades na China em 2020. A parceria envolveria aspectos estratégicos do fornecimento e desenvolvimento de semicondutores antes do acirramento das restrições comerciais. O caso reacende o debate sobre o ecossistema global de microchips e as complexas relações comerciais entre empresas de tecnologia e governos.","link":"https://sol.iol.pt/tecnologia/noticias/nvidia-fez-acordo-secreto-com-a-china-em-2020/20261207/6b1721960cf2c0fc744b90b2","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brasil","titulo":"Emirados Árabes transformam IA em política de Estado","resumo":"Os Emirados Árabes Unidos consolidaram o desenvolvimento de Inteligência Artificial como uma das prioridades centrais de suas políticas governamentais. A estratégia visa transformar a economia do país e modernizar serviços públicos por meio da integração acelerada de sistemas autônomos. A iniciativa serve como exemplo global sobre como o setor público pode liderar e patrocinar grandes saltos tecnológicos.","link":"https://www.cnnbrasil.com.br/blogs/gabriel-monteiro/economia/money/inteligencia-artificial/emirados-arabes-transformam-ia-em-politica-de-estado/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Notebookcheck.info","pais":"Brazil","titulo":"Nvidia-powered Mini PC revealed with up to 128 GB of RAM and powerful Blackwell GPU","resumo":"A new Mini PC equipped with Nvidia's Blackwell architecture has been announced, offering up to 128 GB of RAM and high graphics performance. The device promises to revolutionize the compact computer market targeted at heavy artificial intelligence tasks and gaming. With this innovation, professionals and enthusiasts gain a powerful and space-saving alternative for high-end processing.","link":"https://www.notebookcheck.info/Mini-PC-com-tecnologia-Nvidia-e-revelado-com-ate-128-GB-de-RAM-e-potente-GPU-Blackwell.1471422.0.html","categoria":"HARDWARE","lang":"en"},{"fonte":"Business Today","pais":"United States","titulo":"Nvidia's secret China deal reportedly kept critical AI technology out of the US","resumo":"A confidential agreement signed by Nvidia with Chinese authorities during the acquisition of Mellanox allegedly prevented the transfer of advanced artificial intelligence technologies to the United States. The revelation emerged from court testimony and raises concerns within the American political and technological landscape. The case intensifies debates over national security, technological sovereignty, and the regulation of major corporations in the global market.","link":"https://www.businesstoday.in/technology/news/story/nvidias-secret-china-deal-reportedly-kept-critical-ai-technology-out-of-the-us-raising-questions-571781-2026-12-08","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"France 24","pais":"France","titulo":"Nvidia agreed to undisclosed Chinese conditions to secure key technology","resumo":"Nvidia agreed to confidential terms imposed by the Chinese government to ensure access and development of crucial technologies in its operations. This concession reflects the complex dependence of US tech giants on China's supply chain and market. The move generates intense geopolitical debates over data security, trade regulation, and technological sovereignty among major global powers.","link":"https://www.france24.com/en/technology/20261208-nvidia-agreed-undisclosed-chinese-conditions-secure-key-technology","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"RFI","pais":"England","titulo":"Greyhound racing in England dogged by uncertainty","resumo":"The greyhound racing sector in England is facing a period of great uncertainty regarding its future. Growing pressures from animal welfare groups and a declining audience have placed the activity under heavy scrutiny. With the closure of several historic tracks, the sport is seeking alternatives to restructure itself in the country. The discussion raises debates on cultural tradition, local economy, and animal rights protection.","link":"https://www.rfi.fr/en/sports/20261208-greyhound-racing-in-england-dogged-by-uncertainty","categoria":"TRENDS","lang":"en"},{"fonte":"Investing.com España","pais":"Spain","titulo":"Gigacloud Technology Chairman sells $216,243 in stock","resumo":"The Chairman of Gigacloud Technology sold a batch of company shares totaling 216,243 dollars. The financial movement reflects adjustments in share management and attracts the attention of investors in the tech sector. Operations of this type are closely monitored by market analysts to assess internal confidence in the company. The move could impact short-term stock performance and overall perception of the company.","link":"https://es.investing.com/news/insider-trading-news/el-presidente-de-gigacloud-tecnologia-vende-216243-dolares-en-acciones-93CH-3956473","categoria":"BUSINESS","lang":"en"},{"fonte":"SAPO","pais":"Germany","titulo":"Volkswagen considers Chinese Xpeng technology for the next Golf","resumo":"Volkswagen is evaluating the use of electronic architectures from Chinese manufacturer Xpeng to equip the next generation of the Golf model. This strategic shift aims to accelerate the development of electric vehicles and reduce operational costs in a highly competitive market. If materialized, the partnership will mark a significant transformation in the engineering of the traditional German model. The initiative reinforces the growing technological collaboration between European automakers and Chinese companies.","link":"https://sapo.pt/artigo/volkswagen-pondera-tecnologia-chinesa-da-xpeng-para-o-proximo-golf-6b16e71d9d23ce4b8a280b0a","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"AIST： 産業技術総合研究所","pais":"Japan","titulo":"Diamond Quantum Sensors Usher in a New Era for Electric Current Measurement","resumo":"Researchers at AIST have developed a novel approach using diamond-based quantum sensors for precise electrical current measurements. The fusion of quantum technology and metrology techniques promises to transform the precision of monitoring complex electrical systems. This innovation paves the way for advancements in high-efficiency electronics and industrial diagnostics.","link":"https://www.aist.go.jp/aist_j/magazine/20261208.html","categoria":"QUANTUM TECHNOLOGY","lang":"en"},{"fonte":"Yahoo!ファイナンス","pais":"China","titulo":"China: New technology to extend perovskite lifespan maintains 95% efficiency after 1000 hours of operation","resumo":"Chinese researchers have developed a new technology aimed at extending the durability of perovskite solar cells. The innovation allowed the devices to maintain 95% of their energy efficiency even after operating continuously for 1000 hours. The breakthrough represents a significant step forward for the commercialization and viability of next-generation solar panels.","link":"https://finance.yahoo.co.jp/news/detail/b2cf5e159b970611af750b3f83d184c3e0e1d057","categoria":"RENEWABLE ENERGY","lang":"en"},{"fonte":"The Times of India","pais":"India","titulo":"India's big missile push: Rajnath launches new testing facilities, awards 67 technology transfers","resumo":"India's Defense Minister announced a significant milestone in the military sector with the inauguration of new testing facilities for missile systems. The initiative included the awarding of 67 technology transfers to the domestic industry, aiming to strengthen the country's defensive autonomy. The move reinforces India's strategic technological research and innovation ecosystem.","link":"https://timesofindia.indiatimes.com/defence/news/indias-big-missile-push-rajnath-launches-new-testing-facilities-awards-67-technology-transfers/articleshow/136530351.cms","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Idealista","pais":"Portugal","titulo":"Domestic AI technology helps Vila Galé reduce water consumption","resumo":"The Vila Galé hotel chain has implemented an innovative artificial intelligence solution developed in Portugal to optimize water consumption across its properties. This technology allows for the efficient monitoring and prediction of waste, promoting sustainability in the tourism sector. The initiative highlights the positive impact of artificial intelligence applied to natural resource management and reinforces the company's environmental commitment.","link":"https://www.idealista.pt/news/imobiliario/empresas/2026/12/07/79391-tecnologia-nacional-de-ia-ajuda-vila-gale-a-reduzir-o-consumo-de-agua","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Motorola begins selling the Signature 27 in Brazil today: discover the ultra-premium phone priced up to R$ 11,999","resumo":"Motorola has officially started selling its newest ultra-premium smartphone in the Brazilian market, the Signature 27. With a price set at up to R$ 11,999, the device stands out for its top-tier hardware and sophisticated design. The launch aims to capture the high-end demographic seeking maximum technological innovation and exclusivity in the country.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/08/motorola-comeca-a-vender-hoje-o-signature-27-no-brasil-conheca-o-celular-ultrapremium-que-custa-ate-r-11999.ghtml","categoria":"LAUNCH","lang":"en"},{"fonte":"SWI swissinfo.ch","pais":"United States","titulo":"The New York Times acquires Letterboxd platform for $330 million","resumo":"Media conglomerate The New York Times has announced the acquisition of the popular film social network Letterboxd for 330 million dollars. The move aims to expand the media company's digital presence and diversify its subscriber base among young audiences and cinephiles. The deal represents a milestone in the growth strategy and investment in engaged digital platforms.","link":"https://www.swissinfo.ch/por/the-new-york-times-compra-letterboxd-por-us%24-330-milh%C3%B5es/92503789","categoria":"BUSINESS","lang":"en"},{"fonte":"lanouvellerepublique.fr","pais":"France","titulo":"Artificial intelligence and conflicts: Emmanuel Macron to deliver speech this Thursday at the War School","resumo":"French President Emmanuel Macron will present strategic guidelines on military use and cyber defense based on artificial intelligence. The speech will take place at France's traditional War School and will address the transformative impact of new technologies on modern combat scenarios. The initiative reinforces France's intention to lead strategic, ethical, and operational debates on the militarization of AI in Europe.","link":"https://www.lanouvellerepublique.fr/a-la-une/intelligence-artificielle-et-conflits-emmanuel-macron-prononcera-un-discours-jeudi-a-l-ecole-de-guerre-1796664983","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"RTVE.es","pais":"England","titulo":"Chavismo and opposition approve use of Venezuelan gold held in England by the Central Bank","resumo":"In a rare agreement, the Venezuelan government and the opposition have approved the release of gold held in London. The assets under the custody of the Bank of England will be managed to combat economic and health crises. The decision represents a significant diplomatic breakthrough after years of legal disputes in the United Kingdom. The financial impact is seen as crucial for stabilizing essential services in Venezuela.","link":"https://www.rtve.es/noticias/20261208/venezuela-chavismo-oposicion-aprueban-oro-retenido-inglaterra/17348152.shtml","categoria":"BUSINESS","lang":"en"},{"fonte":"EL PAÍS","pais":"Spain","titulo":"The mathematician who took on AI and other science protagonists in 2026","resumo":"A special list highlights the leading names in science who marked the year with relevant discoveries and debates. Among the highlights is a mathematician who challenged the limits and advancements of artificial intelligence models. The contributions showcase the clash and cooperation between human thought and computational automation. The selection reinforces the importance of researchers in the face of accelerated global technological transformations.","link":"https://elpais.com/ciencia/2026-12-07/el-matematico-que-se-enfrento-a-la-ia-y-otros-protagonistas-de-la-ciencia-en-2026.html","categoria":"SCIENCE","lang":"en"},{"fonte":"DIE ZEIT","pais":"Germany","titulo":"BaFin warns financial sector about security risks of quantum computing","resumo":"Germany's financial supervisory authority, BaFin, has issued an urgent warning regarding the threats that quantum computers pose to banking systems. The institution emphasizes that the financial sector needs to immediately begin the transition to post-quantum cryptography. The accelerated advancement of this technology could render current methods for protecting confidential data obsolete. The agency advises banks to draft preventive strategies to ensure long-term cybersecurity.","link":"https://www.zeit.de/digital/2026-12/quantencomputer-bafin-finanzbranche-verschluesselung","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"Intel prepares for larger AI semiconductors with new packaging technology and progress at Malaysia plant","resumo":"Intel has unveiled new advances in packaging technology designed to support the next generation of large-scale artificial intelligence chips. Additionally, the company detailed construction progress on its new manufacturing facility located in Malaysia. The move aims to strengthen the global semiconductor supply chain and meet the growing demand for intensive computing.","link":"https://news.yahoo.co.jp/articles/172597998ae657d8ba68dcc3a904f957a35a4db2","categoria":"SEMICONDUCTORS","lang":"en"},{"fonte":"中国科技网","pais":"China","titulo":"Chinese particle physicist Huang Yanping named among Nature's top ten scientists of the year","resumo":"Chinese particle physicist Huang Yanping, a member of the Chinese Academy of Sciences, has been included in Nature magazine's prestigious list. The recognition highlights the relevance of her fundamental contributions to advanced research in the field of high-energy physics. The nomination celebrates the growing role of Chinese scientists at the forefront of global scientific and technological research.","link":"https://www.stdaily.com/web/gdxw/2026-12/08/content_625769.html","categoria":"SCIENCE","lang":"en"},{"fonte":"The Hindu","pais":"India","titulo":"When research is fake, the patient suffers: what is ailing health science publications","resumo":"The proliferation of fraudulent academic papers and manipulated data is threatening the integrity of medical science and putting public health at risk. Investigations point to an alarming increase in retractions and unethical practices in scientific journals. The phenomenon demands urgent reforms in peer-review processes to protect patients and restore confidence in research.","link":"https://www.thehindu.com/sci-tech/health/when-the-research-is-fake-the-patient-suffers-whats-ailing-health-science-publications/article71711074.ece","categoria":"SCIENCE","lang":"en"},{"fonte":"Jornal Económico","pais":"Portugal","titulo":"Henrique Zacarias joins Brisa Group to lead Transformation and Technology","resumo":"The Brisa Group has announced the hiring of Henrique Zacarias to assume leadership of the organization's Transformation and Technology areas. The executive arrives with the mission to accelerate digitalization and modernize the group's technological infrastructure in the mobility sector. This strategic move aims to strengthen continuous innovation and optimize the experience and services provided to users.","link":"https://jornaleconomico.sapo.pt/noticias/henrique-zacarias-junta-se-ao-grupo-brisa-para-liderar-transformacao-e-tecnologia/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Agência Brasil","pais":"Brazil","titulo":"Pix breaks record and exceeds 330 million transactions in a single day","resumo":"The instant payment system of the Central Bank of Brazil reached a historic milestone by surpassing 330 million transactions registered in a single day. The result consolidates Pix as the primary financial tool used by the Brazilian population in their daily routines. Constant growth reinforces the digital transformation in the banking sector and the efficiency of national technological infrastructure.","link":"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pix-bate-recorde-e-supera-330-milhoes-de-transacoes-em-um-dia","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Popular Science","pais":"United States","titulo":"NASA reveals first stunning images from the Roman Space Telescope","resumo":"The US space agency has released the first records captured by the Nancy Grace Roman Space Telescope, impressing the global scientific community. The detailed images offer new insights into the evolution of distant galaxies and the dynamics of the deep universe. The mission promises to revolutionize astrophysics in the coming years by mapping large areas of the cosmos with unprecedented precision.","link":"https://www.popsci.com/science/first-images-roman-space-telescope/","categoria":"SCIENCE","lang":"en"},{"fonte":"Plein Champ","pais":"France","titulo":"Beneath our feet, a revolution: when science brings agriculture and the environment closer together","resumo":"Recent scientific advances in the study of soil microbiology are transforming traditional agricultural practices by integrating environmental sustainability into food production. Researchers demonstrate how microorganisms and new regenerative techniques help in the recovery of degraded land and the fight against erosion. This convergence between scientific innovation and cultivation promises to mitigate the impacts of climate change while ensuring food security.","link":"https://www.pleinchamp.com/actualite/sous-nos-pieds-une-revolution-quand-la-science-rapproche-l-agriculture-et-l-environnement2","categoria":"SCIENCE","lang":"en"},{"fonte":"G1","pais":"United Kingdom","titulo":"How the social media ban for under-16s in the UK will work","resumo":"The United Kingdom is preparing strict rules to ban access for minors under 16 to social media. The measure aims to protect children and adolescents against harmful content and the impacts of digital addiction. Technology companies will be forced to implement effective age-verification systems. The initiative serves as a global precedent for the regulation and safety of digital platforms.","link":"https://g1.globo.com/mundo/noticia/2026/12/08/como-vai-funcionar-proibicao-de-redes-sociais-para-menores-de-16-anos-no-reino-unido.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"SINC","pais":"Spain","titulo":"From fluid equations to lunar flybys: Nature's ten science protagonists of 2026","resumo":"The prestigious Nature magazine has revealed the ten scientists who led major breakthroughs throughout 2026. Highlights range from theoretical research on fluid equations to space exploration missions to the Moon. The list recognizes the direct impact of this work on solving complex problems and shaping humanity's future. The survey serves as a global overview of today's most promising and influential scientific fields.","link":"https://www.agenciasinc.es/Noticias/de-las-ecuaciones-de-fluidos-al-sobrevuelo-de-la-luna-los-diez-protagonistas-de-la-ciencia-en-2026-segun-nature","categoria":"SCIENCE","lang":"en"},{"fonte":"BigGo ファイナンス","pais":"Japan","titulo":"KAIST develops AI error tracking technology capable of reproducing 98% of language model decisions","resumo":"Researchers at KAIST have created an innovative tool capable of tracing the exact causes behind incorrect answers generated by artificial intelligence. The technology manages to reproduce up to 98% of the decision-making process of large-scale language models. This discovery significantly improves the auditability and reliability of AI-based systems.","link":"https://finance.biggo.jp/news/1d56c604-d9fe-417a-8a2e-cd1da154f922","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"China","titulo":"China accelerates commercialization of brain-computer technology and advances in building national data centers","resumo":"China is driving the commercial application of brain-computer interfaces as part of its technological innovation strategy. To support massive neural data processing, the country is promoting the construction of national-level infrastructure and data centers. The initiative positions the nation at the forefront of neurotechnology development with strong medical and computational applications.","link":"https://news.yahoo.co.jp/articles/19b212a5427b3b8e7c266c9df5ff9552eacfd7f0","categoria":"BIOTECHNOLOGY","lang":"en"},{"fonte":"Telegraph India","pais":"India","titulo":"CBSE board exam date changed! Science test to be rescheduled due to festival clash","resumo":"The Central Board of Secondary Education in India has announced a revision of the national exam schedule for the 10th-grade class. The change directly affects the science evaluation, which had to be rescheduled to avoid coinciding with regional festive celebrations. The decision aims to ensure student well-being and full participation in exams without academic disadvantages.","link":"https://www.telegraphindia.com/edugraph/news/cbse-class-10-science-exam-2027-to-be-rescheduled-over-attukal-pongala-festival-clash/cid/2193279","categoria":"TRENDS","lang":"en"},{"fonte":"Observador","pais":"Portugal","titulo":"Engineering: talent and technology will define the future","resumo":"The engineering sector is undergoing a profound transformation driven by the convergence of human qualification and new technological tools. Experts point out that the development of new skills and the adoption of emerging technologies will be essential to tackle global challenges. The future of the field will depend on the ability to integrate technical innovation with a sustainable strategic vision.","link":"https://observador.pt/especiais/engenharia-portuguesa-talento-e-tecnologia-vao-definir-o-futuro/","categoria":"ENGINEERING","lang":"en"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"From neighborhoods to the depths, Roman reveals new views of the Universe","resumo":"The Nancy Grace Roman space telescope has provided striking new images revealing unprecedented details about the Universe. These observations pave the way for understanding distant galaxies and complex astrophysical phenomena. The international scientific community is celebrating the data obtained, which promise to significantly expand the study of dark energy and exoplanets in the coming years.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/das-vizinhancas-as-profundezas-roman-revela-novas-vistas-do-universo.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"Le Monde.fr","pais":"United States","titulo":"California Lawmakers Propose Bills to Curb Self-Evolving Artificial Intelligence","resumo":"Members of the California legislature have introduced proposed bills aimed at regulating and imposing limits on the autonomous development of AI systems. The initiative seeks to contain risks associated with technologies capable of upgrading their own code without direct human oversight. The measure sets an important precedent for technological governance and sector security in the American innovation hub.","link":"https://www.lemonde.fr/pixels/article/2026/12/08/intelligence-artificielle-des-elus-californiens-proposent-des-lois-pour-freiner-l-auto-amelioration-de-la-technologie_6819256_4408996.html","categoria":"LEGISLATION","lang":"en"},{"fonte":"O GLOBO","pais":"England","titulo":"United Kingdom Bans Social Media Access for Under-16s; Understand the Move","resumo":"New British legislation formally prohibits minors under 16 from creating social media accounts. The law imposes severe sanctions on tech giants that fail to comply with child protection guidelines. Experts and parents support the decision in the face of rising mental health issues among youth. The shift demands deep reformulations in how Big Tech operates within British territory.","link":"https://oglobo.globo.com/google/amp/economia/tecnologia/noticia/2026/12/07/reino-unido-proibe-que-menores-de-16-anos-acessem-redes-sociais-entenda.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"MediaHub de la Fundación \"la Caixa\"","pais":"Spain","titulo":"From Science to Market: CaixaImpulse Training Prepares Researchers to Take the Leap","resumo":"The CaixaImpulse program offers strategic training to empower researchers to transfer their discoveries to the market. The initiative aims to transform academic and scientific projects into commercially viable solutions for society. With adequate support, scientists acquire management, entrepreneurship, and patent negotiation skills. The model strengthens the bridge between universities and the private sector, driving technological innovation in the country.","link":"https://mediahub.fundacionlacaixa.org/es/investigacion-becas/salud/innovacion-cientifica/2026-12-07/fundacion-caixa-caixaimpulse-formaciones-investigadores-empresarios-8928.html","categoria":"INNOVATION","lang":"en"},{"fonte":"Reuters","pais":"Japan","titulo":"Focus: Massive Funding Inflow into US Defense Technology Expected to Accelerate Restructuring Through M\u0026A","resumo":"Large volumes of investment are being directed toward the defense technology sector in the United States, driving a strong wave of industrial restructuring. Industry executives foresee an increase in acquisitions and the consolidation of smaller companies over the coming years. This movement reflects global urgency in the modernization of strategic military systems.","link":"https://www.reuters.com/jp/world/us/HIY6MLX3GJK4BI4N6EOXWASJLY-2026-12-08/","categoria":"DEFENSE AND BUSINESS","lang":"en"},{"fonte":"西藏自治区科学技术厅","pais":"China","titulo":"Hefei Boosts Innovation and Industrial Application of Autonomous AI Agent Technologies","resumo":"The city of Hefei, in Anhui province, is accelerating the integration of scientific intelligence with advanced industrial solutions. The focus is on technological innovation directed toward artificial intelligence agents and their practical implementation in the productive sector. The strategy aims to consolidate the local high-tech hub as a benchmark in the digital transformation of Chinese industry.","link":"https://sti.xizang.gov.cn/xwdt/kjdt/202612/t20261208_572440.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Reuters","pais":"India","titulo":"India's Silver Economy Grows, but Senior Care Remains Out of Reach for Most","resumo":"The so-called silver economy is showing strong expansion in India, driven by rising life expectancy and new market demands. However, reports indicate that specialized care services and continuous assistance remain financially out of reach for a large portion of families. This scenario highlights the urgency of inclusive public policies to accommodate the growing elderly population.","link":"https://www.reuters.com/world/india/indias-silver-economy-grows-senior-care-is-out-reach-most-people-2026-12-08/","categoria":"SOCIETY","lang":"en"},{"fonte":"Meteored Portugal","pais":"Portugal","titulo":"Science Unveils the Resistance of Eggs","resumo":"A new scientific study has revealed the biological and physical mechanisms that grant surprising structural resistance to eggshells. Researchers analyzed mineral composition at a microscopic level to understand how the structure supports high external pressures. The findings promise to inspire the development of new ultra-resistant materials for engineering and industry.","link":"https://www.tempo.pt/noticias/ciencia/a-ciencia-desvenda-a-resistencia-dos-ovos.html","categoria":"SCIENCE","lang":"en"},{"fonte":"L'Oréal","pais":"Brazil","titulo":"Meet the Eight Winners of For Women in Science 2026","resumo":"The For Women in Science awards revealed the eight standout researchers of the 2026 edition for their innovative contributions. The program seeks to promote gender equity and value high-impact research across various fields of knowledge. The winners will receive financial assistance to leverage their projects and inspire new generations of scientists in the country.","link":"https://news.google.com/rss/articles/CBMiakFVX3lxTE9IM0I4a3QxNzRVdHp6SEMwbGowUlRNcUp1THFjd2hzZVNZWHpUN21QRmRVbUphc2dhTWlwRm9uYnhmMGVTR3RsZU9mS0g1U2k0TS1DRlV0VG1GbEJIWWRxS0J6eG9tVlp1M3c?oc=5","categoria":"SCIENCE","lang":"en"},{"fonte":"The Guardian","pais":"United States","titulo":"New Bill Requires Traffic Detection Technology in US Civil and Military Aircraft","resumo":"A new legislative proposal in the United States intends to make the installation of modern air traffic detection technologies mandatory on all civil and military aircraft. The measure comes in response to recent incidents and aims to drastically increase safety in the country's skies. If approved, the project will require significant technological updates across government and commercial fleets.","link":"https://www.theguardian.com/us-news/2026/dec/07/military-civilian-aircraft-traffic-detention-bill","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"The Independent","pais":"England","titulo":"MPs Back New Brexit Deal Proposed by Burnham, Forecasting £9B Boost to UK Economy","resumo":"British MPs have given support to a new regulatory alignment proposal with the European Union. The plan seeks to mitigate trade barriers generated by Brexit and unlock economic growth. Ministers estimate a positive impact of 9 billion pounds for the country's public coffers. The measure reflects a pragmatic effort to strengthen trade ties and attract new investments.","link":"https://www.independent.co.uk/news/uk/politics/brexit-reset-vote-today-andy-burnham-b3098340.html","categoria":"BUSINESS","lang":"en"},{"fonte":"Expansión","pais":"Spain","titulo":"Spin-offs That Transfer Science to Industry","resumo":"Spin-off companies are gaining prominence by converting scientific research into technologies applied to industry. This movement accelerates the modernization of industrial processes through innovations developed in academia. The creation of these new companies generates high-qualification jobs and attracts investments in intelligence and science. The ecosystem demonstrates the relevance of continuous integration between scientific production and the consumer market.","link":"https://www.expansion.com/expansion-empleo/emprendedores/2026/12/07/spin-off-trasladan-ciencia-industria.html","categoria":"INNOVATION","lang":"en"},{"fonte":"ナショナルジオグラフィック日本版","pais":"Japan","titulo":"Important Notice: Personal User Data Leak Due to Unauthorized Access to Nikkei","resumo":"Nikkei has issued a new report detailing a cybersecurity incident that resulted in unauthorized access to its systems. The attack compromised personal information of users of its services and associated platforms. Authorities and the company continue to investigate the extent of the breach while reinforcing protection protocols.","link":"https://natgeo.nikkeibp.co.jp/atcl/topics/15/271114/120800380/","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"El Mundo","pais":"China","titulo":"From Humanoid Soldiers to Spy Mosquitoes: China Displays Futuristic Tech Arsenal","resumo":"China has showcased recent advancements in military equipment and prototypes that look straight out of science fiction. Among the exhibits, combat humanoid robots and microscopic biomimetic devices, such as spy insects, stand out. The demonstrations reflect the country's heavy bet on the use of robotics and nanotechnology applied to defense and surveillance.","link":"https://www.elmundo.es/internacional/2026/12/07/6b161755e9cf4ac80f8b4580.html","categoria":"MILITARY INNOVATION","lang":"en"},{"fonte":"ETCFO.com","pais":"India","titulo":"India is in the Best Position Among Major Economies for the Next 12 to 18 Months, Says Expert","resumo":"Financial market analyses indicate that India leads short- and medium-term global growth prospects compared to other major economic powers. According to industry experts, macroeconomic stability and strong domestic consumption sustain this optimism. The projection reinforces the country's attractiveness for new international impact investments.","link":"https://cfo.economictimes.indiatimes.com/news/economy/india-best-placed-among-major-economies-over-next-12-18-months-kotak-neos-anindya-banerjee/136545658","categoria":"BUSINESS","lang":"en"},{"fonte":"RTP","pais":"Portugal","titulo":"Science Conversations from December 7, 2026","resumo":"This edition of the Science Conversations program brings an in-depth debate on the latest discoveries and innovations from the scientific community. The episode features researchers discussing the advancements of technological research and their direct impacts on society. The initiative seeks to bring scientific knowledge closer to the general public through accessible language.","link":"https://www.rtp.pt/play/p16228/e972909/conversas-com-ciencia","categoria":"SCIENCE","lang":"en"},{"fonte":"Movimento Econômico","pais":"Brazil","titulo":"Recife Space Tech: Pernambuco capital targets opportunities in the space economy","resumo":"The city of Recife has launched the Recife Space Tech initiative to boost local and regional participation in the growing global space economy. The project seeks to attract startups, investments, and train qualified labor for the development of satellite technologies and orbital data. With this action, the Pernambuco capital positions itself as a promising hub for the aerospace sector in Brazil.","link":"https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSlF0SmR2ZnExNmtLWW5yOG9uajJPcDE2N1FwNUlrN0dvQjlUVEhmSmZZTG5raG1FRWhrRlFMWEJWSnY5S3N4dWpocnNZdjVxbWNkRE9nbWloNGJhUkJ1Tm5UWW1wYk1fc0t5SUJTZEZ5UGZZb2FUSDBzb2VtdE84Q3N4bWJZbmJ3aUNHMV84d2hxT21JS1E4MjNTd1NvMG12SGJsOWo0Mzl0NGVBLU9uU2JRTUVpa19RWUtQWUJmMnlTYktHY1FjRy1lMDF1VVha?oc=5","categoria":"INNOVATION","lang":"en"},{"fonte":"WSJ","pais":"United States","titulo":"What happens to the U.S. economy if the artificial intelligence bubble bursts?","resumo":"Experts and financial analysts are discussing the potential economic impacts should the current AI investment boom slow down drastically in the United States. The heavy concentration of capital in technology infrastructure and semiconductors raises fears about vulnerabilities in the stock market. The scenario brings up warnings regarding long-term sustainability and risks to global economic growth.","link":"https://www.wsj.com/finance/investing/what-happens-to-u-s-economy-if-ai-boom-goes-bust-bbf29973","categoria":"ECONOMY","lang":"en"},{"fonte":"Newscast.jp","pais":"Japan","titulo":"Japan eSports Market Research Report 2027: Industry Size, Share, and Projections up to 2035","resumo":"A new detailed study analyzes the electronic sports landscape in Japan, projecting consolidated market growth trends up to the year 2035. The report highlights key industry players, market shares, and consumer demand dynamics. The continuous expansion of the gaming ecosystem is expected to drive investments and new infrastructure.","link":"https://newscast.jp/smart/news/6588501","categoria":"GAMES AND MARKET","lang":"en"},{"fonte":"Jornal SOL","pais":"China","titulo":"Nvidia reportedly made a secret agreement with China in 2020","resumo":"New revelations indicate that semiconductor giant Nvidia entered into a confidential agreement with entities in China in 2020. The partnership involved strategic aspects of semiconductor supply and development prior to the tightening of trade restrictions. The case reignites the debate over the global microchip ecosystem and the complex trade relations between tech companies and governments.","link":"https://sol.iol.pt/tecnologia/noticias/nvidia-fez-acordo-secreto-com-a-china-em-2020/20261207/6b1721960cf2c0fc744b90b2","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"CNN Brasil","pais":"United Arab Emirates","titulo":"United Arab Emirates turn Artificial Intelligence into state policy","resumo":"The United Arab Emirates have consolidated the development of Artificial Intelligence as one of the core priorities of their government policies. The strategy aims to transform the country's economy and modernize public services through the accelerated integration of autonomous systems. The initiative serves as a global example of how the public sector can lead and sponsor major technological leaps.","link":"https://www.cnnbrasil.com.br/blogs/gabriel-monteiro/economia/money/inteligencia-artificial/emirados-arabes-transformam-ia-em-politica-de-estado/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
