@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-DmWysZA0Alz9T1a2cZsavK51'; script-src 'nonce-DmWysZA0Alz9T1a2cZsavK51'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="DmWysZA0Alz9T1a2cZsavK51">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">10/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="DmWysZA0Alz9T1a2cZsavK51">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"O GLOBO","pais":"Brasil","titulo":"Revista Time elege Dario Amodei, CEO da Anthropic, como personalidade do ano","resumo":"A renomada revista Time selecionou Dario Amodei, líder da Anthropic, como a personalidade do ano. A escolha reflete a ascendência avassaladora da inteligência artificial no cenário global e na sociedade. Amodei se destaca pelos avanços em modelos de linguagem seguros e pela competição direta na vanguarda da tecnologia. O reconhecimento consolida o papel central dos líderes de IA na transformação econômica e cultural mundial.","link":"https://oglobo.globo.com/economia/noticia/2026/12/10/revista-time-elege-dario-amodei-ceo-da-anthropic-como-personalidade-do-ano-de-2026.ghtml","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Ohio University","pais":"Estados Unidos","titulo":"Novo programa de certificação da OHIO preparará força de trabalho para o Campus de Tecnologia PORTS-Pike","resumo":"A Universidade de Ohio lançou um novo programa de certificação voltado para qualificar a força de trabalho local para o Campus de Tecnologia PORTS-Pike. A iniciativa visa suprir a crescente demanda por profissionais especializados em setores tecnológicos e de energia avançada na região. Com isso, busca-se impulsionar o desenvolvimento econômico local e criar novas oportunidades de carreira de alto impacto.","link":"https://www.ohio.edu/news/2026/12/new-ohio-certification-program-prepare-workforce-ports-pike-technology-campus","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"France TV","pais":"França","titulo":"E. Macron prepara as forças armadas para conflitos na era da IA","resumo":"O presidente francês Emmanuel Macron destacou a necessidade urgente de modernizar as forças armadas do país perante o avanço da inteligência artificial. A iniciativa visa integrar tecnologias emergentes nas estratégias militares defensivas e ofensivas para garantir a soberania nacional. O plano prevê investimentos significativos no desenvolvimento de ferramentas autônomas e análise de dados no campo de batalha. Essa movimentação posiciona a França na vanguarda da defesa tecnológica na Europa.","link":"https://www.france.tv/france-5/c-a-vous/c-a-vous-saison-18/9202603-e-macron-prepare-les-armees-aux-conflits-a-l-ere-de-l-ia-le-5-5-de-lorrain-senechal.html","categoria":"DEFESA","lang":"pt"},{"fonte":"NTT Data","pais":"Inglaterra","titulo":"On Charge expande recarga de veículos elétricos com a tecnologia Syntphony","resumo":"A empresa On Charge anunciou a expansão de sua infraestrutura de carregamento para veículos elétricos utilizando a plataforma Syntphony. A tecnologia permite otimizar a distribuição de energia e melhorar a experiência dos motoristas em postos de recarga. Com essa inovação, a rede busca aumentar a eficiência operacional e acelerar a transição para a mobilidade sustentável no Reino Unido. Essa expansão representa um passo significativo para atender à crescente demanda por veículos limpos no país.","link":"https://www.nttdata.com/en-lu/insights/case-studies/on-charge-scales-electric-mobility-with-syntphony-ev-charging","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Europa Press","pais":"Espanha","titulo":"Nil Riudavets e Judith Rodríguez agradecem a ajuda da tecnologia da Samsung para melhorar sua preparação","resumo":"Os atletas paralímpicos Nil Riudavets e Judith Rodríguez destacaram o impacto positivo dos dispositivos inteligentes da Samsung em suas rotinas diárias de treino. A utilização de wearables de última geração permitiu um monitoramento preciso de métricas de saúde, rendimento e recuperação muscular em tempo real. Essa colaboração demonstra como a inovação tecnológica no setor de vestíveis pode impulsionar a inclusão e elevar o desempenho no esporte de elite.","link":"https://www.europapress.es/deportes/noticia-nil-riudavets-judith-rodriguez-agradecen-ayuda-tecnologia-samsung-mejorar-preparacion-20261210174722.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"3Druck.com","pais":"Alemanha","titulo":"Impressão 3D em Metal: WAAM3D Expande MiniWAAM com Tecnologia de Fio Duplo","resumo":"A empresa WAAM3D atualizou o seu sistema de impressão 3D em metal MiniWAAM com a adição da tecnologia de fio duplo. A novidade permite aumentar a taxa de deposição de materiais e possibilita a combinação de diferentes ligas metálicas no mesmo processo. Com essa inovação, setores industriais ganham maior eficiência operacional e versatilidade na fabricação de peças de alta complexidade.","link":"https://3druck.com/industrie/metall-3d-druck-waam3d-erweitert-miniwaam-um-dual-wire-technologie-40167458/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"日本経済新聞","pais":"Japão","titulo":"Maserati fecha parceria técnica com a Huawei para desenvolvimento de veículos elétricos e software","resumo":"A fabricante italiana de carros de luxo Maserati estabeleceu uma cooperação técnica com empresas do ecossistema da Huawei para o desenvolvimento de veículos elétricos e softwares automotivos. A iniciativa visa acelerar a transformação digital e a eletrificação dos modelos da marca no mercado. O acordo destaca a crescente integração de gigantes da tecnologia no setor automobilístico global.","link":"https://www.nikkei.com/article/DGXZQOGR10CTD0Q6A211C2000000/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"中国科技网","pais":"China","titulo":"Telescópio Espacial Roman divulga primeiras imagens de qualidade científica com nova tecnologia","resumo":"As primeiras imagens de qualidade científica capturadas pelo Telescópio Espacial Roman foram oficialmente divulgadas. O marco valida novas tecnologias essenciais que permitirão a observação direta de exoplanetas fora do nosso Sistema Solar no futuro. Esta conquista representa um grande avanço para a astronomia moderna, impulsionando a busca por mundos habitáveis e ampliando o conhecimento sobre a formação de sistemas planetários.","link":"https://www.stdaily.com/web/gjxw/2026-12/10/content_627125.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"ET Government","pais":"Índia","titulo":"Rajasthan pode se tornar uma economia de US$ 4 trilhões até 2047, diz Piyush Goyal","resumo":"O ministro do Comércio e Indústria da Índia, Piyush Goyal, afirmou que o estado do Rajasthan tem potencial para se transformar em uma economia de 4 trilhões de dólares até 2047. Durante um encontro de investimentos, o líder destacou a importância de aportes estratégicos em infraestrutura, tecnologia e energia renovável. Ele ressaltou que o crescimento sustentável da região impulsionará o setor industrial e criará novas oportunidades de negócios. Essa meta ambiciosa busca alinhar o desenvolvimento estadual com os objetivos econômicos globais do país para o seu centenário.","link":"https://government.economictimes.indiatimes.com/news/economy/rajasthan-can-become-4-trillion-economy-by-2047-piyush-goyal/136627969","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Executive Digest","pais":"Portugal","titulo":"Black Friday já não é a mesma? Vendas de tecnologia caem pelo segundo ano consecutivo em Portugal","resumo":"As vendas de produtos de tecnologia durante a Black Friday apresentaram uma queda expressiva em Portugal pelo segundo ano seguido. O comportamento do consumidor revela menor apelo às promoções tradicionais da data. Analistas apontam para a diluição das ofertas ao longo do mês e a cautela financeira das famílias. O impacto reflete um novo cenário para o varejo de eletrônicos no país.","link":"https://executivedigest.sapo.pt/black-friday-ja-nao-e-o-que-era-vendas-de-tecnologia-caem-pelo-segundo-ano-consecutivo-em-portugal/","categoria":"MERCADO","lang":"pt"},{"fonte":"REDE BRASIL DE TELEVISÃO","pais":"Brasil","titulo":"Câmara aprova imposto de 5% sobre receitas de grandes empresas de tecnologia","resumo":"A Câmara dos Deputados aprovou a criação de um imposto de 5% incidente sobre o faturamento de grandes multinacionais de tecnologia. A medida visa aumentar a arrecadação pública e regular a atuação das Big Techs no mercado nacional. Críticos apontam potencial repasse de custos aos consumidores, enquanto defensores destacam a justiça fiscal. O projeto segue agora para análise no Senado para validação final.","link":"https://rbtv.com.br/noticia/41320/camara-aprova-imposto-de-5-sobre-receitas-de-grandes-empresas-de-tecnologia","categoria":"REGULAMENTAÇÃO","lang":"pt"},{"fonte":"University of South Florida","pais":"Estados Unidos","titulo":"Prêmio federal de US$ 2 milhões traz tecnologia avançada de pesquisa de célula única para a USF Health","resumo":"A USF Health recebeu um financiamento federal de 2 milhões de dólares para adquirir tecnologia de ponta em pesquisa de célula única. O novo equipamento permitirá aos pesquisadores analisar a diversidade celular e os mecanismos de doenças com uma precisão sem precedentes. Esse avanço fortalece a infraestrutura científica da instituição e promete acelerar descobertas na área biomédica e tratamentos personalizados.","link":"https://www.usf.edu/health/news/2026/2-million-federal-award-brings-advanced-single-cell-research-technology-to-usf-health.aspx","categoria":"CIÊNCIA E SAÚDE","lang":"pt"},{"fonte":"Tom’s Hardware","pais":"França","titulo":"Kodak ressuscita tecnologia de quase 100 anos para proteger dados com o retorno do microfilme","resumo":"A Kodak está resgatando a tecnologia de microfilme, criada há quase um século, como uma solução inovadora para a preservação de dados a longo prazo. Diante das ameaças cibernéticas e da obsolescência digital, o formato analógico surge como um método altamente seguro e imune a ataques digitais. O suporte físico pode durar centenas de anos sem necessitar de energia elétrica ou atualizações de software constantes. A estratégia combina o pioneirismo do passado com as demandas contemporâneas de cibersegurança.","link":"https://www.tomshardware.fr/kodak-ressuscite-une-technologie-vieille-de-pres-de-100-ans-pour-proteger-nos-donnees-cest-le-retour-du-microfilm/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"The Guardian","pais":"Inglaterra","titulo":"Empresa britânica Nscale paralisa trabalhos em datacenter da Anthropic devido a pressões financeiras","resumo":"A empresa britânica Nscale interrompeu a construção de um grande datacenter destinado ao suporte das operações de inteligência artificial da Anthropic. A decisão foi motivada por crescentes pressões financeiras e desafios na captação de recursos para o projeto. A paralisação levanta incertezas sobre o cronograma de expansão da infraestrutura tecnológica na região. Esse contratempo reflete as dificuldades de financiamento enfrentadas por grandes empreendimentos no setor de tecnologia.","link":"https://www.theguardian.com/business/2026/dec/10/uk-nscale-halts-work-anthropic-datacentre-financing","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Bolsamania","pais":"Espanha","titulo":"Setor cerâmico movimentou mais de 5,6 bilhões de euros para o PIB espanhol em 2025 e gerou mais de 79.100 empregos","resumo":"Relatórios econômicos recentes indicam um impacto significativo da indústria cerâmica no desenvolvimento financeiro da Espanha durante o ano de 2025. O segmento registrou contribuições superiores a 5,6 bilhões de euros ao Produto Interno Bruto nacional, reafirmando sua relevância produtiva. Além dos aportes financeiros, o setor sustentou mais de 79.100 empregos, consolidando-se como um pilar essencial para a estabilidade do mercado de trabalho espanhol.","link":"https://www.bolsamania.com/noticias/empresas/economia--el-sector-ceramico-aporto-mas-de-5600-millones-al-pib-espanol-en-2025-y-genero-mas-de-79100-empleos--24436442.html","categoria":"ECONOMIA","lang":"pt"},{"fonte":"财新","pais":"Japão","titulo":"Japão amplia controle de exportação de tecnologias de uso duplo cobrindo semicondutores e óptica","resumo":"O Japão expandiu o escopo das regulamentações de controle de exportação para tecnologias de uso duplo, englobando componentes civis e militares. As novas restrições afetam diretamente setores estratégicos de alta tecnologia, como semicondutores avançados e equipamentos de óptica de precisão. A medida busca reforçar a segurança nacional e pode causar impactos significativos nas cadeias internacionais de suprimentos.","link":"https://companies.caixin.com/2026-12-10/102514141.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"21财经","pais":"China","titulo":"Conferência Central de Trabalho Econômico destaca Inteligência Artificial em três frentes estratégicas","resumo":"A recente Conferência Central de Trabalho Econômico da China citou explicitamente a inteligência artificial em três ocasiões distintas durante o evento. As diretrizes nacionais vinculam o avanço da IA aos setores de emprego, transformação industrial e segurança nacional. A medida reforça o papel prioritário do desenvolvimento tecnológico no planejamento estratégico de longo prazo do país.","link":"https://m.21jingji.com/article/20261210/herald/8565d3ee369b186411143a945c410476.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Black Friday perde força no setor de tecnologia","resumo":"O interesse dos consumidores pela Black Friday no segmento de tecnologia vem perdendo força de maneira consistente. O período promocional já não gera o mesmo volume de compras de anos anteriores para eletrônicos. Diversos fatores explicam essa retração, como a antecipação de ofertas e o orçamento das famílias. Varejistas reavaliam estratégias de marketing para os próximos anos.","link":"https://tek.sapo.pt/noticias/negocios/artigos/black-friday-ja-nao-e-o-que-era-vendas-perdem-forca-na-tecnologia/","categoria":"VAREJO","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Nvidia alerta para risco de multas severas por envios de chips em Taiwan","resumo":"A gigante dos semicondutores Nvidia emitiu um aviso aos seus parceiros sobre multas e sanções relativas ao comércio de chips. A preocupação envolve restrições de exportação e regulamentações rigorosas na cadeia de suprimentos em Taiwan. O movimento reflete as crescentes tensões geopolíticas ao redor do mercado estratégico de microprocessadores. A empresa busca garantir conformidade fiscal e legal para evitar paralisações de fornecimento global.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/10/nvidia-alerta-para-risco-de-multas-por-chips-em-taiwan.ghtml","categoria":"HARDWARE","lang":"pt"},{"fonte":"Pace University","pais":"Estados Unidos","titulo":"Vale a pena fazer mestrado em Ciência de Dados? Carreiras, salários e o papel da IA","resumo":"Um novo estudo analisa o valor do mestrado em ciência de dados frente ao avanço acelerado da inteligência artificial no mercado. A análise aborda as perspectivas de carreira, os salários praticados no setor e como a automação está transformando as habilidades exigidas. O levantamento oferece orientação crucial para profissionais que buscam se especializar em uma das áreas mais dinâmicas do mercado atual.","link":"https://www.pace.edu/news/masters-in-data-science-worth-it","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Franceinfo","pais":"França","titulo":"Drones, robôs e inteligência artificial: como a tecnologia transforma a guerra na Ucrânia","resumo":"O conflito na Ucrânia tornou-se um laboratório em tempo real para a aplicação de tecnologias militares de última geração. O uso intensivo de drones autônomos, robôs terrestres e inteligência artificial redefiniu as táticas tradicionais de combate no campo de batalha moderno. Essas inovações aceleram a tomada de decisões e reduzem a exposição direta de soldados a riscos extremos. O cenário atual estabelece um novo padrão global para a evolução dos conflitos armados do futuro.","link":"https://www.franceinfo.fr/replay-radio/la-question-des-informes/drones-robots-intelligence-artificielle-comment-la-technologie-transforme-la-guerre-en-ukraine_8300523.html","categoria":"INOVAÇÃO MILITAR","lang":"pt"},{"fonte":"Insurance Business","pais":"Inglaterra","titulo":"Ciberataque com IA pode paralisar o Reino Unido em sete minutos, alerta chefe de tecnologia do Ministério da Defesa","resumo":"O chefe de tecnologia do Ministério da Defesa britânico alertou que um ciberataque movido por inteligência artificial poderia paralisar o país em apenas sete minutos. A declaração destaca a vulnerabilidade crítica de infraestruturas essenciais diante de ameaças cibernéticas automatizadas e altamente sofisticadas. Autoridades enfatizam a necessidade urgente de reforçar os sistemas de defesa digital e atualizar as estratégias de segurança nacional. O alerta serve como um chamado para a mitigação de riscos associados ao uso malicioso de IA.","link":"https://www.insurancebusinessmag.com/uk/news/cyber/ai-cyberattack-could-paralyse-britain-in-seven-minutes-mod-technology-chief-warns-600667.aspx","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"Xataka","pais":"Espanha","titulo":"Nvidia Reflex 2 chega com a promessa de reduzir a latência em todas as placas de vídeo GeForce RTX","resumo":"A Nvidia apresentou publicamente o Nvidia Reflex 2, a mais recente evolução de sua tecnologia voltada para a otimização do tempo de resposta nos jogos eletrônicos. A ferramenta foi desenvolvida para diminuir drasticamente a latência do sistema em todos os modelos de placas gráficas da família GeForce RTX. Essa melhoria proporciona uma experiência de jogo muito mais fluida e precisa, beneficiando diretamente jogadores casuais e profissionais de eSports.","link":"https://www.xataka.com/videojuegos/nvidia-reflex-2-esta-aqui-tecnologia-promete-reducir-latencia-todas-tarjetas-graficas-geforce-rtx","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"China","titulo":"China planeja acelerar integração de IA para responder a restrições tecnológicas dos EUA","resumo":"O governo chinês definiu a promoção profunda da implantação de Inteligência Artificial como prioridade na política econômica para o próximo ano. A estratégia visa aumentar a autossuficiência tecnológica do país e fortalecer a indústria nacional contra as sanções impostas pelos Estados Unidos. Espera-se que essa diretriz acelere os investimentos públicos e privados em infraestrutura de computação de alta performance e modelos de linguagem.","link":"https://news.yahoo.co.jp/articles/90952048cc28ae936b80e7207998192a89035029","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Motojornal","pais":"Portugal","titulo":"Kove 625X Pro Max: uma trail por 7.197€ com suspensão eletrônica adaptativa e tecnologia ARAS","resumo":"A nova motocicleta Kove 625X Pro Max chega ao mercado trazendo tecnologias avançadas para o segmento trail. O modelo se destaca pelo amortecedor eletrônico adaptativo e pela inclusão de sistemas ARAS de auxílio ao piloto. Com um preço competitivo de 7.197 euros, a marca busca democratizar recursos de ponta. A novidade atrai consumidores que buscam segurança e alto desempenho.","link":"https://motojornal.pt/kove-625x-pro-max-uma-trail-por-7-197e-com-amortecedor-eletronico-adaptativo-e-tecnologia-aras/","categoria":"AUTOMOBILÍSTICO","lang":"pt"},{"fonte":"ConvergenciaDigital","pais":"Brasil","titulo":"Cidades Inteligentes: a transformação da tecnologia em capacidade de decisão","resumo":"O conceito de cidades inteligentes avança no país ao integrar dados urbanos para otimizar a gestão pública. Ferramentas tecnológicas de análise preditiva ajudam gestores a tomar decisões mais ágeis no trânsito e na segurança. A modernização dos serviços melhora diretamente a qualidade de vida da população nas metrópoles. Especialistas ressaltam que o investimento em infraestrutura digital é indispensável para o futuro urbano.","link":"https://convergenciadigital.com.br/opiniao/cidades-inteligentes-quando-tecnologia-se-transforma-em-capacidade-de-decisao/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"CNBC","pais":"Estados Unidos","titulo":"Perda de empregos de nível inicial por causa da IA pode custar US$ 11 bilhões por ano à economia dos EUA, diz relatório","resumo":"Um relatório recente revela que a eliminação de postos de trabalho de nível inicial provocada pela inteligência artificial pode gerar um prejuízo anual de 11 bilhões de dólares para a economia americana. A automação reduz as oportunidades de entrada para jovens profissionais, criando gargalos no desenvolvimento de talentos futuros. O impacto levanta alertas sobre a necessidade urgente de adaptação no mercado laboral e políticas públicas de requalificação.","link":"https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Cowcotland.com","pais":"França","titulo":"NVIDIA oficializa sua tecnologia Reflex 2","resumo":"A NVIDIA anunciou oficialmente a segunda geração de sua tecnologia Reflex, projetada para reduzir a latência de sistema em jogos competitivos. A novidade otimiza a comunicação entre a placa de vídeo e o monitor, garantindo respostas ainda mais rápidas aos comandos dos jogadores. Com essa atualização, a empresa reafirma sua liderança no mercado de hardware voltado para eSports e alta performance. A ferramenta promete elevar o nível de precisão técnica para entusiastas e profissionais do setor.","link":"https://www.cowcotland.com/news/103574/nvidia-officialise-sa-technologie-reflex-2.html","categoria":"HARDWARE","lang":"pt"},{"fonte":"Reuters","pais":"China","titulo":"China anuncia plano para acelerar adoção de IA e expandir consumo e importações","resumo":"O governo chinês apresentou suas diretrizes econômicas priorizando a aceleração da implementação da inteligência artificial em diversos setores industriais. O plano combina o avanço tecnológico com medidas voltadas à expansão do consumo interno e da importação de bens estratégicos. A iniciativa visa manter a competitividade global da indústria chinesa enquanto lida com as complexas pressões comerciais internacionais.","link":"https://www.reuters.com/jp/opinion/EEDUAVJRKRPXVNY6RCJMB2Y6M4-2026-12-10/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Marketeer","pais":"Portugal","titulo":"Black Friday já não convence os portugueses: vendas de tecnologia caem pelo segundo ano consecutivo","resumo":"Os consumidores em Portugal demonstram cada vez mais ceticismo em relação às ofertas anunciadas na Black Friday. Os dados recentes revelam novo recuo nas vendas de dispositivos tecnológicos na última edição da campanha. A desconfiança quanto aos reais descontos e a inflação influenciam diretamente o comportamento de compra. O setor tecnológico busca agora novas abordagens para atrair compradores.","link":"https://marketeer.sapo.pt/black-friday-ja-nao-convence-os-portugueses-vendas-de-tecnologia-caem-pelo-segundo-ano-consecutivo/","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Jornal Opção","pais":"Brasil","titulo":"Estudantes de Goiás vencem prêmio nacional de tecnologia com sensor de água","resumo":"Alunos de Goiás conquistaram o primeiro lugar em uma prestigiada premiação nacional de ciência e tecnologia. O grupo desenvolveu um equipamento inovador capaz de monitorar em tempo real a qualidade da água dos rios. A solução de baixo custo ajuda a identificar poluição e proteger recursos hídricos com alta precisão. O projeto exemplifica o impacto positivo do apoio à iniciação científica nas escolas públicas brasileiras.","link":"https://www.jornalopcao.com.br/ultimas-noticias/estudantes-goianos-vencem-premio-nacional-de-ciencia-e-tecnologia-com-equipamento-que-monitora-a-qualidade-da-agua-dos-rios-904074/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Inserm","pais":"França","titulo":"Microrrobôs para reconstruir a medula espinhal","resumo":"Cientistas desenvolveram microrrobôs inovadores capazes de auxiliar na regeneração e reconstrução de tecidos da medula espinhal danificados. As nanoestruturas atuam de forma direcionada, entregando terapias celulares e estimulando o crescimento biológico em áreas lesionadas. Essa abordagem médica de precisão representa um avanço promissor para tratamentos de paralisias e lesões graves no sistema nervoso central. Os testes preliminares sinalizam uma potencial revolução na medicina regenerativa moderna.","link":"https://www.inserm.fr/actualite/des-microrobots-pour-reconstruire-la-moelle-epiniere/","categoria":"MEDICINA","lang":"pt"},{"fonte":"The Conversation","pais":"China","titulo":"Política industrial chinesa: como a Inteligência Artificial permite mensurar seus impactos","resumo":"Um novo estudo analisa a aplicação da inteligência artificial no mapeamento e avaliação rigorosa da política industrial da China. A utilização de algoritmos avançados permite quantificar a eficácia dos subsídios governamentais e das estratégias de inovação em tempo real. Essa abordagem analítica fornece uma compreensão inédita sobre como o país gerencia a distribuição de recursos no setor produtivo.","link":"https://theconversation.com/politique-industrielle-chinoise-ce-que-lia-permet-enfin-de-mesurer-298743","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Jornal das Oficinas","pais":"Portugal","titulo":"Nissan e-POWER é premiada como a Melhor Tecnologia do Ano","resumo":"O sistema motriz e-POWER da Nissan recebeu o prêmio de Melhor Tecnologia do Ano por sua proposta inovadora em mobilidade. O sistema utiliza um motor a gasolina apenas para gerar eletricidade, proporcionando condução suave e elétrica. Essa abordagem híbrida diferenciada garante maior eficiência de combustível e redução de emissões. O reconhecimento consolida a marca na transição automotiva.","link":"https://jornaldasoficinas.com/nissan-e-power-distinguida-como-melhor-tecnologia-do-ano/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brasil","titulo":"Pesquisadores americanos Hall e Woodford ganham Nobel de Economia de 2026","resumo":"Os economistas norte-americanos Robert Hall e Michael Woodford foram anunciados como os vencedores do Prêmio Nobel de Economia. A academia premiou as contribuições fundamentais da dupla para o entendimento da política monetária e flutuações macroeconômicas. Suas teorias moldaram as estratégias modernas de bancos centrais ao redor do planeta nas últimas décadas. A premiação destaca a importância da ciência econômica rigorosa no combate à inflação.","link":"https://www.cnnbrasil.com.br/economia/money/macroeconomia/americanos-hall-e-woodford-ganham-nobel-de-economia-de-2026/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"每日经济新闻","pais":"China","titulo":"Conferência Central de Trabalho Econômico define prioridades para o crescimento do país","resumo":"A reunião anual que estabelece a agenda econômica da China destacou oito declarações fundamentais para o direcionamento dos mercados para o próximo período. O encontro enfatizou o equilíbrio entre a estabilização financeira e a transição para um modelo produtivo baseado em inovação tecnológica. As sinalizações oficiais apontam para um aumento de incentivos e políticas proativas de apoio aos setores estratégicos.","link":"https://www.nbd.com.cn/articles/2026-12-11/4675282.html","categoria":"ECONOMIA","lang":"pt"},{"fonte":"SAPO","pais":"Portugal","titulo":"Ucrânia aposta em inteligência artificial e tecnologia para transformar a guerra","resumo":"A Ucrânia está intensificando o uso de inteligência artificial e soluções tecnológicas avançadas no campo de batalha. O emprego de sistemas autônomos e análise de dados em tempo real busca otimizar operações defensivas. Essa transformação digital na defesa redefine os padrões dos conflitos armados modernos. A estratégia coloca o ecossistema tecnológico local no centro das atenções.","link":"https://sapo.pt/artigo/ucrania-aposta-em-inteligencia-artificial-e-tecnologia-para-transformar-a-guerra-6b1a73757663c142d70e3e85","categoria":"DEFESA","lang":"pt"},{"fonte":"Universidade Federal de Juiz de Fora","pais":"Brasil","titulo":"Docente da UFJF recebe Prêmio Mulheres e Ciência do CNPq por trajetória acadêmica","resumo":"Uma professora e pesquisadora da Universidade Federal de Juiz de Fora foi contemplada com o prestigiado Prêmio Mulheres e Ciência do CNPq. O prêmio reconhece suas contribuições significativas para o avanço do conhecimento científico no Brasil. A conquista celebra a liderança feminina na pesquisa acadêmica e serve de inspiração para jovens cientistas. A iniciativa do CNPq visa dar maior visibilidade e incentivo às mulheres nas carreiras científicas.","link":"https://www2.ufjf.br/noticias/2026/12/10/docente-da-ufjf-recebe-premio-mulheres-e-ciencia-do-cnpq-por-sua-trajetoria/","categoria":"PREMIAÇÃO","lang":"pt"},{"fonte":"読売新聞","pais":"China","titulo":"Partido e governo chinês traçam diretrizes econômicas com foco em expansão de importações","resumo":"As autoridades chinesas definiram as diretrizes de gestão econômica focadas em mitigar as tensões e atritos comerciais com o Ocidente. O plano prevê uma expansão apropriada das importações para equilibrar a balança comercial com a Europa e os Estados Unidos. A iniciativa busca mitigar retaliações tarifárias internacionais e manter a estabilidade nas cadeias globais de suprimento.","link":"https://www.yomiuri.co.jp/economy/20261211-GYT1T00015/","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"IT Forum","pais":"Brasil","titulo":"Grandes empresas abrem vagas e programas de formação em tecnologia","resumo":"Grandes corporações do setor de tecnologia como Avanade, CSU Digital, Foursys e Marlabs anunciaram a abertura de novas oportunidades. As iniciativas envolvem programas de capacitação e recrutamento de profissionais de TI em diversas especialidades. As vagas buscam suprir o déficit de mão de obra qualificada no mercado digital brasileiro. As formações gratuitas representam uma porta de entrada estratégica para novos talentos na área tech.","link":"https://itforum.com.br/noticias/vagas-e-formacao-em-tecnologia-avanade-csu-foursys/?amp","categoria":"MERCADO","lang":"pt"},{"fonte":"CNN Brasil","pais":"China","titulo":"China sinaliza corte de juros e depósitos compulsórios com política mais proativa","resumo":"Analistas preveem que a China deve implementar cortes nas taxas de juros e no recolhimento compulsório dos bancos como parte de uma postura econômica proativa. As medidas visam injetar liquidez no mercado e destravar investimentos privados em setores estratégicos da economia nacional. O movimento reflete o esforço de Pequim para sustentar o crescimento produtivo e conter a desaceleração industrial.","link":"https://www.cnnbrasil.com.br/economia/money/macroeconomia/china-deve-cortar-juros-e-compulsorio-em-2027-com-politica-mais-proativa/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Time Magazine Names Anthropic CEO Dario Amodei Person of the Year","resumo":"Renowned Time magazine has selected Dario Amodei, leader of Anthropic, as Person of the Year. The choice reflects the overwhelming rise of artificial intelligence in the global landscape and society. Amodei stands out for advancements in safe language models and direct competition at the forefront of technology. This recognition solidifies the central role of AI leaders in global economic and cultural transformation.","link":"https://oglobo.globo.com/economia/noticia/2026/12/10/revista-time-elege-dario-amodei-ceo-da-anthropic-como-personalidade-do-ano-de-2026.ghtml","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Ohio University","pais":"United States","titulo":"New OHIO Certification Program to Prepare Workforce for PORTS-Pike Technology Campus","resumo":"Ohio University has launched a new certification program aimed at qualifying the local workforce for the PORTS-Pike Technology Campus. The initiative seeks to meet the growing demand for specialized professionals in technology and advanced energy sectors in the region. By doing so, it aims to drive local economic development and create new high-impact career opportunities.","link":"https://www.ohio.edu/news/2026/12/new-ohio-certification-program-prepare-workforce-ports-pike-technology-campus","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"France TV","pais":"France","titulo":"E. Macron Prepares Armed Forces for Conflicts in the AI Era","resumo":"French President Emmanuel Macron has highlighted the urgent need to modernize the country's armed forces in the face of artificial intelligence advancements. The initiative aims to integrate emerging technologies into defensive and offensive military strategies to ensure national sovereignty. The plan envisions significant investments in the development of autonomous tools and battlefield data analysis. This move positions France at the forefront of technological defense in Europe.","link":"https://www.france.tv/france-5/c-a-vous/c-a-vous-saison-18/9202603-e-macron-prepare-les-armees-aux-conflits-a-l-ere-de-l-ia-le-5-5-de-lorrain-senechal.html","categoria":"DEFENSE","lang":"en"},{"fonte":"NTT Data","pais":"United Kingdom","titulo":"On Charge Expands Electric Vehicle Charging with Syntphony Technology","resumo":"On Charge has announced the expansion of its electric vehicle charging infrastructure using the Syntphony platform. The technology optimizes energy distribution and improves the driver experience at charging stations. With this innovation, the network aims to increase operational efficiency and accelerate the transition to sustainable mobility in the United Kingdom. This expansion represents a significant step toward meeting the growing demand for clean vehicles in the country.","link":"https://www.nttdata.com/en-lu/insights/case-studies/on-charge-scales-electric-mobility-with-syntphony-ev-charging","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Europa Press","pais":"Spain","titulo":"Nil Riudavets and Judith Rodríguez Thank Samsung Technology for Boosting Their Preparation","resumo":"Paralympic athletes Nil Riudavets and Judith Rodríguez highlighted the positive impact of Samsung smart devices on their daily training routines. The use of next-generation wearables allowed for precise real-time monitoring of health metrics, performance, and muscle recovery. This collaboration demonstrates how technological innovation in the wearable sector can drive inclusion and elevate performance in elite sports.","link":"https://www.europapress.es/deportes/noticia-nil-riudavets-judith-rodriguez-agradecen-ayuda-tecnologia-samsung-mejorar-preparacion-20261210174722.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"3Druck.com","pais":"Germany","titulo":"Metal 3D Printing: WAAM3D Expands MiniWAAM with Dual-Wire Technology","resumo":"WAAM3D has updated its MiniWAAM metal 3D printing system with the addition of dual-wire technology. The new feature increases material deposition rates and enables the combination of different metal alloys in the same process. With this innovation, industrial sectors gain greater operational efficiency and versatility in manufacturing highly complex parts.","link":"https://3druck.com/industrie/metall-3d-druck-waam3d-erweitert-miniwaam-um-dual-wire-technologie-40167458/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"日本経済新聞","pais":"Japan","titulo":"Maserati Enters Technical Partnership with Huawei for Electric Vehicle and Software Development","resumo":"Italian luxury car manufacturer Maserati has established a technical cooperation with companies in the Huawei ecosystem for the development of electric vehicles and automotive software. The initiative aims to accelerate digital transformation and the electrification of the brand's models in the market. The agreement highlights the growing integration of tech giants into the global automotive sector.","link":"https://www.nikkei.com/article/DGXZQOGR10CTD0Q6A211C2000000/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"中国科技网","pais":"China","titulo":"Roman Space Telescope Releases First Scientific-Grade Images Using New Technology","resumo":"The first scientific-grade images captured by the Roman Space Telescope have been officially released. The milestone validates essential new technologies that will enable the direct observation of exoplanets outside our solar system in the future. This achievement represents a major leap for modern astronomy, driving the search for habitable worlds and broadening our understanding of planetary system formation.","link":"https://www.stdaily.com/web/gjxw/2026-12/10/content_627125.html","categoria":"SCIENCE","lang":"en"},{"fonte":"ET Government","pais":"India","titulo":"Rajasthan Can Become a $4 Trillion Economy by 2047, Says Piyush Goyal","resumo":"Indian Minister of Commerce and Industry Piyush Goyal stated that the state of Rajasthan has the potential to transform into a 4 trillion dollar economy by 2047. During an investment meeting, the leader highlighted the importance of strategic contributions in infrastructure, technology, and renewable energy. He emphasized that the region's sustainable growth will boost the industrial sector and create new business opportunities. This ambitious goal seeks to align state development with the country's global economic objectives for its centennial.","link":"https://government.economictimes.indiatimes.com/news/economy/rajasthan-can-become-4-trillion-economy-by-2047-piyush-goyal/136627969","categoria":"ECONOMY","lang":"en"},{"fonte":"Executive Digest","pais":"Portugal","titulo":"Is Black Friday Not the Same Anymore? Technology Sales Drop for the Second Consecutive Year in Portugal","resumo":"Technology product sales during Black Friday experienced a sharp decline in Portugal for the second consecutive year. Consumer behavior reveals a lower appeal toward the date's traditional promotions. Analysts point to the dilution of offers throughout the month and families' financial caution. The impact reflects a new landscape for electronics retail in the country.","link":"https://executivedigest.sapo.pt/black-friday-ja-nao-e-o-que-era-vendas-de-tecnologia-caem-pelo-segundo-ano-consecutivo-em-portugal/","categoria":"MARKET","lang":"en"},{"fonte":"REDE BRASIL DE TELEVISÃO","pais":"Brazil","titulo":"Chamber Approves 5% Tax on Revenues of Major Tech Companies","resumo":"The Chamber of Deputies approved the creation of a 5% tax levied on the revenue of major tech multinationals. The measure aims to increase public revenue and regulate the operations of Big Tech in the national market. Critics point to potential cost pass-throughs to consumers, while defenders highlight fiscal fairness. The bill now heads to the Senate for final review.","link":"https://rbtv.com.br/noticia/41320/camara-aprova-imposto-de-5-sobre-receitas-de-grandes-empresas-de-tecnologia","categoria":"REGULATION","lang":"en"},{"fonte":"University of South Florida","pais":"United States","titulo":"$2 Million Federal Award Brings Advanced Single-Cell Research Technology to USF Health","resumo":"USF Health received a 2 million dollar federal grant to acquire cutting-edge single-cell research technology. The new equipment will allow researchers to analyze cellular diversity and disease mechanisms with unprecedented precision. This advancement strengthens the institution's scientific infrastructure and promises to accelerate breakthroughs in biomedical research and personalized treatments.","link":"https://www.usf.edu/health/news/2026/2-million-federal-award-brings-advanced-single-cell-research-technology-to-usf-health.aspx","categoria":"SCIENCE AND HEALTH","lang":"en"},{"fonte":"Tom’s Hardware","pais":"France","titulo":"Kodak Resurrects Nearly 100-Year-Old Technology to Protect Data with the Return of Microfilm","resumo":"Kodak is bringing back microfilm technology, created nearly a century ago, as an innovative solution for long-term data preservation. Faced with cyber threats and digital obsolescence, the analog format emerges as a highly secure method immune to digital attacks. The physical medium can last for hundreds of years without requiring constant electricity or software updates. The strategy combines past pioneering with contemporary cybersecurity demands.","link":"https://www.tomshardware.fr/kodak-ressuscite-une-technologie-vieille-de-pres-de-100-ans-pour-proteger-nos-donnees-cest-le-retour-du-microfilm/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"The Guardian","pais":"United Kingdom","titulo":"British Firm Nscale Halts Work on Anthropic Datacenter Due to Financial Pressures","resumo":"British firm Nscale has halted construction on a major datacenter intended to support Anthropic's artificial intelligence operations. The decision was driven by mounting financial pressures and fundraising challenges for the project. The suspension raises uncertainties over the expansion timeline of technological infrastructure in the region. This setback reflects the financing difficulties faced by major ventures in the technology sector.","link":"https://www.theguardian.com/business/2026/dec/10/uk-nscale-halts-work-anthropic-datacentre-financing","categoria":"BUSINESS","lang":"en"},{"fonte":"Bolsamania","pais":"Spain","titulo":"Ceramic Sector Contributed More Than 5.6 Billion Euros to Spanish GDP in 2025 and Generated Over 79,100 Jobs","resumo":"Recent economic reports indicate a significant impact of the ceramic industry on Spain's financial development during 2025. The segment recorded contributions exceeding 5.6 billion euros to the national gross domestic product, reaffirming its productive relevance. In addition to financial contributions, the sector sustained over 79,100 jobs, cementing itself as an essential pillar for the stability of the Spanish labor market.","link":"https://www.bolsamania.com/noticias/empresas/economia--el-sector-ceramico-aporto-mas-de-5600-millones-al-pib-espanol-en-2025-y-genero-mas-de-79100-empleos--24436442.html","categoria":"ECONOMY","lang":"en"},{"fonte":"财新","pais":"Japan","titulo":"Japan Expands Dual-Use Technology Export Controls to Cover Semiconductors and Optics","resumo":"Japan has expanded the scope of its export control regulations for dual-use technologies, encompassing both civilian and military components. The new restrictions directly affect strategic high-tech sectors, such as advanced semiconductors and precision optics equipment. The measure seeks to reinforce national safety and could cause significant impacts on international supply chains.","link":"https://companies.caixin.com/2026-12-10/102514141.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"21财经","pais":"China","titulo":"Central Economic Work Conference Highlights Artificial Intelligence Across Three Strategic Fronts","resumo":"China's recent Central Economic Work Conference explicitly cited artificial intelligence on three separate occasions during the event. National guidelines tie the advancement of AI to the employment, industrial transformation, and national security sectors. The measure reinforces the priority role of technological development in the country's long-term strategic planning.","link":"https://m.21jingji.com/article/20261210/herald/8565d3ee369b186411143a945c410476.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Black Friday Loses Momentum in the Tech Sector","resumo":"Consumer interest in Black Friday within the tech segment has been consistently losing momentum. The promotional period no longer generates the same volume of purchases for electronics as in previous years. Several factors explain this retraction, such as early-bird offers and family budgets. Retailers are reevaluating marketing strategies for coming years.","link":"https://tek.sapo.pt/noticias/negocios/artigos/black-friday-ja-nao-e-o-que-era-vendas-perdem-forca-na-tecnologia/","categoria":"RETAIL","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Nvidia Warns of Severe Fine Risks for Chip Shipments in Taiwan","resumo":"Semiconductor giant Nvidia has issued a warning to its partners regarding fines and sanctions related to chip trading. The concern involves export restrictions and stringent supply chain regulations in Taiwan. The move reflects growing geopolitical tensions surrounding the strategic microprocessors market. The company seeks to ensure tax and legal compliance to avoid global supply halts.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/10/nvidia-alerta-para-risco-de-multas-por-chips-em-taiwan.ghtml","categoria":"HARDWARE","lang":"en"},{"fonte":"Pace University","pais":"United States","titulo":"Is a Master's in Data Science Worth It? Careers, Salaries, and the Role of AI","resumo":"A new study analyzes the value of a master's degree in data science in light of the accelerated advancement of artificial intelligence in the market. The analysis addresses career prospects, salaries practiced in the sector, and how automation is transforming required skills. The survey offers crucial guidance for professionals seeking to specialize in one of the most dynamic areas of the current market.","link":"https://www.pace.edu/news/masters-in-data-science-worth-it","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Franceinfo","pais":"France","titulo":"Drones, Robots, and Artificial Intelligence: How Technology is Transforming Warfare in Ukraine","resumo":"The conflict in Ukraine has become a real-time laboratory for the application of state-of-the-art military technologies. The intensive use of autonomous drones, ground robots, and artificial intelligence has redefined traditional combat tactics on the modern battlefield. These innovations accelerate decision-making and reduce the direct exposure of soldiers to extreme risks. The current scenario establishes a new global standard for the evolution of future armed conflicts.","link":"https://www.franceinfo.fr/replay-radio/la-question-des-informes/drones-robots-intelligence-artificielle-comment-la-technologie-transforme-la-guerre-en-ukraine_8300523.html","categoria":"MILITARY INNOVATION","lang":"en"},{"fonte":"Insurance Business","pais":"United Kingdom","titulo":"AI Cyberattack Could Paralyze the UK in Seven Minutes, Warns Ministry of Defence Tech Chief","resumo":"The British Ministry of Defence's chief technology officer warned that an AI-powered cyberattack could paralyze the country in just seven minutes. The statement highlights the critical vulnerability of essential infrastructures in the face of automated and highly sophisticated cyber threats. Authorities emphasize the urgent need to reinforce digital defense systems and update national security strategies. The warning serves as a call to mitigate risks associated with the malicious use of AI.","link":"https://www.insurancebusinessmag.com/uk/news/cyber/ai-cyberattack-could-paralyse-britain-in-seven-minutes-mod-technology-chief-warns-600667.aspx","categoria":"SECURITY","lang":"en"},{"fonte":"Xataka","pais":"Spain","titulo":"Nvidia Reflex 2 Arrives with the Promise of Reducing Latency Across All GeForce RTX Graphics Cards","resumo":"Nvidia has publicly introduced Nvidia Reflex 2, the latest evolution of its technology aimed at optimizing response times in video games. The tool was developed to drastically lower system latency across all GeForce RTX family graphics card models. This improvement provides a much more fluid and precise gaming experience, directly benefiting casual players and eSports professionals.","link":"https://www.xataka.com/videojuegos/nvidia-reflex-2-esta-aqui-tecnologia-promete-reducir-latencia-todas-tarjetas-graficas-geforce-rtx","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"China","titulo":"China Plans to Accelerate AI Integration to Counter US Tech Restrictions","resumo":"The Chinese government has defined the deep promotion of Artificial Intelligence deployment as a priority in economic policy for the coming year. The strategy aims to increase the country's technological self-sufficiency and strengthen the domestic industry against sanctions imposed by the United States. This guideline is expected to accelerate public and private investments in high-performance computing infrastructure and language models.","link":"https://news.yahoo.co.jp/articles/90952048cc28ae936b80e7207998192a89035029","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Motojornal","pais":"Portugal","titulo":"Kove 625X Pro Max: An Adventure Bike for €7,197 with Adaptive Electronic Suspension and ARAS Technology","resumo":"The new Kove 625X Pro Max motorcycle hits the market bringing advanced technologies to the adventure segment. The model stands out for its adaptive electronic shock absorber and the inclusion of ARAS rider assistance systems. With a competitive price of 7,197 euros, the brand seeks to democratize cutting-edge features. The novelty attracts consumers looking for safety and high performance.","link":"https://motojornal.pt/kove-625x-pro-max-uma-trail-por-7-197e-com-amortecedor-eletronico-adaptativo-e-tecnologia-aras/","categoria":"AUTOMOTIVE","lang":"en"},{"fonte":"ConvergenciaDigital","pais":"Brazil","titulo":"Smart Cities: The Transformation of Technology into Decision-Making Capacity","resumo":"The concept of smart cities is advancing in the country by integrating urban data to optimize public management. Predictive analytics technological tools help managers make more agile decisions in traffic and security. The modernization of services directly improves the quality of life of the population in metropolises. Specialists emphasize that investment in digital infrastructure is indispensable for the urban future.","link":"https://convergenciadigital.com.br/opiniao/cidades-inteligentes-quando-tecnologia-se-transforma-em-capacidade-de-decisao/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"CNBC","pais":"United States","titulo":"AI Entry-Level Job Losses Could Cost US Economy $11 Billion a Year, Report Says","resumo":"A recent report reveals that the elimination of entry-level jobs caused by artificial intelligence could generate an annual loss of 11 billion dollars for the American economy. Automation reduces entry opportunities for young professionals, creating bottlenecks in the development of future talent. The impact raises alerts about the urgent need for adaptation in the labor market and public retraining policies.","link":"https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Cowcotland.com","pais":"France","titulo":"NVIDIA Officially Launches Its Reflex 2 Technology","resumo":"NVIDIA has officially announced the second generation of its Reflex technology, designed to reduce system latency in competitive gaming. The novelty optimizes communication between the graphics card and the monitor, ensuring even faster responses to players' commands. With this update, the company reaffirms its leadership in the hardware market geared toward eSports and high performance. The tool promises to raise the level of technical precision for enthusiasts and industry professionals.","link":"https://www.cowcotland.com/news/103574/nvidia-officialise-sa-technologie-reflex-2.html","categoria":"HARDWARE","lang":"en"},{"fonte":"Reuters","pais":"China","titulo":"China Announces Plan to Accelerate AI Adoption and Expand Consumption and Imports","resumo":"The Chinese government has presented its economic guidelines prioritizing the acceleration of artificial intelligence implementation across various industrial sectors. The plan combines technological advancement with measures aimed at expanding domestic consumption and the import of strategic goods. The initiative aims to maintain the global competitiveness of Chinese industry while dealing with complex international trade pressures.","link":"https://www.reuters.com/jp/opinion/EEDUAVJRKRPXVNY6RCJMB2Y6M4-2026-12-10/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Marketeer","pais":"Portugal","titulo":"Black Friday No Longer Convinces the Portuguese: Tech Sales Fall for the Second Consecutive Year","resumo":"Consumers in Portugal are showing increasing skepticism regarding the offers advertised on Black Friday. Recent data reveals a new drop in sales of technological devices in the campaign's latest edition. Distrust regarding actual discounts and inflation directly influence purchasing behavior. The tech sector is now looking for new approaches to attract buyers.","link":"https://marketeer.sapo.pt/black-friday-ja-nao-convence-os-portugueses-vendas-de-tecnologia-caem-pelo-segundo-ano-consecutivo/","categoria":"TRENDS","lang":"en"},{"fonte":"Jornal Opção","pais":"Brazil","titulo":"Goiás Students Win National Technology Award with Water Sensor","resumo":"Students from Goiás captured first place in a prestigious national science and technology award. The group developed an innovative device capable of monitoring river water quality in real time. This low-cost solution helps identify pollution and protect water resources with high precision. The project exemplifies the positive impact of supporting scientific initiation in Brazilian public schools.","link":"https://www.jornalopcao.com.br/ultimas-noticias/estudantes-goianos-vencem-premio-nacional-de-ciencia-e-tecnologia-com-equipamento-que-monitora-a-qualidade-da-agua-dos-rios-904074/","categoria":"INNOVATION","lang":"en"},{"fonte":"Inserm","pais":"France","titulo":"Microrobots to Rebuild the Spinal Cord","resumo":"Scientists have developed innovative microrobots capable of assisting in the regeneration and reconstruction of damaged spinal cord tissue. These nanostructures act in a targeted manner, delivering cellular therapies and stimulating biological growth in injured areas. This precision medical approach represents a promising breakthrough for treatments of paralysis and severe injuries to the central nervous system. Preliminary tests signal a potential revolution in modern regenerative medicine.","link":"https://www.inserm.fr/actualite/des-microrobots-pour-reconstruire-la-moelle-epiniere/","categoria":"MEDICINE","lang":"en"},{"fonte":"The Conversation","pais":"China","titulo":"Chinese Industrial Policy: How Artificial Intelligence Makes It Possible to Measure Its Impacts","resumo":"A new study analyzes the application of artificial intelligence in rigorously mapping and evaluating China's industrial policy. The use of advanced algorithms makes it possible to quantify the effectiveness of government subsidies and innovation strategies in real time. This analytical approach provides unprecedented insight into how the country manages resource distribution in the productive sector.","link":"https://theconversation.com/politique-industrielle-chinoise-ce-que-lia-permet-enfin-de-mesurer-298743","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Jornal das Oficinas","pais":"Portugal","titulo":"Nissan e-POWER Awarded Best Technology of the Year","resumo":"Nissan's e-POWER powertrain system received the Best Technology of the Year award for its innovative approach to mobility. The system uses a gasoline engine solely to generate electricity, providing a smooth, electric drive. This distinct hybrid approach ensures greater fuel efficiency and reduced emissions. The recognition solidifies the brand's position in the automotive transition.","link":"https://jornaldasoficinas.com/nissan-e-power-distinguida-como-melhor-tecnologia-do-ano/","categoria":"INNOVATION","lang":"en"},{"fonte":"CNN Brasil","pais":"Brazil","titulo":"American Researchers Hall and Woodford Win 2026 Nobel Prize in Economics","resumo":"North American economists Robert Hall and Michael Woodford were announced as the winners of the Nobel Prize in Economics. The academy awarded the duo's fundamental contributions to the understanding of monetary policy and macroeconomic fluctuations. Their theories have shaped modern central bank strategies around the globe over the past decades. The award highlights the importance of rigorous economic science in combating inflation.","link":"https://www.cnnbrasil.com.br/economia/money/macroeconomia/americanos-hall-e-woodford-ganham-nobel-de-economia-de-2026/","categoria":"SCIENCE","lang":"en"},{"fonte":"每日经济新闻","pais":"China","titulo":"Central Economic Work Conference Sets Priorities for Country's Growth","resumo":"The annual meeting establishing China's economic agenda highlighted eight fundamental statements for directing markets for the upcoming period. The gathering emphasized the balance between financial stabilization and the transition to a productive model based on technological innovation. Official signals point to an increase in incentives and proactive policies to support strategic sectors.","link":"https://www.nbd.com.cn/articles/2026-12-11/4675282.html","categoria":"ECONOMY","lang":"en"},{"fonte":"SAPO","pais":"Portugal","titulo":"Ukraine Relies on Artificial Intelligence and Technology to Transform Warfare","resumo":"Ukraine is intensifying the use of artificial intelligence and advanced technological solutions on the battlefield. The deployment of autonomous systems and real-time data analysis aims to optimize defensive operations. This digital transformation in defense is redefining the standards of modern armed conflict. The strategy places the local tech ecosystem at center stage.","link":"https://sapo.pt/artigo/ucrania-aposta-em-inteligencia-artificial-e-tecnologia-para-transformar-a-guerra-6b1a73757663c142d70e3e85","categoria":"DEFENSE","lang":"en"},{"fonte":"Universidade Federal de Juiz de Fora","pais":"Brazil","titulo":"UFJF Professor Receives CNPq Women and Science Award for Academic Career","resumo":"A professor and researcher at the Federal University of Juiz de Fora was awarded the prestigious CNPq Women and Science Award. The prize recognizes her significant contributions to the advancement of scientific knowledge in Brazil. The achievement celebrates female leadership in academic research and serves as inspiration for young scientists. The CNPq initiative aims to provide greater visibility and encouragement to women in scientific careers.","link":"https://www2.ufjf.br/noticias/2026/12/10/docente-da-ufjf-recebe-premio-mulheres-e-ciencia-do-cnpq-por-sua-trajetoria/","categoria":"AWARDS","lang":"en"},{"fonte":"読売新聞","pais":"China","titulo":"Chinese Party and Government Outline Economic Guidelines Focusing on Import Expansion","resumo":"Chinese authorities have defined economic management guidelines focused on mitigating trade tensions and friction with the West. The plan provides for an appropriate expansion of imports to balance trade with Europe and the United States. The initiative seeks to mitigate international tariff retaliations and maintain stability in global supply chains.","link":"https://www.yomiuri.co.jp/economy/20261211-GYT1T00015/","categoria":"BUSINESS","lang":"en"},{"fonte":"IT Forum","pais":"Brazil","titulo":"Large Companies Open Job Openings and Technology Training Programs","resumo":"Major corporations in the technology sector such as Avanade, CSU Digital, Foursys, and Marlabs have announced the opening of new opportunities. The initiatives involve training programs and the recruitment of IT professionals across various specializations. The openings seek to address the skilled labor shortage in the Brazilian digital market. The free training programs represent a strategic gateway for new talent in the tech field.","link":"https://itforum.com.br/noticias/vagas-e-formacao-em-tecnologia-avanade-csu-foursys/?amp","categoria":"MARKET","lang":"en"},{"fonte":"CNN Brasil","pais":"China","titulo":"China Signals Interest Rate and Reserve Requirement Cuts with More Proactive Policy","resumo":"Analysts predict that China is set to implement cuts in interest rates and bank reserve requirements as part of a proactive economic stance. The measures aim to inject liquidity into the market and unlock private investments in strategic sectors of the national economy. The move reflects Beijing's effort to sustain productive growth and curb industrial deceleration.","link":"https://www.cnnbrasil.com.br/economia/money/macroeconomia/china-deve-cortar-juros-e-compulsorio-em-2027-com-politica-mais-proativa/","categoria":"ECONOMY","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
