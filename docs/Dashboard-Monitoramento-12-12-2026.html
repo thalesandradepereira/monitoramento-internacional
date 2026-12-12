@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-mkdovPfLsCb154JNLIcPEIZk'; script-src 'nonce-mkdovPfLsCb154JNLIcPEIZk'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="mkdovPfLsCb154JNLIcPEIZk">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">12/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="mkdovPfLsCb154JNLIcPEIZk">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"Os seres humanos podem ter filhos em Marte?","resumo":"Estudos científicos recentes analisam a viabilidade biológica da reprodução humana no ambiente marciano. Os pesquisadores avaliam os impactos da gravidade reduzida, da radiação cósmica e das condições extremas no desenvolvimento fetal. Compreender essas limitações é fundamental para o planejamento de futuras colônias espaciais de longa duração. A investigação traz novas perspectivas sobre os limites do corpo humano fora da Terra.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/os-seres-humanos-podem-ter-filhos-em-marte.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Live Science","pais":"Estados Unidos","titulo":"Olhos biônicos inspirados em carpas podem ajudar robôs a enxergar com quádruplo da densidade de pixels do iPhone 18 Pro","resumo":"Pesquisadores desenvolveram um sistema de visão biônica baseado nos olhos de carpas para aprimorar a capacidade visual de robôs. A nova tecnologia promete oferecer uma densidade de pixels quatro vezes maior do que a projetada para telas avançadas de smartphones. Essa inovação pode revolucionar a robótica autônoma ao permitir o processamento visual mais preciso e detalhado em ambientes complexos. O avanço representa um marco significativo na convergência entre biomimética e inteligência artificial.","link":"https://www.livescience.com/technology/computing/bionic-eyes-inspired-by-carp-could-help-robots-see-with-4-times-the-pixel-density-of-an-iphone-18-pro","categoria":"BIOMIMÉTICA","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"Sem consentimento, um Apple Watch gravou conversas em um café: as novas funções de IA são legais?","resumo":"Um incidente recente envolvendo a gravação não autorizada de conversas por um Apple Watch acendeu o debate sobre a legalidade dos novos recursos de inteligência artificial. Especialistas em privacidade questionam os limites éticos e jurídicos do rastreamento de áudio contínuo em ambientes públicos. O caso levanta preocupações globais sobre como grandes empresas de tecnologia gerenciam a coleta de dados de terceiros sem a devida autorização explícita dos afetados.","link":"https://www.science-et-vie.com/technos-et-futur/sans-consentement-une-apple-watch-a-capte-des-conversations-dans-un-cafe-les-nouvelles-fonctionnalites-ia-sont-elles-legales-269029.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"G1","pais":"Inglaterra","titulo":"Ataques hackers expõem dados de mais de 575 mil passageiros de companhias aéreas na Europa","resumo":"Uma série de ataques cibernéticos atingiu o setor de aviação europeu expondo dados confidenciais de clientes. Mais de 575 mil passageiros tiveram suas informações pessoais comprometidas em violações massivas de segurança digital. O incidente acendeu alertas sobre a vulnerabilidade das infraestruturas de transporte no continente europeu. Especialistas recomendam a revisão urgente dos protocolos de proteção de dados e monitoramento contínuo das companhias afetadas.","link":"https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"El Debate","pais":"Espanha","titulo":"Criam uma árvore de Natal molecular de apenas 1,3 nanômetros","resumo":"Cientistas conseguiram sintetizar uma estrutura molecular em forma de árvore de Natal com apenas 1,3 nanômetros. Essa conquista destaca os avanços na engenharia molecular e na manipulação de matéria em escala nanométrica. O estudo abre portas para novas aplicações na nanotecnologia e no desenvolvimento de materiais avançados. A inovação combina precisão científica com uma temática marcante.","link":"https://www.eldebate.com/ciencia/20261212/crean-arbol-navidad-molecular-solo-13-nanometros_491101.html","categoria":"NANOTECNOLOGIA","lang":"pt"},{"fonte":"Science et vie","pais":"Japão","titulo":"Reformulação dos currículos escolares: Japão quer ensinar alunos a verificar informações na era da IA generativa","resumo":"O Ministério da Educação do Japão planeja atualizar os programas escolares para capacitar os alunos a checarem a veracidade das informações digitais. A iniciativa surge como uma resposta ao crescimento acelerado da inteligência artificial generativa e ao aumento da desinformação na internet. O objetivo é desenvolver o pensamento crítico nos estudantes desde cedo, preparando-os para identificar conteúdos manipulados. A medida reforça a liderança do país na criação de políticas públicas voltadas para o uso responsável de tecnologias na educação.","link":"https://www.science-et-vie.com/technos-et-futur/refonte-des-programmes-scolaires-le-japon-veut-apprendre-aux-eleves-a-verifier-linformation-a-lere-de-lia-generative-269032.html","categoria":"EDUCAÇÃO E IA","lang":"pt"},{"fonte":"Vandal","pais":"China","titulo":"Não é ficção científica: China alcança avanço histórico ao converter água do mar em potável por um custo menor do que a engarrafada","resumo":"Cientistas chineses alcançaram um marco histórico no desenvolvimento de tecnologias de dessalinização de água do mar, tornando o processo extremamente acessível. A nova técnica permite transformar água salgada em água potável com um custo operacional inferior ao do envasamento de água mineral tradicional. Esse avanço representa uma revolução no combate à escassez hídrica global, oferecendo uma alternativa sustentável e economicamente viável para regiões áridas e populações vulneráveis em todo o mundo.","link":"https://vandal.elespanol.com/random/no-es-ciencia-ficcion-china-logra-un-avance-historico-al-convertir-agua-de-mar-en-potable-y-que-cuesta-menos-que-embotellarla/45220.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Press Information Bureau","pais":"Índia","titulo":"A Revolução dos Semicondutores e da Inteligência Artificial","resumo":"A Índia está acelerando seus investimentos no setor de semicondutores e inteligência artificial para se posicionar como um polo global de inovação. A iniciativa visa diminuir a dependência de fornecedores externos e impulsionar a infraestrutura tecnológica do país. Especialistas apontam que essa transformação trará impactos significativos na economia digital e no desenvolvimento de novas tecnologias.","link":"https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860\u0026reg=48\u0026lang=2","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Notícias de Coimbra","pais":"Portugal","titulo":"Peniche inaugura centro de sete milhões de euros para apoiar empresas e criar empregos na economia azul","resumo":"A cidade de Peniche inaugurou um novo centro tecnológico e empresarial voltado para a economia azul, representando um investimento de sete milhões de euros. A iniciativa visa impulsionar a inovação no setor marítimo, atrair startups e promover a sustentabilidade dos recursos oceânicos. O projeto promete fortalecer a competitividade regional e gerar novos postos de trabalho qualificados no país.","link":"https://www.noticiasdecoimbra.pt/peniche-inaugura-centro-de-sete-milhoes-de-euros-para-apoiar-empresas-e-criar-emprego-na-economia-azul/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"welectric.pt","pais":"Brasil","titulo":"Jovens brasileiros vencem prêmio da ONU com tecnologia que transforma água da chuva em água potável","resumo":"Estudantes brasileiros foram reconhecidos internacionalmente pela Organização das Nações Unidas por criarem um sistema inovador de purificação. A solução utiliza processos tecnológicos acessíveis para filtrar e tratar a água da chuva, tornando-a própria para consumo humano em regiões vulneráveis. O projeto destaca o potencial da inovação nacional no combate à escassez hídrica global. A iniciativa abre portas para a aplicação em larga escala da tecnologia em comunidades isoladas.","link":"https://welectric.pt/2026/12/12/jovens-brasileiros-vencem-premio-da-onu-com-tecnologia-que-transforma-agua-da-chuva-em-agua-potavel/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Science Daily","pais":"Estados Unidos","titulo":"Raro decaimento do Bósons de Higgs pode revelar um segredo fundamental da natureza","resumo":"Físicos identificaram a possibilidade de observar um decaimento extremamente raro do Bósons de Higgs, que ocorre em apenas um a cada cinco mil eventos. Essa descoberta pode fornecer pistas vitais para compreender fenômenos da física que desafiam o Modelo Padrão atual. O avanço oferece novos caminhos para investigar a matéria escura e as forças fundamentais do universo. A medição precisa desse processo ajudará a mapear fronteiras inexploradas da ciência moderna.","link":"https://www.sciencedaily.com/releases/2026/12/261210215141.htm","categoria":"FÍSICA","lang":"pt"},{"fonte":"Sud Ouest","pais":"França","titulo":"Samu: número de chamadas aumenta desde o verão e ministério questiona a responsabilidade da inteligência artificial","resumo":"O serviço de atendimento médico de urgência na França registrou um aumento atípico no volume de chamadas durante os meses mais quentes. As autoridades de saúde investigam se sistemas e ferramentas baseados em inteligência artificial estão influenciando esse comportamento. O ministério busca entender se triagens automatizadas e aplicativos de saúde estão gerando alarmes falsos ou sobrecarregando o sistema público de emergência.","link":"https://www.sudouest.fr/sciences-et-technologie/intelligence-artificielle/samu-le-nombre-d-appels-augmente-depuis-cet-ete-le-ministere-s-interroge-sur-la-responsabilite-de-l-intelligence-artificielle-31895323.php","categoria":"TECNOLOGIA E SAÚDE","lang":"pt"},{"fonte":"G1","pais":"Inglaterra","titulo":"Autoridade de Energia Atômica Britânica sofre ataque cibernético","resumo":"A Autoridade de Energia Atômica do Reino Unido confirmou ter sido alvo de um ataque cibernético em suas redes. A agência investiga a extensão da invasão para determinar se dados estratégicos de fusão nuclear foram acessados por invasores. Medidas emergenciais de contenção foram ativadas rapidamente para resguardar a integridade dos sistemas. O evento reforça as crescentes preocupações globais com a segurança de infraestruturas energéticas e científicas críticas.","link":"https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/autoridade-de-energia-atomica-britanica-sofre-ataque-cibernetico.ghtml","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"El Confidencial","pais":"Espanha","titulo":"Hipotireoidismo e fungos? A ciência oculta por trás da Mona Lisa de Leonardo","resumo":"Novas pesquisas científicas analisam os mistérios por trás da famosa pintura da Mona Lisa, investigando possíveis condições de saúde da modelo. Hipóteses médicas sugerem que traços no retrato podem estar relacionados a hipotireoidismo ou infecções fúngicas. A análise interdisciplinar entre arte e medicina traz novas perspectivas sobre a saúde na época do Renascimento. O estudo exemplifica como a ciência moderna pode reinterpretar grandes obras históricas.","link":"https://www.elconfidencial.com/cultura/2026-12-12/los-secretos-de-la-mona-lisa-leonardo_4480875/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Vandal","pais":"Japão","titulo":"Sony patenteia tecnologia para permitir jogar instantaneamente momentos de streamers favoritos","resumo":"A Sony deu entrada no registro de uma patente inovadora que visa transformar a interação entre espectadores e transmissões de jogos ao vivo. O sistema permitirá que os usuários assumam o controle de um jogo exatamente no mesmo ponto exibido por um streamer. Através do processamento em nuvem, a tecnologia elimina a necessidade de carregar o jogo do zero ou ter o progresso salvo. Essa novidade tem o potencial de revolucionar a indústria de games, aproximando criadores de conteúdo do seu público.","link":"https://vandal.elespanol.com/noticia/2026346005/sony-patenta-una-tecnologia-para-que-puedas-jugar-al-instante-los-momentos-de-tus-streamers-favoritos/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"新浪网","pais":"China","titulo":"Jing'an promove encontro entre empresas de IA e saúde para integrar a indústria de 'IA + Beleza e Saúde'","resumo":"O distrito de Jing'an realizou uma conferência de matchmaking para conectar empresas especializadas em inteligência artificial a setores de beleza e cuidados com a saúde. O objetivo principal do evento é impulsionar a integração profunda entre soluções tecnológicas avançadas e o mercado de bem-estar pessoal. Essa iniciativa promete acelerar a transformação digital no setor, promovendo a criação de produtos personalizados e tratamentos inovadores baseados em dados.","link":"https://k.sina.com.cn/article_5953740931_162dee083067047mkb.html?from=tech","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Press Information Bureau","pais":"Índia","titulo":"Parque de Fabricação Espacial com instalações técnicas avançadas é anunciado em Gujarat","resumo":"O estado de Gujarat anunciou a criação de um Parque de Fabricação Espacial em GIDC Khoraj como parte de sua Política de Tecnologia Espacial (2025-30). O empreendimento contará com instalações técnicas de última geração para apoiar empresas e startups do setor aeroespacial. A medida consolida a ambição da Índia em expandir sua capacidade industrial na economia espacial comercial.","link":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271643\u0026lang=2\u0026reg=48","categoria":"TECNOLOGIA ESPACIAL","lang":"pt"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Qual é o papel da IA nos processos criativos? Sessão online explora o uso da tecnologia no Design Thinking","resumo":"Um novo evento digital reúne especialistas para discutir a integração da inteligência artificial nas metodologias de Design Thinking e inovação. A sessão aborda ferramentas práticas e estratégias para potencializar o processo criativo sem substituir a visão humana. O debate destaca a transformação das rotinas de trabalho e o impacto da automação no design contemporâneo.","link":"https://tek.sapo.pt/expert/artigos/qual-e-o-papel-da-ia-nos-processos-criativos-sessao-online-explora-como-usar-a-tecnologia-no-design-thinking/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"Arqueólogos identificam pães amazônicos com até 800 anos","resumo":"Pesquisadores descobriram vestígios arqueológicos de alimentos à base de mandioca e outros insumos fabricados há cerca de oito séculos na Amazônia. As análises laboratoriais revelam técnicas ancestrais sofisticadas de processamento de alimentos pelas populações pré-colombianas. A descoberta lança nova luz sobre a complexidade social e culinária dos antigos habitantes da região. O estudo reforça a importância da preservação histórica para compreender a biodiversidade e a ocupação territorial.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/arqueologos-identificam-paes-amazonicos-com-ate-800-anos.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Estados Unidos","titulo":"Controles de chips de Jensen Huang transformam a Nvidia na guardiã mundial da IA","resumo":"A estratégia de liderança de Jensen Huang no setor de semicondutores consolidou a Nvidia como a principal garantidora do avanço da inteligência artificial global. O domínio da empresa sobre os chips de alto desempenho molda as políticas internacionais e a infraestrutura tecnológica global. A dependência de suas tecnologias coloca a Nvidia no centro das disputas geopolíticas entre grandes potências. Esse posicionamento reforça o papel crítico do hardware no futuro da computação moderna.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/12/controles-de-chips-de-jensen-huang-transformam-a-nvidia-na-guardia-mundial-da-ia.ghtml","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"«Com nossa tecnologia, cada barco elétrico ancorado alimenta a rede elétrica»: startup bretã quer transformar os portos","resumo":"Uma startup da Bretanha desenvolveu uma solução inovadora capaz de transformar embarcações elétricas atracadas em fontes de energia para a rede local. A tecnologia vehicle-to-grid permite otimizar a distribuição energética nos portos e reduzir drasticamente a pegada de carbono do setor marítimo. O projeto pioneiro atrai o interesse de autoridades portuárias e investidores focados em sustentabilidade e transição energética.","link":"https://www.science-et-vie.com/technos-et-futur/avec-notre-technologie-chaque-bateau-electrique-amarre-alimente-le-reseau-en-energie-cette-start-up-bretonne-veut-transformer-les-ports-du-pays-269095.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"COPE","pais":"Espanha","titulo":"Guillermo Martín Alonso, responsável de Energia na Renault Espanha: \"Há donos de carros ganhando entre 400 e 600 euros com esta tecnologia. O modelo se baseia no 'trading' de energia\"","resumo":"A Renault Espanha revelou como proprietários de veículos elétricos estão gerando renda adicional por meio da integração à rede elétrica. Utilizando a bidirecionalidade e negociação de energia, motoristas vendem eletricidade armazenada nos momentos de alta demanda. A tecnologia transforma veículos em baterias móveis ativas para o ecossistema energético. Essa inovação promete acelerar a adoção de carros elétricos ao oferecer incentivo financeiro aos usuários.","link":"https://www.cope.es/programas/lo-que-viene/audios/guillermo-martin-alonso-responsable-energia-renault-espana-hay-duenos-coches-ganando-400-600-euros-tecnologia-modelo-basa-trading-energia-20261212_3492208.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"证券之星","pais":"China","titulo":"Plataforma de IA da Perfect World é selecionada como caso de inovação em novas forças produtivas","resumo":"A plataforma central de inteligência artificial da empresa Perfect World foi formalmente reconhecida no relatório de casos de inovação em novas forças produtivas da China. O reconhecimento destaca o impacto positivo do uso de IA para otimizar o desenvolvimento de jogos e o entretenimento digital. Essa conquista reforça como o empoderamento tecnológico pode transformar indústrias criativas, aumentando a eficiência e a produtividade no setor cultural.","link":"https://finance.stockstar.com/IG2026121200014813.shtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Telangana Today","pais":"Índia","titulo":"Ex-cientista da ISRO enfatiza a educação tecnológica e a conscientização social nas escolas","resumo":"Um proeminente ex-cientista da agência espacial indiana destacou a urgência de integrar o ensino de tecnologia nas redes de ensino fundamental e médio. A proposta visa preparar as novas gerações para os desafios tecnológicos futuros, além de promover maior responsabilidade social nas instituições de ensino. O movimento reflete o foco da Índia em formar novos talentos nas áreas de ciência e engenharia.","link":"https://telanganatoday.com/students-need-social-awareness-former-scientist","categoria":"CIÊNCIA E EDUCAÇÃO","lang":"pt"},{"fonte":"SAPO","pais":"Portugal","titulo":"Defesa e tecnologia: Governo português anuncia investimento para adaptar Forças Armadas à inteligência artificial","resumo":"O Governo de Portugal revelou um plano estratégico de investimento destinado a modernizar as Forças Armadas por meio da inteligência artificial. A medida busca otimizar operações de defesa, fortalecer a cibersegurança e capacitar os militares para novos cenários tecnológicos. A iniciativa posiciona a defesa nacional na vanguarda da inovação digital europeia.","link":"https://sapo.pt/artigo/defesa-e-tecnologia-governo-portugues-anuncia-investimento-para-adaptar-forcas-armadas-a-inteligencia-artificial-6b1d7b3f4ded98ad676526e2","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Globo","pais":"Brasil","titulo":"Como fósseis do Brasil ajudam a recriar a linhagem dos crocodilos","resumo":"Achados paleontológicos no território brasileiro estão sendo decisivos para mapear a evolução dos ancestrais dos crocodilomorfos. As análises de fósseis bem preservados revelam características anatômicas únicas que preenchem lacunas evolutivas de milhões de anos. O trabalho dos cientistas locais posiciona o Brasil como peça-chave no entendimento da fauna pré-histórica global. As descobertas transformam as teorias vigentes sobre a adaptação e distribuição desses répteis ao longo das eras.","link":"https://revistagalileu.globo.com/google/amp/ciencia/noticia/2026/12/como-fosseis-do-brasil-ajudam-a-recriar-linhagem-dos-crocodilos.ghtml","categoria":"PALEONTOLOGIA","lang":"pt"},{"fonte":"The Times of India","pais":"Estados Unidos","titulo":"Governo dos EUA publica aviso de 50 páginas proibindo exportação de tecnologia de computação quântica","resumo":"O Departamento de Comércio dos EUA formalizou novas diretrizes rigorosas que restringem a exportação de tecnologias quânticas avançadas para o exterior. A medida visa proteger a segurança nacional e garantir a liderança estratégica do país diante da competição global. As regras estabelecem requisitos severos de licenciamento para empresas e instituições de pesquisa do setor. Essa iniciativa deve redefinir as alianças globais e as cadeias de suprimento na área de alta tecnologia.","link":"https://timesofindia.indiatimes.com/technology/tech-news/us-government-publishes-50-page-notice-banning-quantum-computing-technology-export-what-commerce-department-said/articleshow/136677447.cms","categoria":"TECNOLOGIA QUÂNTICA","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"100 especialistas simularam o enfraquecimento das correntes do Atlântico: como a Europa enfrentaria a crise?","resumo":"Uma simulação sem precedentes conduzida por uma centena de cientistas avaliou os impactos do desaceleramento da circulação de capotamento do Atlântico. Os resultados apontam para mudanças climáticas drásticas no continente europeu, com queda severa de temperatura e impactos na agricultura. O estudo reforça a urgência de planos de adaptação e mitigação diante de potenciais colapsos nos sistemas oceânicos globais.","link":"https://www.science-et-vie.com/nature-et-environnement/100-experts-ont-simule-un-affaiblissement-des-courants-de-latlantique-comment-leurope-ferait-elle-face-268732.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"MARCA","pais":"Espanha","titulo":"José Cuadrado, especialista em tecnologia, faz um alerta sério antes de usar a IA da Meta: “Informação que ela guarda sobre você”","resumo":"O especialista em tecnologia José Cuadrado emitiu um aviso importante sobre os riscos de privacidade associados ao uso da inteligência artificial da Meta. Ele destaca a grande quantidade de dados pessoais coletados e armazenados durante as interações dos usuários. A preocupação central gira em torno de como essas informações são utilizadas no treinamento de novos modelos. O alerta reforça a necessidade de cautela ao aceitar termos de uso nessas plataformas.","link":"https://www.marca.com/tecnologia/2026/12/12/jose-cuadrado-experto-tecnologia-lanza-serio-aviso-cuenta-ia-meta-informacion-guarda-sobre-ti.html","categoria":"PRIVACIDADE","lang":"pt"},{"fonte":"中国新闻网","pais":"China","titulo":"Da reabilitação ao atendimento de urgência: tecnologia de interface cérebro-computador da China entra na neurologia crítica","resumo":"A tecnologia chinesa de interface cérebro-computador avançou do treinamento de reabilitação funcional para aplicações diretas em cuidados neurológicos intensivos. Médicos e pesquisadores estão utilizando esses sistemas para diagnosticar e monitorar pacientes com lesões cerebrais graves em tempo real. A transição abre novas perspectivas na medicina de emergência, permitindo intervenções mais rápidas e salvando vidas através do processamento direto de sinais neurais.","link":"https://www.chinanews.com.cn/sh/shipin/cns/2026/12-12/news1077674.shtml","categoria":"NEUROTECNOLOGIA","lang":"pt"},{"fonte":"CPAC","pais":"Índia","titulo":"Primeiro-Ministro Carney e Primeiro-Ministro indiano Modi fazem declarações conjuntas","resumo":"Os líderes do Canadá e da Índia realizaram um pronunciamento conjunto para reforçar as relações bilaterais e a cooperação estratégica. O encontro buscou alinhar parcerias em áreas de interesse mútuo, incluindo inovação e comércio global. A iniciativa destaca a crescente relevância geopolítica da Índia no cenário internacional contemporâneo.","link":"https://www.cpac.ca/headline-politics/episode/pm-carney-and-indian-pm-modi-deliver-joint-statements?id=f31191c5-0edc-40dd-877d-2b4531a976e4","categoria":"RELAÇÕES INTERNACIONAIS","lang":"pt"},{"fonte":"Jornal PT Green","pais":"Portugal","titulo":"Portugal está entre os países da UE que menos utilizam materiais reciclados","resumo":"Dados recentes da União Europeia revelam que Portugal apresenta índices preocupantes na reutilização e reciclagem de materiais. O relatório alerta para a necessidade urgente de políticas públicas mais eficientes e de maior conscientização empresarial sobre a economia circular. O cenário exige investimentos significativos em tecnologia de gestão de resíduos para cumprir as metas ambientais.","link":"https://jornalptgreen.pt/noticia/portugal-entre-os-paises-da-ue-que-menos-utilizam-materiais-reciclados/","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"agenciasp.sp.gov.br","pais":"Brasil","titulo":"SP impulsiona inovação em saúde e biotecnologia e dobra número de startups no estado","resumo":"O estado de São Paulo registrou um crescimento expressivo no ecossistema de biotecnologia e saúde, duplicando a quantidade de startups abrigadas em seus polos tecnológicos. O incentivo governamental e a integração com universidades impulsionaram o desenvolvimento de novas terapias e equipamentos médicos. Essa expansão consolida a região como o principal hub de inovação científica da América Latina. O avanço promete atratividade para investimentos estrangeiros e modernização dos serviços de saúde.","link":"https://www.agenciasp.sp.gov.br/ciencia-e-tecnologia/sp-impulsiona-saude/","categoria":"BIOTECNOLOGIA","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Estados Unidos","titulo":"Consumidores dos EUA estocam produtos e cancelam voos em resposta a caos tecnológico","resumo":"Uma grande falha em sistemas tecnológicos nos Estados Unidos causou interrupções massivas em serviços essenciais e na malha aérea nacional. Temendo o desabastecimento, milhares de cidadãos correram aos mercados para estocar suprimentos de emergência. O colapso operacional evidenciou a extrema vulnerabilidade da infraestrutura digital moderna a interrupções não planejadas. Autoridades trabalham para restabelecer a normalidade e investigar as causas da instabilidade nos sistemas.","link":"https://www1.folha.uol.com.br/mercado/2026/12/consumidores-dos-eua-estocam-produtos-e-cancelam-voos-em-resposta-a-caos-tecnologico.shtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Le Monde.fr","pais":"França","titulo":"Ministérios da Saúde, do Trabalho e da Economia são alvos de cibearataques, sem roubo de dados","resumo":"Uma onda de ataques cibernéticos atingiu importantes órgãos governamentais franceses, incluindo os ministérios da Saúde, Trabalho e Economia. As autoridades confirmaram que a infraestrutura de TI foi temporariamente desestabilizada, mas não houve exfiltração de informações confidenciais. Equipes de segurança da informação estão trabalhando intensamente para reforçar as barreiras defensivas e identificar a origem dessas ofensivas digitais.","link":"https://www.lemonde.fr/pixels/article/2026/12/12/les-ministeres-de-la-sante-du-travail-et-de-l-economie-vises-par-des-cyberattaques-sans-vol-de-donnees_6821192_4408997.html","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"Andalucía Información","pais":"Espanha","titulo":"Junta destina 2,36 milhões em subsídios para aproximar tecnologia e oportunidades digitais de bairros carentes","resumo":"O governo regional anunciou um investimento de 2,36 milhões de euros destinado a programas de inclusão digital em comunidades vulneráveis. A iniciativa busca reduzir a exclusão tecnológica promovendo o acesso a ferramentas digitais e capacitação em bairros desfavorecidos. O projeto visa criar novas oportunidades econômicas e sociais para os residentes dessas áreas. O financiamento reflete o compromisso em democratizar a tecnologia e combater desigualdades sociais.","link":"https://www.andaluciainformacion.es/andalucia/junta-destina-236-millones-subvenciones-acercar-tecnologia-oportunidades-digitales-barrios-desfavorecidos/202612121621563563871.html","categoria":"INCLUSÃO DIGITAL","lang":"pt"},{"fonte":"CCTV节目官网","pais":"China","titulo":"China lidera a elaboração do primeiro padrão internacional de avaliação de gás de camada de carvão","resumo":"A China liderou a criação da primeira norma internacional aprovada para a avaliação de gás de camada de carvão em todas as etapas de maturação. O padrão estabelece diretrizes científicas globais unificadas para a exploração e quantificação de recursos energéticos não convencionais. Esse marco consolida a influência técnica do país no setor de energia sustentável e promove a segurança e a padronização no mercado energético mundial.","link":"https://tv.cctv.com/2026/12/12/VIDEkvvNFwwCOvdYOIXutdhW261212.shtml","categoria":"ENERGIA","lang":"pt"},{"fonte":"SIC Notícias","pais":"Portugal","titulo":"Novo BMW Série 7 redefine o luxo com tecnologia avançada e eficiência energética","resumo":"A BMW apresentou a nova geração do Série 7, combinando sistemas avançados de condução assistida, entretenimento digital de ponta e motorização eficiente. O veículo estabelece novos padrões para o segmento automotivo de luxo ao integrar inteligência artificial e conectividade total. A aposta da montadora reflete a rápida transição da indústria em direção à eletrificação e tecnologia digital.","link":"https://sicnoticias.pt/programas/volante/2026-12-12-video-novo-bmw-serie-7-redefine-o-luxo-com-tecnologia-avancada-e-eficiencia-energetica-e305b3f5","categoria":"AUTOMOTIVO","lang":"pt"},{"fonte":"CompreRural","pais":"Brasil","titulo":"Tecnologia amplia potencial de uso industrial de corantes naturais de amora-preta e batata-doce roxa","resumo":"Novas técnicas de extração e estabilização desenvolvidas por cientistas permitiram otimizar a aplicação de pigmentos naturais em escala industrial. A inovação viabiliza a substituição de corantes sintéticos em alimentos, cosméticos e tecidos por opções extraídas da amora-preta e da batata-doce roxa. Além de atender à demanda por produtos mais saudáveis e sustentáveis, o processo agrega valor à produção agrícola nacional. O avanço impulsiona a economia verde e a pesquisa em química de produtos naturais.","link":"https://www.comprerural.com/tecnologia-amplia-potencial-de-uso-industrial-de-corantes-naturais-de-amora-preta-e-batata-doce-roxa/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"日本経済新聞","pais":"Estados Unidos","titulo":"MacBook com tela sensível ao toque mostra eficácia no desenvolvimento de aplicativos e destaca leveza","resumo":"Relatórios sobre o desenvolvimento de novos MacBooks com suporte a tela sensível ao toque apontam avanços significativos na criação de softwares. A funcionalidade intuitiva promete simplificar os fluxos de trabalho de desenvolvedores e criadores de conteúdo. Além da interatividade aprimorada, os dispositivos mantêm o design ultraleve e a alta eficiência característica da linha. Essa transição marca uma grande mudança na estratégia de hardware da Apple para computadores pessoais.","link":"https://www.nikkei.com/article/DGXZQOUC1197I0R11C26A2000000/","categoria":"HARDWARE","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"Em 1992, engenheiro britânico de 22 anos enviava «Merry Christmas» do computador: era o primeiro SMS da história","resumo":"Há mais de três décadas, o envio da mensagem «Merry Christmas» a partir de um computador pessoal marcava a invenção do SMS. A tecnologia revolucionou permanentemente a forma como a humanidade se comunica instantaneamente através de dispositivos móveis. Este marco histórico abriu caminho para o ecossistema moderno de redes sociais e aplicativos de mensagens instantâneas.","link":"https://www.science-et-vie.com/technos-et-futur/en-1992-un-ingenieur-britannique-de-22-ans-envoyait-merry-christmas-depuis-son-ordinateur-cetait-le-premier-sms-de-lhistoire-269022.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Baidu AI Cloud","pais":"China","titulo":"Arena de grandes modelos multimodais: análise do avanço do Gemini 3.0 e adaptação front-end","resumo":"Uma análise detalhada examinou os mais recentes avanços técnicos apresentados pelo modelo multimodal Gemini 3.0 e suas implicações para o desenvolvimento de software. O estudo destaca os ganhos de eficiência no processamento conjunto de texto, imagem e áudio, além de otimizações de integração na camada front-end. Essa evolução marca um passo crucial na disseminação de ferramentas de inteligência artificial de alta performance em aplicações web diárias.","link":"https://intl.cloud.baidu.com/zh/article/9169500","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Público","pais":"Portugal","titulo":"Ciência portuguesa arrecada quase 14 milhões de euros em bolsas europeias","resumo":"Pesquisadores e instituições científicas de Portugal conquistaram cerca de 14 milhões de euros em financiamentos de prestígio do Conselho Europeu de Investigação. O montante será destinado a projetos inovadores em áreas estratégicas como saúde, tecnologia e ciências exatas. A conquista reforça o reconhecimento internacional e o avanço da pesquisa científica desenvolvida no país.","link":"https://www.publico.pt/primeira-hora/noticia/2197866","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Correio do Povo Penedo","pais":"Brasil","titulo":"Eletrocápsula contra ressaca: como funciona a nova tecnologia","resumo":"Um novo dispositivo tecnológico em formato de cápsula promete aliviar rapidamente os sintomas de indisposição causados pelo consumo de álcool. A tecnologia atua por meio de microestimulações e liberação controlada de compostos que aceleram a metabolização de toxinas no organismo. Testes preliminares indicam alta eficácia na redução de dores de cabeça e náuseas em poucas horas. A novidade chama a atenção do mercado de bem-estar e da indústria de saúde pessoal.","link":"https://correiodopovo-al.com.br/noticia/2026/12/12/eletrocapsula-contra-ressaca-como-funciona-a-nova-tecnologia","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"日本経済新聞","pais":"Estados Unidos","titulo":"Ventos contrários atingem Elon Musk e a direita tech dos EUA, alertando para os perigos do tecnossolucionismo","resumo":"A crescente influência da direita tecnológica norte-americana, liderada por figuras como Elon Musk, enfrenta resistência de setores críticos da sociedade. Críticos alertam sobre os riscos de confiar cegamente no tecnossolucionismo para resolver problemas sociais e políticos complexos. O debate ganha força à medida que o impacto da inteligência artificial e da desinformação se amplia globalmente. O momento exige uma reflexão mais profunda sobre os limites éticos e regulatórios da grande indústria de tecnologia.","link":"https://www.nikkei.com/article/DGXZQODK2922U0Z21C26A1000000/","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Corse Matin","pais":"França","titulo":"«Vemos a ciência em ação»: equipe de conscientização do Stella Mare é premiada pelo CNRS","resumo":"A equipe de divulgação científica do centro de pesquisas Stella Mare foi oficialmente reconhecida pelo Centro Nacional de Pesquisa Científica da França. O prêmio destaca o trabalho fundamental da instituição na preservação marinha e no engajamento da comunidade local com práticas sustentáveis. A iniciativa aproxima o público geral da pesquisa científica e demonstra o impacto prático de projetos de conservação oceânica.","link":"https://www.corsematin.com/article/societe/2375069934684114/on-voit-la-science-en-action-lequipe-de-sensibilisation-de-stella-mare-primee-par-le-cnrs","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"中国新闻网","pais":"China","titulo":"Norma técnica para anestesia por acupuntura moderna é lançada em Xangai","resumo":"Foi oficialmente publicada em Xangai a norma técnica do grupo voltada para a aplicação da anestesia por acupuntura moderna na prática clínica. O documento estabelece procedimentos padronizados para integrar técnicas tradicionais de acupuntura com protocolos anestésicos contemporâneos. A iniciativa busca garantir maior segurança cirúrgica, reduzir a dependência de fármacos sedativos e promover a inovação na medicina integrativa.","link":"https://www.chinanews.com.cn/jk/2026/12-12/10747528.shtml","categoria":"SAÚDE","lang":"pt"},{"fonte":"viamorena","pais":"Brasil","titulo":"Hospital Universitário da UFMS recebe tecnologia inédita em projeto de modernização","resumo":"O Hospital Universitário da UFMS foi contemplado com equipamentos tecnológicos de ponta para aprimorar diagnósticos e procedimentos de alta complexidade. A iniciativa visa modernizar a infraestrutura de atendimento público e fortalecer o treinamento de estudantes de medicina e residentes. Com a integração do novo sistema, prevê-se a diminuição do tempo de espera e o aumento da precisão nos exames. O investimento marca um avanço significativo para a saúde pública e pesquisa acadêmica na região.","link":"https://www.viamorena.com/saude/hospital-universitario-da-ufms-recebe-tecnologia-inedita-em-projeto-de-modernizacao/","categoria":"MEDICINA","lang":"pt"},{"fonte":"The Times of India","pais":"Estados Unidos","titulo":"Nos anos 90, uma macro de computador superou o recorde de Bill Gates no Campo Minado e ele brincou com a tecnologia","resumo":"Nos anos 1990, Bill Gates era um entusiasta assumido do jogo Campo Minado até que um programa automatizado superou sua pontuação máxima. Ao descobrir que o recorde havia sido quebrado por uma macro de computador, Gates reagiu com humor sobre o avanço tecnológico. O episódio histórico ilustra os primeiros passos do uso da automação de software no cotidiano da Microsoft. A anedota permanece como um marco nostálgico no desenvolvimento da cultura dos computadores pessoais.","link":"https://timesofindia.indiatimes.com/world/us/in-the-1990s-a-computer-macro-beat-bill-gates-minesweeper-record-he-joked-this-technology-thing-is-going-too-far-then-tried-a-harder-level/articleshow/136653072.cms","categoria":"CURIOSIDADES","lang":"pt"},{"fonte":"lanouvellerepublique.fr","pais":"França","titulo":"«Muito compacto e fácil de manter», a tecnologia inovadora que melhora a qualidade da água em Sossay","resumo":"A comuna de Sossay adotou um novo sistema tecnológico focado no tratamento e purificação avançada da água potável local. O equipamento se destaca por sua eficiência operacional, estrutura compacta e baixos custos de manutenção para a administração municipal. A solução promete elevar significativamente os padrões de qualidade hídrica fornecida aos moradores da região.","link":"https://www.lanouvellerepublique.fr/chatellerault/tres-compact-et-simple-d-entretien-cette-technologie-innovante-qui-ameliore-la-qualite-de-l-eau-a-sossay-1797011024","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"Can human beings have children on Mars?","resumo":"Recent scientific studies analyze the biological feasibility of human reproduction in the Martian environment. Researchers evaluate the impacts of reduced gravity, cosmic radiation, and extreme conditions on fetal development. Understanding these limitations is essential for planning future long-term space colonies. The investigation brings new perspectives on the limits of the human body outside of Earth.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/os-seres-humanos-podem-ter-filhos-em-marte.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"Live Science","pais":"United States","titulo":"Carp-inspired bionic eyes could help robots see with 4 times the pixel density of an iPhone 18 Pro","resumo":"Researchers have developed a bionic vision system based on carp eyes to enhance the visual capability of robots. The new technology promises to deliver a pixel density four times higher than that projected for advanced smartphone displays. This innovation could revolutionize autonomous robotics by enabling more precise and detailed visual processing in complex environments. The advance represents a significant milestone in the convergence between biomimetics and artificial intelligence.","link":"https://www.livescience.com/technology/computing/bionic-eyes-inspired-by-carp-could-help-robots-see-with-4-times-the-pixel-density-of-an-iphone-18-pro","categoria":"BIOMIMETICS","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"Without consent, an Apple Watch recorded conversations in a coffee shop: are new AI functions legal?","resumo":"A recent incident involving the unauthorized recording of conversations by an Apple Watch has sparked debate over the legality of new artificial intelligence features. Privacy experts question the ethical and legal limits of continuous audio tracking in public environments. The case raises global concerns about how big tech companies manage the collection of third-party data without proper explicit authorization from those affected.","link":"https://www.science-et-vie.com/technos-et-futur/sans-consentement-une-apple-watch-a-capte-des-conversations-dans-un-cafe-les-nouvelles-fonctionnalites-ia-sont-elles-legales-269029.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"G1","pais":"England","titulo":"Hacker attacks expose data of over 575,000 airline passengers in Europe","resumo":"A series of cyberattacks hit the European aviation sector, exposing confidential customer data. More than 575,000 passengers had their personal information compromised in massive digital security breaches. The incident raised alarms about the vulnerability of transportation infrastructure on the European continent. Experts recommend an urgent review of data protection protocols and continuous monitoring of the affected companies.","link":"https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/ataques-hackers-companhias-aereas-europa.ghtml","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"El Debate","pais":"Spain","titulo":"Molecular Christmas tree of just 1.3 nanometers created","resumo":"Scientists have successfully synthesized a Christmas tree-shaped molecular structure measuring just 1.3 nanometers. This achievement highlights advancements in molecular engineering and the manipulation of matter at the nanoscale. The study opens doors for new applications in nanotechnology and the development of advanced materials. The innovation combines scientific precision with a striking seasonal theme.","link":"https://www.eldebate.com/ciencia/20261212/crean-arbol-navidad-molecular-solo-13-nanometros_491101.html","categoria":"NANOTECHNOLOGY","lang":"en"},{"fonte":"Science et vie","pais":"Japan","titulo":"Overhauling school curricula: Japan wants to teach students how to verify information in the era of generative AI","resumo":"Japan's Ministry of Education plans to update school programs to equip students with the skills to check the veracity of digital information. The initiative comes as a response to the rapid growth of generative AI and the rise of misinformation on the internet. The goal is to develop critical thinking in students from an early age, preparing them to identify manipulated content. The measure reinforces the country's leadership in creating public policies aimed at the responsible use of technology in education.","link":"https://www.science-et-vie.com/technos-et-futur/refonte-des-programmes-scolaires-le-japon-veut-apprendre-aux-eleves-a-verifier-linformation-a-lere-de-lia-generative-269032.html","categoria":"EDUCATION AND AI","lang":"en"},{"fonte":"Vandal","pais":"China","titulo":"Not science fiction: China achieves historic breakthrough in converting seawater to drinking water at a lower cost than bottled water","resumo":"Chinese scientists have reached a historic milestone in the development of seawater desalination technologies, making the process extremely affordable. The new technique transforms saltwater into drinking water at an operational cost lower than that of traditional mineral water bottling. This breakthrough represents a revolution in the fight against global water scarcity, offering a sustainable and economically viable alternative for arid regions and vulnerable populations worldwide.","link":"https://vandal.elespanol.com/random/no-es-ciencia-ficcion-china-logra-un-avance-historico-al-convertir-agua-de-mar-en-potable-y-que-cuesta-menos-que-embotellarla/45220.html","categoria":"SCIENCE","lang":"en"},{"fonte":"Press Information Bureau","pais":"India","titulo":"The Semiconductor and Artificial Intelligence Revolution","resumo":"India is accelerating its investments in the semiconductor and artificial intelligence sector to position itself as a global innovation hub. The initiative aims to decrease reliance on external suppliers and boost the country's technological infrastructure. Experts point out that this transformation will bring significant impacts to the digital economy and the development of new technologies.","link":"https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860\u0026reg=48\u0026lang=2","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Notícias de Coimbra","pais":"Portugal","titulo":"Peniche inaugurates seven-million-euro center to support businesses and create jobs in the blue economy","resumo":"The city of Peniche has inaugurated a new technology and business center focused on the blue economy, representing an investment of seven million euros. The initiative aims to boost innovation in the maritime sector, attract startups, and promote the sustainability of ocean resources. The project promises to strengthen regional competitiveness and generate new qualified jobs in the country.","link":"https://www.noticiasdecoimbra.pt/peniche-inaugura-centro-de-sete-milhoes-de-euros-para-apoiar-empresas-e-criar-emprego-na-economia-azul/","categoria":"INNOVATION","lang":"en"},{"fonte":"welectric.pt","pais":"Brazil","titulo":"Young Brazilians win UN award with technology that turns rainwater into drinking water","resumo":"Brazilian students were internationally recognized by the United Nations for creating an innovative purification system. The solution uses accessible technological processes to filter and treat rainwater, making it suitable for human consumption in vulnerable regions. The project highlights the potential of national innovation in combating global water scarcity. The initiative opens doors for large-scale application of the technology in isolated communities.","link":"https://welectric.pt/2026/12/12/jovens-brasileiros-vencem-premio-da-onu-com-tecnologia-que-transforma-agua-da-chuva-em-agua-potavel/","categoria":"INNOVATION","lang":"en"},{"fonte":"Science Daily","pais":"United States","titulo":"Rare Higgs Boson decay could reveal a fundamental secret of nature","resumo":"Physicists have identified the possibility of observing an extremely rare Higgs Boson decay, which occurs in only one out of every five thousand events. This discovery could provide vital clues to understand physics phenomena that defy the current Standard Model. The advance offers new avenues to investigate dark matter and the fundamental forces of the universe. Precise measurement of this process will help map uncharted frontiers of modern science.","link":"https://www.sciencedaily.com/releases/2026/12/261210215141.htm","categoria":"PHYSICS","lang":"en"},{"fonte":"Sud Ouest","pais":"France","titulo":"Samu: number of calls surges since summer and ministry questions artificial intelligence responsibility","resumo":"The emergency medical service in France recorded an atypical increase in call volume during the warmer months. Health authorities are investigating whether artificial intelligence-based systems and tools are influencing this behavior. The ministry seeks to understand whether automated triage and health apps are generating false alarms or overwhelming the public emergency system.","link":"https://www.sudouest.fr/sciences-et-technologie/intelligence-artificielle/samu-le-nombre-d-appels-augmente-depuis-cet-ete-le-ministere-s-interroge-sur-la-responsabilite-de-l-intelligence-artificielle-31895323.php","categoria":"TECHNOLOGY AND HEALTH","lang":"en"},{"fonte":"G1","pais":"England","titulo":"British Atomic Energy Authority suffers cyberattack","resumo":"The UK Atomic Energy Authority has confirmed that it was the target of a cyberattack on its networks. The agency is investigating the extent of the breach to determine if strategic nuclear fusion data was accessed by intruders. Emergency containment measures were quickly activated to safeguard the integrity of the systems. The event reinforces growing global concerns regarding the security of critical energy and scientific infrastructure.","link":"https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/12/autoridade-de-energia-atomica-britanica-sofre-ataque-cibernetico.ghtml","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"El Confidencial","pais":"Spain","titulo":"Hypothyroidism and fungi? The hidden science behind Leonardo's Mona Lisa","resumo":"New scientific research analyzes the mysteries behind Leonardo da Vinci's famous Mona Lisa painting, investigating possible health conditions of the model. Medical hypotheses suggest that traits in the portrait may be related to hypothyroidism or fungal infections. The interdisciplinary analysis between art and medicine brings fresh perspectives on health during the Renaissance period. The study exemplifies how modern science can reinterpret great historical works.","link":"https://www.elconfidencial.com/cultura/2026-12-12/los-secretos-de-la-mona-lisa-leonardo_4480875/","categoria":"SCIENCE","lang":"en"},{"fonte":"Vandal","pais":"Japan","titulo":"Sony patents technology to let players instantly jump into moments from favorite streamers","resumo":"Sony has filed a patent for innovative technology aimed at transforming the interaction between viewers and live game streams. The system will allow users to take control of a game at the exact point shown by a streamer. Through cloud processing, the technology eliminates the need to load the game from scratch or have saved progress. This novelty has the potential to revolutionize the gaming industry by bringing content creators closer to their audience.","link":"https://vandal.elespanol.com/noticia/2026346005/sony-patenta-una-tecnologia-para-que-puedas-jugar-al-instante-los-momentos-de-tus-streamers-favoritos/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"新浪网","pais":"China","titulo":"Jing'an promotes meeting between AI and health companies to integrate the 'AI + Beauty and Health' industry","resumo":"Jing'an District held a matchmaking conference to connect artificial intelligence companies with the beauty and healthcare sectors. The main objective of the event is to drive deep integration between advanced technological solutions and the personal wellness market. This initiative promises to accelerate digital transformation in the sector, promoting the creation of personalized products and innovative data-driven treatments.","link":"https://k.sina.com.cn/article_5953740931_162dee083067047mkb.html?from=tech","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Press Information Bureau","pais":"India","titulo":"Space Manufacturing Park with advanced technical facilities announced in Gujarat","resumo":"The state of Gujarat has announced the creation of a Space Manufacturing Park in GIDC Khoraj as part of its Space Technology Policy (2025-30). The venture will feature state-of-the-art technical facilities to support aerospace companies and startups. This move consolidates India's ambition to expand its industrial capacity in the commercial space economy.","link":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271643\u0026lang=2\u0026reg=48","categoria":"SPACE TECHNOLOGY","lang":"en"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"What is the role of AI in creative processes? Online session explores the use of technology in Design Thinking","resumo":"A new digital event brings together experts to discuss the integration of artificial intelligence into Design Thinking and innovation methodologies. The session covers practical tools and strategies to enhance the creative process without replacing human vision. The debate highlights the transformation of work routines and the impact of automation on contemporary design.","link":"https://tek.sapo.pt/expert/artigos/qual-e-o-papel-da-ia-nos-processos-criativos-sessao-online-explora-como-usar-a-tecnologia-no-design-thinking/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"Archaeologists identify Amazonian breads dating back up to 800 years","resumo":"Researchers have discovered archaeological remains of foods made from cassava and other inputs produced about eight centuries ago in the Amazon. Laboratory analyses reveal sophisticated ancestral food processing techniques by pre-Columbian populations. The discovery sheds new light on the social and culinary complexity of the region's ancient inhabitants. The study reinforces the importance of historical preservation to understand biodiversity and territorial occupation.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/arqueologos-identificam-paes-amazonicos-com-ate-800-anos.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"O GLOBO","pais":"United States","titulo":"Jensen Huang's chip controls transform Nvidia into the global guardian of AI","resumo":"Jensen Huang's leadership strategy in the semiconductor sector has solidified Nvidia as the primary guarantor of global artificial intelligence advancement. The company's dominance over high-performance chips shapes international policies and global technological infrastructure. The dependency on its technologies places Nvidia at the center of geopolitical disputes between major powers. This positioning reinforces the critical role of hardware in the future of modern computing.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/12/controles-de-chips-de-jensen-huang-transformam-a-nvidia-na-guardia-mundial-da-ia.ghtml","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"\"With our technology, every docked electric boat feeds the power grid\": Breton startup aims to transform ports","resumo":"A startup from Brittany has developed an innovative solution capable of turning docked electric vessels into energy sources for the local grid. Vehicle-to-grid technology optimizes energy distribution in ports and drastically reduces the maritime sector's carbon footprint. The pioneering project is attracting interest from port authorities and investors focused on sustainability and energy transition.","link":"https://www.science-et-vie.com/technos-et-futur/avec-notre-technologie-chaque-bateau-electrique-amarre-alimente-le-reseau-en-energie-cette-start-up-bretonne-veut-transformer-les-ports-du-pays-269095.html","categoria":"INNOVATION","lang":"en"},{"fonte":"COPE","pais":"Spain","titulo":"Guillermo Martín Alonso, head of Energy at Renault Spain: \"Car owners are making between 400 and 600 euros with this technology. The model is based on energy trading\"","resumo":"Renault Spain revealed how electric vehicle owners are generating additional income by integrating into the power grid. Using bidirectionality and energy trading, drivers sell electricity stored during times of high demand. The technology turns vehicles into active mobile batteries for the energy ecosystem. This innovation promises to accelerate the adoption of electric cars by offering a financial incentive to users.","link":"https://www.cope.es/programas/lo-que-viene/audios/guillermo-martin-alonso-responsable-energia-renault-espana-hay-duenos-coches-ganando-400-600-euros-tecnologia-modelo-basa-trading-energia-20261212_3492208.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"证券之星","pais":"China","titulo":"Perfect World's AI platform selected as an innovation case for new productive forces","resumo":"Perfect World's core artificial intelligence platform has been formally recognized in China's new productive forces innovation case report. The recognition highlights the positive impact of using AI to optimize game development and digital entertainment. This achievement reinforces how technological empowerment can transform creative industries, increasing efficiency and productivity in the cultural sector.","link":"https://finance.stockstar.com/IG2026121200014813.shtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Telangana Today","pais":"India","titulo":"Former ISRO scientist emphasizes technology education and social awareness in schools","resumo":"A prominent former scientist from the Indian space agency highlighted the urgency of integrating technology education into primary and secondary school networks. The proposal aims to prepare new generations for future technological challenges, in addition to promoting greater social responsibility in educational institutions. The movement reflects India's focus on training new talent in science and engineering fields.","link":"https://telanganatoday.com/students-need-social-awareness-former-scientist","categoria":"SCIENCE AND EDUCATION","lang":"en"},{"fonte":"SAPO","pais":"Portugal","titulo":"Defense and technology: Portuguese government announces investment to adapt Armed Forces to artificial intelligence","resumo":"The Government of Portugal has unveiled a strategic investment plan aimed at modernizing the Armed Forces through artificial intelligence. The measure seeks to optimize defense operations, strengthen cybersecurity, and train military personnel for new technological scenarios. The initiative positions national defense at the forefront of European digital innovation.","link":"https://sapo.pt/artigo/defesa-e-tecnologia-governo-portugues-anuncia-investimento-para-adaptar-forcas-armadas-a-inteligencia-artificial-6b1d7b3f4ded98ad676526e2","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Globo","pais":"Brazil","titulo":"How fossils from Brazil help recreate the crocodile lineage","resumo":"Paleontological finds in Brazilian territory are proving decisive in mapping the evolution of crocodylomorph ancestors. Analyses of well-preserved fossils reveal unique anatomical characteristics that fill evolutionary gaps spanning millions of years. The work of local scientists positions Brazil as a key piece in understanding global prehistoric fauna. The discoveries are transforming prevailing theories on the adaptation and distribution of these reptiles across the ages.","link":"https://revistagalileu.globo.com/google/amp/ciencia/noticia/2026/12/como-fosseis-do-brasil-ajudam-a-recriar-linhagem-dos-crocodilos.ghtml","categoria":"PALEONTOLOGY","lang":"en"},{"fonte":"The Times of India","pais":"United States","titulo":"US government publishes 50-page notice banning quantum computing technology export","resumo":"The US Department of Commerce has formalized new rigorous guidelines restricting the export of advanced quantum technologies abroad. The measure aims to safeguard national security and ensure the country's strategic leadership in the face of global competition. The rules establish severe licensing requirements for companies and research institutions in the sector. This initiative is set to redefine global alliances and high-tech supply chains.","link":"https://timesofindia.indiatimes.com/technology/tech-news/us-government-publishes-50-page-notice-banning-quantum-computing-technology-export-what-commerce-department-said/articleshow/136677447.cms","categoria":"QUANTUM TECHNOLOGY","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"100 experts simulated the weakening of Atlantic currents: how would Europe face the crisis?","resumo":"An unprecedented simulation conducted by a hundred scientists evaluated the impacts of a slowdown in Atlantic Meridional Overturning Circulation. The results point to drastic climate changes on the European continent, with severe temperature drops and impacts on agriculture. The study reinforces the urgency of adaptation and mitigation plans in the face of potential collapses in global ocean systems.","link":"https://www.science-et-vie.com/nature-et-environnement/100-experts-ont-simule-un-affaiblissement-des-courants-de-latlantique-comment-leurope-ferait-elle-face-268732.html","categoria":"SCIENCE","lang":"en"},{"fonte":"MARCA","pais":"Spain","titulo":"José Cuadrado, technology expert, issues serious warning before using Meta's AI: “Information it keeps about you”","resumo":"Technology expert José Cuadrado has issued an important warning about the privacy risks associated with using Meta's artificial intelligence. He highlights the large amount of personal data collected and stored during user interactions. The central concern revolves around how this information is used in training new models. The warning reinforces the need for caution when accepting terms of use on these platforms.","link":"https://www.marca.com/tecnologia/2026/12/12/jose-cuadrado-experto-tecnologia-lanza-serio-aviso-cuenta-ia-meta-informacion-guarda-sobre-ti.html","categoria":"PRIVACY","lang":"en"},{"fonte":"中国新闻网","pais":"China","titulo":"From rehabilitation to urgent care: China's brain-computer interface technology enters critical neurology","resumo":"China's brain-computer interface technology has advanced from functional rehabilitation training to direct applications in intensive neurological care. Doctors and researchers are using these systems to diagnose and monitor patients with severe brain injuries in real time. The transition opens new perspectives in emergency medicine, allowing for faster interventions and saving lives through the direct processing of neural signals.","link":"https://www.chinanews.com.cn/sh/shipin/cns/2026/12-12/news1077674.shtml","categoria":"NEUROTECHNOLOGY","lang":"en"},{"fonte":"CPAC","pais":"India","titulo":"Prime Minister Carney and Indian Prime Minister Modi Deliver Joint Statements","resumo":"The leaders of Canada and India held a joint press conference to strengthen bilateral relations and strategic cooperation. The meeting aimed to align partnerships in areas of mutual interest, including innovation and global trade. The initiative highlights India's growing geopolitical relevance on the contemporary international stage.","link":"https://www.cpac.ca/headline-politics/episode/pm-carney-and-indian-pm-modi-deliver-joint-statements?id=f31191c5-0edc-40dd-877d-2b4531a976e4","categoria":"INTERNATIONAL RELATIONS","lang":"en"},{"fonte":"Jornal PT Green","pais":"Portugal","titulo":"Portugal Ranks Among EU Countries That Use the Fewest Recycled Materials","resumo":"Recent European Union data reveals that Portugal shows concerning rates in the reuse and recycling of materials. The report warns of the urgent need for more efficient public policies and greater business awareness regarding the circular economy. The scenario demands significant investments in waste management technology to meet environmental targets.","link":"https://jornalptgreen.pt/noticia/portugal-entre-os-paises-da-ue-que-menos-utilizam-materiais-reciclados/","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"agenciasp.sp.gov.br","pais":"Brazil","titulo":"São Paulo Boosts Healthcare and Biotech Innovation, Doubling the Number of Startups in the State","resumo":"The state of São Paulo has registered expressive growth in its biotechnology and healthcare ecosystem, doubling the number of startups hosted in its technology hubs. Government incentives and integration with universities have propelled the development of new therapies and medical equipment. This expansion consolidates the region as Latin America's primary scientific innovation hub. The advancement promises to attract foreign investment and modernize healthcare services.","link":"https://www.agenciasp.sp.gov.br/ciencia-e-tecnologia/sp-impulsiona-saude/","categoria":"BIOTECHNOLOGY","lang":"en"},{"fonte":"Folha de S.Paulo","pais":"United States","titulo":"US Consumers Stock Up on Goods and Cancel Flights in Response to Tech Chaos","resumo":"A major technological systems failure in the United States caused massive disruptions in essential services and the national airline network. Fearing shortages, thousands of citizens rushed to markets to stockpile emergency supplies. The operational collapse highlighted the extreme vulnerability of modern digital infrastructure to unplanned outages. Authorities are working to restore normalcy and investigate the causes of the system instability.","link":"https://www1.folha.uol.com.br/mercado/2026/12/consumidores-dos-eua-estocam-produtos-e-cancelam-voos-em-resposta-a-caos-tecnologico.shtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Le Monde.fr","pais":"France","titulo":"Ministries of Health, Labor, and Economy Targeted by Cyberattacks with No Data Theft","resumo":"A wave of cyberattacks hit major French government agencies, including the Ministries of Health, Labor, and Economy. Authorities confirmed that the IT infrastructure was temporarily destabilized, but no confidential information was exfiltrated. Information security teams are working intensely to reinforce defensive barriers and identify the origin of these digital offensives.","link":"https://www.lemonde.fr/pixels/article/2026/12/12/les-ministeres-de-la-sante-du-travail-et-de-l-economie-vises-par-des-cyberattaques-sans-vol-de-donnees_6821192_4408997.html","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"Andalucía Información","pais":"Spain","titulo":"Regional Government Allocates 2.36 Million in Subsidies to Bring Technology and Digital Opportunities to Underprivileged Neighborhoods","resumo":"The regional government announced an investment of 2.36 million euros aimed at digital inclusion programs in vulnerable communities. The initiative seeks to reduce the technological divide by promoting access to digital tools and training in disadvantaged neighborhoods. The project aims to create new economic and social opportunities for residents in these areas. The funding reflects a commitment to democratize technology and combat social inequalities.","link":"https://www.andaluciainformacion.es/andalucia/junta-destina-236-millones-subvenciones-acercar-tecnologia-oportunidades-digitales-barrios-desfavorecidos/202612121621563563871.html","categoria":"DIGITAL INCLUSION","lang":"en"},{"fonte":"CCTV节目官网","pais":"China","titulo":"China Leads the Drafting of the First International Evaluation Standard for Coal Bed Gas","resumo":"China led the creation of the first approved international standard for the evaluation of coal bed gas across all maturity stages. The standard establishes unified global scientific guidelines for the exploration and quantification of unconventional energy resources. This milestone consolidates the country's technical influence in the sustainable energy sector and promotes safety and standardization in the global energy market.","link":"https://tv.cctv.com/2026/12/12/VIDEkvvNFwwCOvdYOIXutdhW261212.shtml","categoria":"ENERGY","lang":"en"},{"fonte":"SIC Notícias","pais":"Portugal","titulo":"New BMW 7 Series Redefines Luxury with Advanced Technology and Energy Efficiency","resumo":"BMW unveiled the new generation of the 7 Series, combining advanced assisted driving systems, cutting-edge digital entertainment, and efficient motorization. The vehicle sets new standards for the luxury automotive segment by integrating artificial intelligence and total connectivity. The automaker's bet reflects the industry's rapid transition toward electrification and digital technology.","link":"https://sicnoticias.pt/programas/volante/2026-12-12-video-novo-bmw-serie-7-redefine-o-luxo-com-tecnologia-avancada-e-eficiencia-energetica-e305b3f5","categoria":"AUTOMOTIVE","lang":"en"},{"fonte":"CompreRural","pais":"Brazil","titulo":"Technology Expands Industrial Use Potential of Natural Dyes from Blackberries and Purple Sweet Potatoes","resumo":"New extraction and stabilization techniques developed by scientists have optimized the application of natural pigments on an industrial scale. The innovation enables the replacement of synthetic dyes in food, cosmetics, and textiles with options extracted from blackberries and purple sweet potatoes. In addition to meeting the demand for healthier and more sustainable products, the process adds value to national agricultural production. The advancement boosts the green economy and research in natural products chemistry.","link":"https://www.comprerural.com/tecnologia-amplia-potencial-de-uso-industrial-de-corantes-naturais-de-amora-preta-e-batata-doce-roxa/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"日本経済新聞","pais":"United States","titulo":"Touchscreen MacBook Shows Effectiveness in App Development and Highlights Lightweight Design","resumo":"Reports on the development of new touchscreen-supported MacBooks point to significant advancements in software creation. The intuitive functionality promises to simplify workflows for developers and content creators. In addition to enhanced interactivity, the devices maintain the ultralight design and high efficiency characteristic of the line. This transition marks a major shift in Apple's hardware strategy for personal computers.","link":"https://www.nikkei.com/article/DGXZQOUC1197I0R11C26A2000000/","categoria":"HARDWARE","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"In 1992, a 22-Year-Old British Engineer Sent 'Merry Christmas' from a Computer: It Was the First SMS in History","resumo":"More than three decades ago, sending the message 'Merry Christmas' from a personal computer marked the invention of SMS. The technology permanently revolutionized the way humanity communicates instantly through mobile devices. This historic milestone paved the way for the modern ecosystem of social networks and instant messaging apps.","link":"https://www.science-et-vie.com/technos-et-futur/en-1992-un-ingenieur-britannique-de-22-ans-envoyait-merry-christmas-depuis-son-ordinateur-cetait-le-premier-sms-de-lhistoire-269022.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Baidu AI Cloud","pais":"China","titulo":"Multimodal Large Models Arena: Analysis of Gemini 3.0 Advancement and Front-End Adaptation","resumo":"A detailed analysis examined the latest technical advancements presented by the Gemini 3.0 multimodal model and their implications for software development. The study highlights efficiency gains in the joint processing of text, image, and audio, alongside integration optimizations at the front-end layer. This evolution marks a crucial step in the dissemination of high-performance artificial intelligence tools in everyday web applications.","link":"https://intl.cloud.baidu.com/zh/article/9169500","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Público","pais":"Portugal","titulo":"Portuguese Science Secures Nearly 14 Million Euros in European Grants","resumo":"Researchers and scientific institutions in Portugal have secured approximately 14 million euros in prestigious funding from the European Research Council. The amount will be allocated to innovative projects in strategic areas such as health, technology, and exact sciences. The achievement reinforces international recognition and the advancement of scientific research developed in the country.","link":"https://www.publico.pt/primeira-hora/noticia/2197866","categoria":"SCIENCE","lang":"en"},{"fonte":"Correio do Povo Penedo","pais":"Brazil","titulo":"Anti-Hangover Electro-Capsule: How the New Technology Works","resumo":"A new capsule-shaped technological device promises to quickly relieve the symptoms of indisposition caused by alcohol consumption. The technology operates through micro-stimulations and the controlled release of compounds that accelerate the metabolism of toxins in the body. Preliminary tests indicate high efficacy in reducing headaches and nausea within a few hours. The novelty is catching the attention of the wellness market and the personal health industry.","link":"https://correiodopovo-al.com.br/noticia/2026/12/12/eletrocapsula-contra-ressaca-como-funciona-a-nova-tecnologia","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"日本経済新聞","pais":"United States","titulo":"Headwinds Hit Elon Musk and the US Tech Right, Warning of the Dangers of Techno-Solutionism","resumo":"The growing influence of the American tech right, led by figures like Elon Musk, is facing resistance from critical sectors of society. Critics warn against the risks of blindly relying on techno-solutionism to solve complex social and political problems. The debate is gaining momentum as the impact of artificial intelligence and disinformation expands globally. The moment demands a deeper reflection on the ethical and regulatory limits of the big tech industry.","link":"https://www.nikkei.com/article/DGXZQODK2922U0Z21C26A1000000/","categoria":"TRENDS","lang":"en"},{"fonte":"Corse Matin","pais":"France","titulo":"«We see science in action»: Stella Mare awareness team is awarded by CNRS","resumo":"The scientific communication team at the Stella Mare research center has been officially recognized by the French National Center for Scientific Research. The award highlights the institution's fundamental work in marine preservation and engaging the local community with sustainable practices. The initiative brings the general public closer to scientific research and demonstrates the practical impact of ocean conservation projects.","link":"https://www.corsematin.com/article/societe/2375069934684114/on-voit-la-science-en-action-lequipe-de-sensibilisation-de-stella-mare-primee-par-le-cnrs","categoria":"SCIENCE","lang":"en"},{"fonte":"中国新闻网","pais":"China","titulo":"Technical standard for modern acupuncture anesthesia launched in Shanghai","resumo":"The group's technical standard aimed at applying modern acupuncture anesthesia in clinical practice was officially published in Shanghai. The document establishes standardized procedures for integrating traditional acupuncture techniques with contemporary anesthetic protocols. The initiative seeks to ensure greater surgical safety, reduce dependence on sedative drugs and promote innovation in integrative medicine.","link":"https://www.chinanews.com.cn/jk/2026/12-12/10747528.shtml","categoria":"HEALTH","lang":"en"},{"fonte":"viamorena","pais":"Brazil","titulo":"UFMS University Hospital receives unprecedented technology in modernization project","resumo":"The UFMS University Hospital was provided with cutting-edge technological equipment to improve highly complex diagnoses and procedures. The initiative aims to modernize public service infrastructure and strengthen the training of medical students and residents. With the integration of the new system, waiting times are expected to be reduced and exam accuracy to be increased. The investment marks a significant advance for public health and academic research in the region.","link":"https://www.viamorena.com/saude/hospital-universitario-da-ufms-recebe-tecnologia-inedita-em-projeto-de-modernizacao/","categoria":"MEDICINE","lang":"en"},{"fonte":"The Times of India","pais":"United States","titulo":"In the 1990s, a computer macro beat Bill Gates' Minesweeper record and he played with the technology","resumo":"In the 1990s, Bill Gates was an avowed enthusiast of the game Minesweeper until an automated program surpassed his maximum score. Upon discovering that the record had been broken by a computer macro, Gates reacted with humor about the technological advance. The historic episode illustrates the first steps in the use of software automation in Microsoft's daily life. The anecdote remains a nostalgic milestone in the development of personal computer culture.","link":"https://timesofindia.indiatimes.com/world/us/in-the-1990s-a-computer-macro-beat-bill-gates-minesweeper-record-he-joked-this-technology-thing-is-going-too-far-then-tried-a-harder-level/articleshow/136653072.cms","categoria":"CURIOSITIES","lang":"en"},{"fonte":"lanouvellerepublique.fr","pais":"France","titulo":"«Very compact and easy to maintain», the innovative technology that improves water quality in Sossay","resumo":"The commune of Sossay has adopted a new technological system focused on the advanced treatment and purification of local drinking water. The equipment stands out for its operational efficiency, compact structure and low maintenance costs for the municipal administration. The solution promises to significantly raise the standards of water quality provided to residents of the region.","link":"https://www.lanouvellerepublique.fr/chatellerault/tres-compact-et-simple-d-entretien-cette-technologie-innovante-qui-ameliore-la-qualite-de-l-eau-a-sossay-1797011024","categoria":"INNOVATION","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
