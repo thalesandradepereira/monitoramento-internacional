@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-HUBb64JmEX+whVg7RY7oOgTR'; script-src 'nonce-HUBb64JmEX+whVg7RY7oOgTR'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="HUBb64JmEX+whVg7RY7oOgTR">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">13/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="HUBb64JmEX+whVg7RY7oOgTR">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Adrenaline","pais":"Brasil","titulo":"Intel torna open-source sua tecnologia capaz de reduzir em até 73% o uso de memória em texturas","resumo":"A Intel disponibilizou em código aberto uma nova tecnologia voltada para a otimização de recursos gráficos em processamento visual. A ferramenta permite uma redução de até 73% no consumo de memória dedicado ao carregamento e renderização de texturas pesadas. Essa iniciativa visa beneficiar desenvolvedores de jogos e softwares 3D ao proporcionar maior eficiência em hardware existente. Espera-se que a decisão acelere a inovação na indústria gráfica global.","link":"https://www.adrenaline.com.br/intel/intel-torna-open-source-sua-tecnologia-capaz-reduzir-em-ate-73-o-uso-de-memoria-em-texturas/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"TV Sim Brasil","pais":"Estados Unidos","titulo":"EUA passam a exigir licença para exportar tecnologia quântica","resumo":"O governo dos Estados Unidos implementou novas exigências de licença global para a exportação de tecnologias quânticas avançadas. A medida visa proteger a segurança nacional e conter o avanço descontrolado de concorrência estrangeira em setores críticos. Especialistas alertam que o controle rigoroso pode impactar pesquisas e o ecossistema global de inovação. A regulamentação reflete o aumento das tensões geopolíticas no setor tecnológico de ponta.","link":"https://tvsimbrasil.com.br/brasil/tecnologia/noticia/2026/12/13/eua-exigem-licenca-exportar-tecnologia-quantica","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"France 3 Régions","pais":"França","titulo":"'Agora sim estou revivendo', qual é essa tecnologia revolucionária para tratar a endometriose disponível desde este ano no CHU de Toulouse?","resumo":"O Hospital Universitário de Toulouse passou a disponibilizar uma tecnologia inovadora baseada em ultrassom focalizado de alta intensidade para tratar a endometriose. O procedimento não invasivo surge como uma alternativa promissora às cirurgias tradicionais, reduzindo significativamente as dores crônicas. A novidade representa um avanço crucial na medicina, melhorando drasticamente a qualidade de vida de diversas pacientes.","link":"https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/la-quand-meme-je-revis-quelle-est-cette-technologie-revolutionnaire-pour-traiter-l-endometriose-disponible-depuis-cette-annee-au-chu-de-toulouse-3465635.html","categoria":"SAÚDE","lang":"pt"},{"fonte":"La Razón","pais":"Espanha","titulo":"O olho biônico inspirado em peixes que permite enxergar com uma densidade de pixels 4 vezes maior que a do iPhone 18","resumo":"Cientistas desenvolveram um novo conceito de olho biônico inspirado no sistema visual dos peixes, prometendo revolucionar a medicina e a robótica. O dispositivo alcança uma densidade de pixels quatro vezes maior do que a de displays modernos avançados. Essa inovação abre caminho para próteses oculares altamente precisas e sensores visuais de alta definição para máquinas. O impacto pode transformar a qualidade de vida de pessoas com deficiência visual severa no futuro.","link":"https://www.larazon.es/ciencia/ojo-bionico-que-inspira-peces-permite-ver-densidad-pixels-que-multiplica-4-iphone-18_202612136b1eefed086add055feaa9be.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"日本経済新聞","pais":"Japão","titulo":"O que é FDE: Alta demanda por engenheiros prontos para atuar na implementação de IA","resumo":"Os Engenheiros de Implantação Direta (FDE) estão se tornando peças fundamentais no ecossistema de inteligência artificial, atuando na ponte entre o desenvolvimento de modelos e a aplicação prática nas empresas. A busca por profissionais altamente capacitados e prontos para gerar impacto imediato disparou no mercado japonês. Essa tendência reflete a aceleração da adoção de IA e a necessidade urgente de integrar soluções tecnológicas complexas diretamente nos fluxos de trabalho corporativos.","link":"https://www.nikkei.com/article/DGXZQOUB0171U0R01C26A2000000/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"TBS NEWS DIG","pais":"China","titulo":"Relações EUA-China: Conflito sobre Tecnologia Avançada se Aprofunda Mesmo com Prorrogação da Trégua Comercial","resumo":"As tensões entre os Estados Unidos e a China continuam a crescer no setor de tecnologia avançada, apesar das tentativas de manter uma trégua comercial temporária. O atrito concentra-se na restrição de acesso a semicondutores essenciais e equipamentos de ponta necessários para o desenvolvimento de inteligência artificial. Especialistas apontam que a disputa pela supremacia tecnológica define o novo cenário geopolítico global, gerando incertezas para os mercados internacionais e cadeias de suprimento. O impasse reflete estratégias rígidas de ambos os países para proteger suas indústrias nacionais.","link":"https://newsdig.tbs.co.jp/articles/withbloomberg/3154069?display=1","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Business Standard","pais":"Índia","titulo":"CEPA Índia-Canadá abre caminhos para maior cooperação em minerais críticos","resumo":"A parceria entre a Índia e o Canadá através do Acordo de Parceria Econômica Abrangente promete fortalecer a cadeia de suprimentos de minerais críticos. Esses recursos são vitais para o desenvolvimento de tecnologias limpas, baterias de veículos elétricos e componentes eletrônicos avançados. O acordo representa um passo estratégico para impulsionar a inovação tecnológica e garantir a segurança energética global de ambas as nações.","link":"https://www.business-standard.com/economy/news/india-canada-cepa-opens-avenues-for-wider-cooperation-in-critical-minerals-126121300642_1.html","categoria":"RECURSOS E TECNOLOGIA","lang":"pt"},{"fonte":"Jornal Nordeste","pais":"Portugal","titulo":"Henrique Gouveia e Melo defende uso de IA em prol da sociedade","resumo":"O almirante Henrique Gouveia e Melo destacou a importância de utilizar a inteligência artificial para o benefício coletivo da sociedade. Ele defendeu que a inovação tecnológica deve caminhar lado a lado com princípios éticos e responsabilidade social. A declaração reforça o debate sobre o impacto ético do avanço tecnológico na transformação digital do país.","link":"https://jornalnordeste.com/noticias/henrique-gouveia-e-melo-defende-uso-de-ia-em-prol-da-sociedade","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Globo","pais":"Brasil","titulo":"Satélite da Nasa ajuda a monitorar queimadas secretas na Amazônia","resumo":"Tecnologias avançadas de sensoriamento remoto da Nasa estão sendo utilizadas para identificar focos de incêndio cobertos sob a copa das árvores amazônicas. A iniciativa permite detectar queimadas ocultas que anteriormente passavam despercebidas pelos sistemas tradicionais de monitoramento. O impacto dessa inovação reforça o combate ao desmatamento ilegal e apoia órgãos ambientais na preservação da floresta. Os dados recolhidos contribuem diretamente para estratégias internacionais de conservação.","link":"https://revistagalileu.globo.com/google/amp/ciencia/noticia/2026/12/satelite-da-nasa-ajuda-a-flagrar-queimadas-secretas-da-amazonia.ghtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Estados Unidos","titulo":"EUA não cederão às ameaças da China sobre restrições de chips, diz autoridade","resumo":"Representantes do governo norte-americano reafirmaram que não recuarão nas sanções e restrições impostas à exportação de semicondutores para a China. A posição firme busca manter a liderança estratégica e proteger a propriedade intelectual do país em microeletrônica. Em resposta, Pequim intensificou suas retaliações comerciais e investimentos para tentar alcançar autossuficiência. O cenário eleva a instabilidade no mercado global de tecnologia e na cadeia de suprimentos de chips.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/13/eua-nao-cederao-as-ameacas-da-china-em-relacao-as-restricoes-a-chips-afirma-representante-de-comercio-americano.ghtml","categoria":"GEOPOLÍTICA","lang":"pt"},{"fonte":"Le Figaro","pais":"França","titulo":"'É o fim de um mundo onde essa tecnologia era subvencionada': a disparada na conta da IA preocupa as empresas","resumo":"O aumento expressivo nos custos de implementação de inteligência artificial está gerando apreensão no setor corporativo internacional. Após anos de preços reduzidos promovidos por grandes empresas de tecnologia, os custos operacionais começaram a subir vertiginosamente. Diante desse novo cenário, organizações de diversos setores precisam reavaliar urgentemente seus orçamentos e estratégias de digitalização.","link":"https://www.lefigaro.fr/secteur/high-tech/c-est-la-fin-d-un-monde-ou-cette-technologie-etait-subventionnee-la-flambee-de-la-facture-de-l-ia-preoccupe-les-entreprises-20261213","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Yahoo Finanzas","pais":"Espanha","titulo":"Tecnologia de reconhecimento fotográfico com IA permite encontrar gato perdido após 8 dias","resumo":"Um sistema inovador de inteligência artificial baseado em reconhecimento fotográfico ajudou a localizar um gato desaparecido há mais de uma semana. A ferramenta analisa detalhes anatômicos e padrões únicos dos animais para cruzá-los com imagens registradas por moradores locais. O sucesso do caso demonstra o potencial prático da IA no bem-estar animal e no apoio a tutores de pets. Essa solução mostra como o uso cotidiano da tecnologia pode resolver problemas comunitários de forma rápida e eficiente.","link":"https://es-us.finanzas.yahoo.com/noticias/tecnolog%C3%ADa-reconocimiento-fotogr%C3%A1fico-ia-permite-142441190.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"CarBuzz","pais":"Japão","titulo":"Novo conceito de carro esportivo da Toyota remete a um clássico favorito","resumo":"A Toyota apresentou um novo conceito de veículo esportivo que combina um design nostálgico inspirado em modelos clássicos com inovações tecnológicas de última geração. O projeto visa atrair entusiastas do automobilismo ao unir a tradição da marca à eletrificação e eficiência aerodinâmica moderna. O impacto dessa iniciativa reforça a estratégia da montadora de manter o apelo emocional de seus veículos esportivos na transição para novas energias.","link":"https://carbuzz.com/trd-toyota-86-tokyo-auto-salon-teaser-december-2026/","categoria":"AUTOMOTIVO","lang":"pt"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Enxergando a Força de Certeza da Economia Chinesa em Meio às Mudanças Globais","resumo":"Diante da instabilidade econômica internacional, a economia chinesa demonstra resiliência suportada pelo avanço industrial e inovação tecnológica. O país tem direcionado investimentos significativos para a modernização de infraestruturas estratégicas e consolidação da produção de alta tecnologia. Essa estabilidade atua como um pilar de sustentação em um cenário global marcado por volatilidades geopolíticas e incertezas financeiras. Analistas ressaltam que o fortalecimento contínuo dos setores produtivos internos reforça a capacidade de resposta da China a choques externos.","link":"https://www.thepaper.cn/newsDetail_forward_34692513","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Press Information Bureau","pais":"Índia","titulo":"Revolução dos Semicondutores e Inteligência Artificial","resumo":"A convergência entre semicondutores e inteligência artificial está transformando o cenário tecnológico na Índia e no mundo. Investimentos massivos no setor de microchips visam sustentar o processamento exigido pelas novas soluções de inteligência artificial. Essa expansão impulsiona a soberania digital do país e posiciona a região como um polo global de fabricação e inovação tecnológica.","link":"https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860\u0026reg=48\u0026lang=2","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Unimos o País","pais":"Portugal","titulo":"MESCTI: Anunciados os vencedores de cinco categorias do Prêmio Nacional de Ciência e Inovação 2026","resumo":"Os vencedores do Prêmio Nacional de Ciência e Inovação 2026 foram oficialmente revelados em cinco categorias distintas. A iniciativa busca reconhecer e incentivar projetos científicos que impulsionam o avanço tecnológico e a pesquisa. A premiação destaca o talento dos pesquisadores e fortalece a visibilidade da produção científica local.","link":"https://rna.ao/rna.ao/2026/12/13/mescti-conhecidos-os-vencedores-de-cinco-categorias-do-premio-nacional-de-ciencia-e-inovacao-2026/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Globo","pais":"Brasil","titulo":"Olho biônico inspirado em peixe proporciona visão 4 vezes mais detalhada que smartphones avançados","resumo":"Pesquisadores desenvolveram um novo tipo de olho biônico com estrutura óptica inspirada na visão dos peixes. O dispositivo inovador alcança uma resolução e detalhamento visual quatro vezes superior ao dos sensores de imagens mais modernos do mercado. Essa tecnologia promete revolucionar a área de próteses oculares, robótica autônoma e dispositivos de captura de imagem. A descoberta abre caminho para avanços significativos na integração entre biologia e microeletrônica.","link":"https://revistagalileu.globo.com/tecnologia/noticia/2026/12/olho-bionico-inspirado-em-peixe-proporciona-visao-4-vezes-mais-detalhada-que-iphone-18-pro.ghtml","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"The Economist","pais":"Estados Unidos","titulo":"Quando a inteligência artificial começará a se aprimorar recursivamente?","resumo":"A auto-melhoria recursiva da IA descreve um ponto hipotético no qual algoritmos conseguem reescrever e otimizar seu próprio código sem intervenção humana. Esse processo tem o potencial de acelerar o progresso científico de maneira exponencial em um curto espaço de tempo. Contudo, pesquisadores alertam sobre os riscos de perda de controle e desafios na garantia de alinhamento com valores humanos. O debate ganha força à medida que modelos de linguagem avançados exibem capacidade básica de programação.","link":"https://www.economist.com/science-and-technology/2026/12/13/when-will-ai-start-improving-itself-recursively","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Unidivers","pais":"França","titulo":"Rennes: Ler e escrever no cérebro. A ciência à prova da realidade","resumo":"Uma conferência científica realizada em Rennes abordou as recentes pesquisas sobre neurotecnologia e a manipulação de sinais cerebrais. Os avanços nas interfaces cérebro-computador prometem transformar o tratamento de doenças neurológicas e devolver movimentos a pacientes. No entanto, o desenvolvimento dessas ferramentas também levanta importantes debates éticos sobre a privacidade mental.","link":"https://unidivers.fr/rennes-lire-ecrire-cerveau-neurotechnologies/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Tribuna de Salamanca.","pais":"Espanha","titulo":"Drones para combater o fogo: Junta aposta em tecnologia para prevenir e apagar incêndios","resumo":"A administração governamental espanhola reforçou o uso de aeronaves não tripuladas em estratégias de monitoramento ambiental. Os drones avançados atuam no mapeamento térmico e na detecção precoce de focos de incêndio florestal antes que se alastrem. A medida visa otimizar o tempo de resposta das equipes de emergência e reduzir os danos ecológicos e econômicos. O projeto destaca a tecnologia como aliada essencial na gestão de crises e proteção do meio ambiente.","link":"https://www.tribunasalamanca.com/noticias/470219/drones-para-luchar-contra-el-fuego-la-junta-apuesta-por-la-tecnologia-para-prevenir-y-extinguir-incendios","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Daily Cargo電子版","pais":"Japão","titulo":"Narita Airport e Cuebus levam tecnologia de vias de logística automatizada para o setor de varejo","resumo":"A operadora do Aeroporto de Narita e a Cuebus anunciaram a expansão de suas tecnologias de vias logísticas automatizadas para a área de varejo comercial. O sistema utiliza robôs autônomos e esteiras inteligentes para otimizar o transporte de mercadorias entre armazéns e pontos de venda. A inovação promete revolucionar a eficiência operacional nos aeroportos e reduzir drasticamente a escassez de mão de obra no setor logístico.","link":"https://www.daily-cargo.com/news/aviation/2026/12/181629/","categoria":"LOGÍSTICA","lang":"pt"},{"fonte":"Vietnam.vn","pais":"China","titulo":"Desenvolvimento do Ecossistema de VANTs e da Economia Espacial de Baixa Altitude na China","resumo":"A China acelera a expansão do mercado de veículos aéreos não tripulados e o ecossistema da chamada economia de baixa altitude. O avanço regulatório e o apoio governamental impulsionam a utilização de drones para transporte de carga, inspeção industrial e mobilidade urbana. Essa nova fronteira tecnológica promete transformar a logística tradicional e criar um mercado multibilionário nos próximos anos. A iniciativa reflete o empenho do país em liderar setores emergentes da aviação e da automação.","link":"https://www.vietnam.vn/pt/phat-trien-he-sinh-thai-uav-va-kinh-te-khong-gian-tam-thap","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"OpenGov Asia","pais":"Índia","titulo":"Índia e Canadá expandem parceria estratégica em segurança e tecnologia","resumo":"Os governos da Índia e do Canadá anunciaram a ampliação de sua cooperação bilateral com foco em segurança nacional e inovação tecnológica. A iniciativa visa o compartilhamento de pesquisas em áreas de ponta, além do fortalecimento da defesa cibernética e da infraestrutura digital. O acordo busca consolidar um ecossistema mais resiliente frente aos desafios geopolíticos e tecnológicos atuais.","link":"https://opengovasia.com/india-and-canada-expand-strategic-partnership-across-security-and-technology/","categoria":"INOVAÇÃO E SEGURANÇA","lang":"pt"},{"fonte":"Jornal de Notícias","pais":"Portugal","titulo":"Bichos-da-seda e medicamentos? Sim, diz a ciência","resumo":"Pesquisas científicas recentes revelam o potencial promissor do uso de bichos-da-seda no desenvolvimento de medicamentos. A biotecnologia tem aproveitado as propriedades únicas do animal para criar novas soluções terapêuticas eficientes. A descoberta abre caminho para avanços significativos na indústria farmacêutica e no tratamento de diversas condições.","link":"https://www.jn.pt/delas/artigo/bichos-da-seda-e-medicamentos-sim-diz-a-ciencia/18157372","categoria":"BIOTECNOLOGIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Data center de Elon Musk gera nuvem de poluição detectável do espaço","resumo":"Novas imagens de satélite revelaram que o complexo de supercomputadores mantido por Elon Musk está gerando emissões poluentes visíveis do espaço. A operação intensiva de infraestrutura para modelos de inteligência artificial tem demandado grandes volumes de energia e gerado forte impacto ambiental local. O caso levanta debates urgentes sobre a sustentabilidade e a pegada de carbono do avanço acelerado da IA. Especialistas cobram regulamentações mais rígidas para o setor de grandes data centers.","link":"https://oglobo.globo.com/google/amp/economia/tecnologia/noticia/2026/12/13/data-center-de-elon-musk-produz-nuvem-de-poluicao-que-pode-ser-detectada-do-espaco.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"CNBC","pais":"Estados Unidos","titulo":"CEO da Anthropic diz que tecnologia de IA é imprevisível e exige alerta dos líderes","resumo":"Dario Amodei, líder da Anthropic, reforçou a necessidade de cautela extrema no desenvolvimento de modelos avançados de inteligência artificial. Ele destacou que o comportamento dos sistemas atua de maneira imprevisível conforme sua complexidade aumenta rapidamente. A declaração pressiona reguladores e a indústria a adotarem protocolos de segurança mais rígidos imediatamente. O objetivo é conter possíveis riscos sistêmicos e garantir um desenvolvimento tecnológico ético e controlado.","link":"https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"Em 2011, um fotógrafo publicou um inseto no Flickr: 8 meses depois, um espécime coletado no local permitiu confirmar uma espécie desconhecida","resumo":"Uma descoberta científica inusitada começou quando a fotografia de um inseto foi compartilhada na plataforma Flickr por um entusiasta. A imagem chamou a atenção de entomologistas, que organizaram uma expedição de campo para encontrar e coletar o animal. A análise detalhada confirmou uma espécie totalmente nova para a ciência, destacando o papel da colaboração digital na biologia.","link":"https://www.science-et-vie.com/nature-et-environnement/animaux/en-2011-un-photographe-publiait-un-insecte-sur-flickr-8-mois-plus-tard-un-specimen-collecte-sur-place-a-permis-de-confirmer-une-espece-inconnue-269065.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Europa Press","pais":"Espanha","titulo":"Planetário de Pamplona impulsiona MiniCanSat para aproximar a ciência espacial dos jovens","resumo":"Uma iniciativa educacional no Planetário de Pamplona está promovendo o projeto MiniCanSat, focado na construção de minissatélites em escala do tamanho de uma lata de refrigerante. O programa permite que estudantes aprendam conceitos práticos de engenharia, programação e física espacial. A proposta busca estimular vocações científicas na juventude através do aprendizado prático e colaborativo. Com isso, o projeto reforça a importância da democratização do ensino de tecnologia nas escolas.","link":"https://www.europapress.es/navarra/noticia-planetario-pamplona-impulsa-minicansat-acercar-ciencia-espacial-mas-jovenes-20261213170948.html","categoria":"CIÊNCIA ESPACIAL","lang":"pt"},{"fonte":"ふーぽ","pais":"Japão","titulo":"Redução de mão de obra e eficiência com tecnologia recente: Seminário prático sobre drones e robôs de limpeza em Fukui","resumo":"A cidade de Fukui sediará um evento focado na aplicação de drones e robôs autônomos de limpeza para resolver gargalos operacionais e a falta de trabalhadores. O seminário prático demonstrará como a automação de processos pode elevar a produtividade e reduzir custos em diversos setores industriais. A iniciativa destaca o avanço acelerado da robótica de serviço no cotidiano corporativo e municipal do Japão.","link":"https://fupo.jp/event/saisingijutu_fukui1223/","categoria":"ROBÓTICA","lang":"pt"},{"fonte":"广州日报新花城","pais":"China","titulo":"IA Capacita Educação Científica: Jovens da Grande Área da Baía Buscam Ser 'Jogadores do Futuro'","resumo":"Iniciativas baseadas em inteligência artificial estão transformando o ensino de ciências para estudantes na Grande Área da Baía de Guangdong-Hong Kong-Macau. As ferramentas educacionais avançadas oferecem aprendizado interativo e prático, preparando os jovens para os desafios do mercado de trabalho tecnológico. O programa incentiva a formação de novos talentos em áreas estratégicas de engenharia e inovação desde cedo. Com isso, a região consolida sua posição como um polo formador de mentes capacitadas para impulsionar o futuro digital.","link":"https://huacheng.gz-cmc.com/pages/2026/12/13/16db7c48d8e046129943320a9c7f4cfa.html","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"DD News","pais":"Índia","titulo":"Ministro da Defesa Rajnath Singh e ministro-chefe Adityanath inauguram centro de tecnologia de drones militares no IIT-Kanpur","resumo":"O Ministro da Defesa e o Ministro-Chefe inauguraram formalmente uma instalação focada em tecnologia de drones militares no prestigiado IIT-Kanpur. O centro é voltado ao desenvolvimento de veículos aéreos não tripulados e sistemas autônomos para as forças armadas. A iniciativa reforça a autonomia fabril do país e coloca a academia na vanguarda da defesa e inovação de ponta.","link":"https://ddnews.gov.in/en/defence-minister-rajnath-singh-chief-minister-adityanath-inaugurate-military-drone-technology-facility-at-iit-kanpur/","categoria":"TECNOLOGIA E DEFESA","lang":"pt"},{"fonte":"SIC Notícias","pais":"Portugal","titulo":"Leite A2: o que muda na digestão, o que diz a ciência e para quem faz sentido consumir","resumo":"Estudos científicos analisam os benefícios do leite A2 no processo digestivo e o seu impacto na saúde do consumidor. A proteína A2 é apontada como uma alternativa mais leve para pessoas com desconforto ao ingerir o leite convencional. Especialistas detalham as evidências biológicas e para quem a mudança de hábito realmente faz sentido.","link":"https://sicnoticias.pt/saude-e-bem-estar/alimentacao-e-nutricao/2026-12-13-leite-a2-o-que-muda-na-digestao-o-que-diz-a-ciencia-e-para-quem-faz-sentido-consumir-c4c73bcb","categoria":"SAÚDE","lang":"pt"},{"fonte":"Exame","pais":"Brasil","titulo":"Tecnologia de 5.000 °C promete revolucionar a produção mundial de fertilizantes","resumo":"Uma nova abordagem tecnológica que utiliza temperaturas de até 5.000 °C promete transformar a indústria global de fertilizantes. O método inovador busca otimizar a síntese de compostos essenciais para a agricultura, aumentando a eficiência do processo produtivo. Essa evolução pode reduzir significativamente os custos operacionais e o impacto ambiental da produção agrícola em grande escala. O avanço representa uma alternativa promissora para a segurança alimentar global.","link":"https://exame.com/agro/a-tecnologia-de-5-000-c-que-promete-transformar-a-producao-mundial-de-fertilizantes/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Forbes","pais":"Estados Unidos","titulo":"O kimchi pode ajudar a remover microplásticos do corpo? O que diz a ciência","resumo":"Pesquisadores investigam as propriedades de alimentos fermentados como o kimchi na neutralização e eliminação de microplásticos do organismo. Bactérias probióticas presentes no prato tradicional parecem se ligar às partículas sintéticas, facilitando sua excreção natural. Embora os estudos preliminares em laboratório mostrem resultados promissores, cientistas enfatizam a necessidade de testes clínicos em humanos. A descoberta abre caminho para novas estratégias nutricionais no combate à contaminação por plásticos.","link":"https://www.forbes.com/sites/meggenharris/2026/12/13/can-kimchi-help-remove-microplastics-from-your-body-what-the-science-says/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Le Dauphiné Libéré","pais":"França","titulo":"'É sempre gratificante dirigir uma joia tecnológica dessas': subimos a bordo de uma máquina de nivelar neve elétrica","resumo":"Os veículos elétricos de nivelamento de neve começaram a transformar a manutenção das pistas de esqui nas montanhas francesas. Com emissão zero de carbono e operação silenciosa, a nova tecnologia substitui com eficiência os antigos modelos a diesel. Os operadores destacam o elevado conforto de pilotagem e o avanço significativo para a sustentabilidade ambiental.","link":"https://www.ledauphine.com/insolite/2026/12/13/c-est-toujours-rejouissant-de-conduire-un-tel-bijou-de-technologie-on-est-monte-a-bord-d-une-dameuse-electrique","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Mundo Xiaomi","pais":"Espanha","titulo":"Tecnologia de varredura, rotação e vibração: É a melhor escova de dentes criada pela Xiaomi","resumo":"A Xiaomi apresentou seu mais recente dispositivo de higiene bucal integrando três sistemas de movimentação simultâneos para uma limpeza profunda. O aparelho combina varredura, rotação e vibração em um motor de alta eficiência para otimizar os cuidados diários. A novidade reforça a presença da marca no mercado de gadgets de saúde e bem-estar pessoal. Com recursos inteligentes, o produto demonstra a expansão da tecnologia doméstica para além dos eletrônicos tradicionais.","link":"https://www.mundoxiaomi.com/accesorios/tecnologia-barrido-rotacion-vibracion-no-no-camara-nada-eso-mejor-cepillo-dientes-que-ha-hecho-xiaomi","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"目黒区公式ウェブサイト","pais":"Japão","titulo":"Simpósio online do Instituto de Ciência de Tóquio e Universidade Juntendo destaca novos líderes emergentes","resumo":"O Instituto de Ciência de Tóquio e a Universidade Juntendo realizarão um simpósio conjunto focado no desenvolvimento de lideranças na pesquisa científica e médica. O evento reunirá especialistas para discutir a colaboração interdisciplinar, a inovação em saúde e o futuro da investigação acadêmica no país. O encontro visa impulsionar a formação de pesquisadores capazes de liderar avanços tecnológicos de grande impacto social.","link":"https://www.city.meguro.tokyo.jp/kikakukeiei/event/sciencetokyo_20270126.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"联合早报","pais":"China","titulo":"Especialistas Alertam para Risco de Crise de Dívida em Economias Ricas até 2027","resumo":"Economistas e analistas internacionais alertam para o risco crescente de uma crise fiscal severa nas economias mais desenvolvidas até o ano de 2027. O aumento constante do endividamento público, somado às elevadas taxas de juros globais, pressiona as finanças dessas nações de forma sustentada. O cenário exige reformas estruturais e contenção de despesas para evitar desdobramentos graves nos sistemas financeiros globais. O alerta ressalta a urgência de políticas fiscais mais rigorosas frente ao cenário de baixo crescimento econômico.","link":"https://www.zaobao.com.sg/news/world/story20261213-10148010","categoria":"FINANÇAS","lang":"pt"},{"fonte":"NDTV","pais":"Índia","titulo":"Ministro da Defesa inaugurará o primeiro polo de tecnologia de drones militares da Índia no IIT Kanpur","resumo":"A criação do primeiro polo focado em tecnologia de drones militares no IIT Kanpur marca um momento histórico para a indústria aeroespacial e de defesa indiana. O hub apoiará startups, pesquisadores e militares na criação de soluções avançadas de vigilância e inteligência tática. Com essa estrutura, a Índia pretende acelerar a modernização de suas forças com tecnologia proprietária e sustentável.","link":"https://www.ndtv.com/education/defence-minister-to-inaugurate-indias-first-military-drone-technology-hub-at-iit-kanpur-12457177","categoria":"DEFESA","lang":"pt"},{"fonte":"Canal Rural","pais":"Brasil","titulo":"Embrapa desenvolve tecnologia para atender exigências ambientais da União Europeia","resumo":"A Embrapa criou uma solução tecnológica para auxiliar produtores brasileiros no cumprimento da nova legislação antidesmatamento europeia. A ferramenta integra dados geoespaciais e rastreabilidade para comprovar a origem sustentável das commodities agrícolas do país. Com essa inovação, o agronegócio nacional garante a manutenção das exportações para o mercado europeu sem interrupções. O projeto reforça a liderança do Brasil em sustentabilidade agrícola aplicada.","link":"https://www.canalrural.com.br/agricultura/embrapa-desenvolve-tecnologia-para-atender-exigencias-da-lei-antidesmatamento-da-uniao-europeia/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Yahoo Finance","pais":"Estados Unidos","titulo":"Microchip Technology acelera a adoção da criptografia pós-quântica","resumo":"A Microchip Technology anunciou soluções voltadas para proteger infraestruturas críticas contra ataques cibernéticos baseados em computação quântica. A iniciativa antecipa novos padrões de segurança desenvolvidos para resistir ao poder computacional de futuras máquinas quânticas. A migração preventiva é vista como essencial para resguardar dados confidenciais de empresas e governos globalmente. Com isso, a empresa se posiciona na vanguarda da transição para sistemas de criptografia de nova geração.","link":"https://finance.yahoo.com/markets/stocks/articles/microchip-technology-mchp-accelerates-post-151028906.html","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"Zone Militaire","pais":"França","titulo":"A Direção-Geral do Armamento desenvolve uma tecnologia 'promissora' para drones de interceptação","resumo":"A Direção-Geral do Armamento da França revelou o desenvolvimento de uma nova tecnologia voltada para drones de interceptação rápida. O sistema visa reforçar a defesa aérea ao neutralizar ameaças não identificadas com maior precisão e rapidez. Esse avanço consolida a modernização das forças armadas francesas diante das novas exigências de segurança global.","link":"https://www.opex360.com/2026/12/13/la-direction-generale-de-larmement-developpe-une-technologie-prometteuse-pour-les-drones-dinterception/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"LaSexta","pais":"Espanha","titulo":"Por que a nova Amflow UE não é apenas mais uma bicicleta elétrica e ostenta uma tecnologia única?","resumo":"A nova bicicleta elétrica Amflow chama a atenção do mercado por incorporar um sistema de propulsão exclusivo de alto desempenho. O modelo integra bateria de alta densidade e motor compacto sem comprometer a leveza ou a geometria do quadro. Essa abordagem de engenharia oferece uma assistência de pedalada mais suave e eficiente para diferentes terrenos. O lançamento estabelece novos padrões para o setor de mobilidade urbana e esportiva sustentável.","link":"https://amp.lasexta.com/tecnologia-tecnoxplora/gadgets/que-nueva-amflou-bici-electrica-mas-presume-tecnologia-unica_202612136b1ec110086add055fea91f8.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"テレ朝NEWS","pais":"Japão","titulo":"Definido o vencedor do prêmio máximo do concurso nacional de pesquisa científica para estudantes de ensino médio","resumo":"O concurso nacional de ciência e tecnologia para estudantes do ensino médio premiou os projetos de pesquisa independente mais inovadores do ano no Japão. A competição visa incentivar o pensamento crítico, a experimentação científica e o interesse dos jovens por carreiras em áreas STEM. Os projetos vencedores destacaram soluções criativas para desafios ambientais e tecnológicos do mundo real.","link":"https://news.tv-asahi.co.jp/news_society/articles/000554954.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"上观新闻","pais":"China","titulo":"Da Simulação aos Modelos do Mundo: Como a Tecnologia Digital Entra no Cenário Físico","resumo":"O evento de parceiros da Feira Internacional de Comércio de Tecnologia da China explorou como simulações e modelos de mundo em IA estão sendo integrados a cenários reais. A aplicação prática dessas ferramentas digitais permite otimizar processos industriais, urbanos e operacionais com alta precisão. A transição da teoria digital para a execução física sinaliza um avanço definitivo na digitalização da indústria e dos serviços. O encontro reuniu líderes do setor para discutir as próximas etapas da convergência entre o mundo físico e o virtual.","link":"https://www.jfdaily.com/news/detail?id=1229904","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brasil","titulo":"Líder da Anthropic alerta para executivos que ignoram riscos da IA","resumo":"O executivo principal da Anthropic fez duras críticas a líderes da indústria que minimizam os perigos associados ao avanço descontrolado da inteligência artificial. Ele enfatizou a necessidade de implementar salvaguardas éticas e regulatórias rígidas antes que os modelos se tornem excessivamente autônomos. A declaração esquentou os debates globais sobre a governança e a responsabilidade das big techs no desenvolvimento da IA. O alerta reforça a pressão sobre governos por diretrizes mais severas.","link":"https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/chefe-da-anthropic-critica-executivos-que-ignoram-perigos-da-ia/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Popular Science","pais":"Estados Unidos","titulo":"Pessoas preferem presentes mal embrulhados, sugere estudo científico","resumo":"Estudos de psicologia comportamental revelaram que a aparência do embrulho de um presente afeta diretamente a expectativa de quem o recebe. Pacotes embrulhados de forma perfeita elevam demais as expectativas, o que pode levar a um desapontamento com o conteúdo real. Por outro lado, embrulho imperfeito estabelece expectativas mais baixas, aumentando o contentamento final com a surpresa. A pesquisa ajuda a entender melhor o processamento emocional e a percepção de valor nas relações sociais.","link":"https://www.popsci.com/science/does-bad-gift-wrap-matter/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Car and Driver","pais":"Espanha","titulo":"O ás na manga da Lepas na Espanha: uma engenhosa tecnologia 0 emissões não utilizada por Toyota ou Kia","resumo":"A marca Lepas traz para o mercado espanhol uma solução mecânica focada em emissão zero que se diferencia dos sistemas convencionais de concorrentes globais. A proposta promete maior eficiência energética e custos operacionais reduzidos para mobilidade limpa. Essa estratégia visa posicionar a fabricante como uma alternativa inovadora no concorrido mercado de veículos ecológicos. O avanço impulsiona a transição energética automotiva com novas opções de sustentabilidade.","link":"https://www.caranddriver.com/es/coches/planeta-motor/a74664038/as-en-la-manga-lepas-espana-tecnologia-cero-que-no-usa-toyota-kia-ni-hyundai/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"BigGo ファイナンス","pais":"Japão","titulo":"Criptografia de proteção do Bitcoin: Pesquisadores alertam que ameaça da IA é mais imprevisível que a computação quântica","resumo":"Pesquisadores de segurança cibernética alertaram que o avanço da inteligência artificial pode representar um risco mais iminente e imprevisível à criptografia do Bitcoin do que a computação quântica. Modelos avançados de IA podem descobrir vulnerabilidades em algoritmos de proteção de forma muito mais rápida do que o previsto pelas métricas tradicionais. Esse alerta reforça a necessidade urgente de atualizar os protocolos de segurança das redes blockchain.","link":"https://finance.biggo.jp/news/7015c47c-e9f0-40d9-8b56-5894bbe89f08","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"中国科技网","pais":"China","titulo":"Concurso de Gestores de Tecnologia das Cidades da Bacia do Rio Yangtzé Conclui Edição em Wuhan","resumo":"A competição voltada a gestores de inovação e transferência de tecnologia da região do Rio Yangtzé encerrou sua edição mais recente na cidade de Wuhan. O evento reuniu profissionais focados em aproximar a pesquisa acadêmica das demandas práticas do mercado industrial chinês. O fortalecimento dessa rede de gestores busca acelerar a comercialização de patentes e impulsionar a competitividade regional. A iniciativa reforça a importância estratégica do ecossistema de inovação na promoção do desenvolvimento tecnológico local.","link":"https://www.stdaily.com/web/gdxw/2026-12/13/content_629114.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Adrenaline","pais":"Brazil","titulo":"Intel open-sources its technology capable of reducing texture memory usage by up to 73%","resumo":"Intel has made a new technology available in open source aimed at optimizing graphics resources in visual processing. The tool allows a reduction of up to 73% in memory consumption dedicated to loading and rendering heavy textures. This initiative aims to benefit 3D game and software developers by providing greater efficiency on existing hardware. The decision is expected to accelerate innovation in the global printing industry.","link":"https://www.adrenaline.com.br/intel/intel-torna-open-source-sua-tecnologia-capaz-reduzir-em-ate-73-o-uso-de-memoria-em-texturas/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"TV Sim Brasil","pais":"United States","titulo":"USA now requires license to export quantum technology","resumo":"The United States government has implemented new global licensing requirements for the export of advanced quantum technologies. The measure aims to protect national security and contain the uncontrolled advance of foreign competition in critical sectors. Experts warn that strict control could impact research and the global innovation ecosystem. The regulation reflects increased geopolitical tensions in the cutting-edge technology sector.","link":"https://tvsimbrasil.com.br/brasil/tecnologia/noticia/2026/12/13/eua-exigem-licenca-exportar-tecnologia-quantica","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"France 3 Régions","pais":"France","titulo":"'Now I'm reliving', what is this revolutionary technology to treat endometriosis available since this year at the CHU of Toulouse?","resumo":"The University Hospital of Toulouse has made available an innovative technology based on high-intensity focused ultrasound to treat endometriosis. The non-invasive procedure appears as a promising alternative to traditional surgeries, significantly reducing chronic pain. The novelty represents a crucial advance in medicine, drastically improving the quality of life of several patients.","link":"https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/la-quand-meme-je-revis-quelle-est-cette-technologie-revolutionnaire-pour-traiter-l-endometriose-disponible-depuis-cette-annee-au-chu-de-toulouse-3465635.html","categoria":"HEALTH","lang":"en"},{"fonte":"La Razón","pais":"Spain","titulo":"The fish-inspired bionic eye that allows you to see with a pixel density 4 times that of the iPhone 18","resumo":"Scientists have developed a new bionic eye concept inspired by the visual system of fish, promising to revolutionize medicine and robotics. The device achieves a pixel density four times that of advanced modern displays. This innovation paves the way for highly accurate ocular prosthetics and high-definition visual sensors for machines. The impact could transform the quality of life of people with severe visual impairment in the future.","link":"https://www.larazon.es/ciencia/ojo-bionico-que-inspira-peces-permite-ver-densidad-pixels-que-multiplica-4-iphone-18_202612136b1eefed086add055feaa9be.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"日本経済新聞","pais":"Japan","titulo":"What is FDE: High demand for engineers ready to work on AI implementation","resumo":"Direct Deployment Engineers (FDE) are becoming fundamental players in the artificial intelligence ecosystem, acting as a bridge between model development and practical application in companies. The search for highly qualified professionals ready to generate immediate impact has skyrocketed in the Japanese market. This trend reflects the acceleration of AI adoption and the urgent need to integrate complex technology solutions directly into enterprise workflows.","link":"https://www.nikkei.com/article/DGXZQOUB0171U0R01C26A2000000/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"TBS NEWS DIG","pais":"China","titulo":"US-China Relations: Conflict over Advanced Technology Deepens Even as Trade Truce Extends","resumo":"Tensions between the United States and China continue to rise in the advanced technology sector despite attempts to maintain a temporary trade truce. The friction centers on restricting access to critical semiconductors and cutting-edge equipment needed to develop artificial intelligence. Experts point out that the dispute for technological supremacy defines the new global geopolitical scenario, generating uncertainty for international markets and supply chains. The impasse reflects rigid strategies by both countries to protect their national industries.","link":"https://newsdig.tbs.co.jp/articles/withbloomberg/3154069?display=1","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Business Standard","pais":"India","titulo":"CEPA India-Canada paves the way for greater cooperation in critical minerals","resumo":"The partnership between India and Canada through the Comprehensive Economic Partnership Agreement promises to strengthen the supply chain of critical minerals. These resources are vital for the development of clean technologies, electric vehicle batteries and advanced electronic components. The agreement represents a strategic step to boost technological innovation and ensure global energy security for both nations.","link":"https://www.business-standard.com/economy/news/india-canada-cepa-opens-avenues-for-wider-cooperation-in-critical-minerals-126121300642_1.html","categoria":"FEATURES AND TECHNOLOGY","lang":"en"},{"fonte":"Jornal Nordeste","pais":"Portugal","titulo":"Henrique Gouveia e Melo defends the use of AI for the benefit of society","resumo":"Admiral Henrique Gouveia e Melo highlighted the importance of using artificial intelligence for the collective benefit of society. He argued that technological innovation must go hand in hand with ethical principles and social responsibility. The declaration reinforces the debate on the ethical impact of technological advances on the country's digital transformation.","link":"https://jornalnordeste.com/noticias/henrique-gouveia-e-melo-defende-uso-de-ia-em-prol-da-sociedade","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Globo","pais":"Brazil","titulo":"NASA satellite helps monitor secret fires in the Amazon","resumo":"NASA's advanced remote sensing technologies are being used to identify fires covered under the canopy of Amazonian trees. The initiative makes it possible to detect hidden fires that previously went unnoticed by traditional monitoring systems. The impact of this innovation reinforces the fight against illegal deforestation and supports environmental agencies in preserving the forest. The data collected directly contributes to international conservation strategies.","link":"https://revistagalileu.globo.com/google/amp/ciencia/noticia/2026/12/satelite-da-nasa-ajuda-a-flagrar-queimadas-secretas-da-amazonia.ghtml","categoria":"SCIENCE","lang":"en"},{"fonte":"O GLOBO","pais":"United States","titulo":"US will not give in to China's threats over chip restrictions, official says","resumo":"Representatives of the North American government reaffirmed that they will not back down on the sanctions and restrictions imposed on the export of semiconductors to China. The firm position seeks to maintain strategic leadership and protect the country's intellectual property in microelectronics. In response, Beijing has stepped up its trade retaliations and investments to try to achieve self-sufficiency. The scenario increases instability in the global technology market and in the chip supply chain.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/13/eua-nao-cederao-as-ameacas-da-china-em-relacao-as-restricoes-a-chips-afirma-representante-de-comercio-americano.ghtml","categoria":"GEOPOLITICS","lang":"en"},{"fonte":"Le Figaro","pais":"France","titulo":"'It's the end of a world where this technology was subsidized': the spike in AI bills worries companies","resumo":"The significant increase in the costs of implementing artificial intelligence is generating concern in the international corporate sector. After years of reduced prices promoted by large technology companies, operating costs began to skyrocket. Faced with this new scenario, organizations from different sectors need to urgently reevaluate their budgets and digitalization strategies.","link":"https://www.lefigaro.fr/secteur/high-tech/c-est-la-fin-d-un-monde-ou-cette-technologie-etait-subventionnee-la-flambee-de-la-facture-de-l-ia-preoccupe-les-entreprises-20261213","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Yahoo Finanzas","pais":"Spain","titulo":"AI photo recognition technology allows you to find lost cat after 8 days","resumo":"An innovative artificial intelligence system based on photographic recognition helped locate a cat that had been missing for more than a week. The tool analyzes anatomical details and unique patterns of animals to cross-reference them with images recorded by local residents. The success of the case demonstrates the practical potential of AI in animal welfare and in supporting pet owners. This solution shows how the everyday use of technology can solve community problems quickly and efficiently.","link":"https://es-us.finanzas.yahoo.com/noticias/tecnolog%C3%ADa-reconocimiento-fotogr%C3%A1fico-ia-permite-142441190.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"CarBuzz","pais":"Japan","titulo":"Toyota's new sports car concept nods to a classic favorite","resumo":"Toyota has unveiled a new sports vehicle concept that combines a nostalgic design inspired by classic models with cutting-edge technological innovations. The project aims to attract motorsport enthusiasts by combining the brand's tradition with electrification and modern aerodynamic efficiency. The impact of this initiative reinforces the automaker's strategy of maintaining the emotional appeal of its sports vehicles in the transition to new energies.","link":"https://carbuzz.com/trd-toyota-86-tokyo-auto-salon-teaser-december-2026/","categoria":"AUTOMOTIVE","lang":"en"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Seeing the Strength of Certainty in the Chinese Economy Amidst Global Change","resumo":"Faced with international economic instability, the Chinese economy demonstrates resilience supported by industrial advancement and technological innovation. The country has directed significant investments towards the modernization of strategic infrastructures and consolidation of high-technology production. This stability acts as a pillar of support in a global scenario marked by geopolitical volatility and financial uncertainty. Analysts emphasize that the continued strengthening of domestic productive sectors reinforces China's ability to respond to external shocks.","link":"https://www.thepaper.cn/newsDetail_forward_34692513","categoria":"ECONOMY","lang":"en"},{"fonte":"Press Information Bureau","pais":"India","titulo":"Semiconductor Revolution and Artificial Intelligence","resumo":"The convergence between semiconductors and artificial intelligence is transforming the technology landscape in India and the world. Massive investments in the microchip sector aim to support the processing required by new artificial intelligence solutions. This expansion boosts the country's digital sovereignty and positions the region as a global hub for manufacturing and technological innovation.","link":"https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860\u0026reg=48\u0026lang=2","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Unimos o País","pais":"Portugal","titulo":"MESCTI: Winners of five categories of the 2026 National Science and Innovation Award announced","resumo":"The winners of the 2026 National Science and Innovation Award have been officially revealed across five distinct categories. The initiative aims to recognize and encourage scientific projects that drive technological advancement and research. The awards highlight the talent of researchers and strengthen the visibility of local scientific production.","link":"https://rna.ao/rna.ao/2026/12/13/mescti-conhecidos-os-vencedores-de-cinco-categorias-do-premio-nacional-de-ciencia-e-inovacao-2026/","categoria":"INNOVATION","lang":"en"},{"fonte":"Globo","pais":"Brazil","titulo":"Fish-inspired bionic eye delivers vision 4 times more detailed than advanced smartphones","resumo":"Researchers have developed a new type of bionic eye with an optical structure inspired by fish vision. The innovative device achieves a resolution and visual detail four times superior to the most modern image sensors on the market. This technology promises to revolutionize the fields of ocular prosthetics, autonomous robotics, and image capture devices. The discovery paves the way for significant advancements in the integration of biology and microelectronics.","link":"https://revistagalileu.globo.com/tecnologia/noticia/2026/12/olho-bionico-inspirado-em-peixe-proporciona-visao-4-vezes-mais-detalhada-que-iphone-18-pro.ghtml","categoria":"INNOVATION","lang":"en"},{"fonte":"The Economist","pais":"United States","titulo":"When will artificial intelligence begin to improve itself recursively?","resumo":"Recursive AI self-improvement describes a hypothetical point at which algorithms can rewrite and optimize their own code without human intervention. This process has the potential to accelerate scientific progress exponentially in a short span of time. However, researchers warn of the risks of losing control and the challenges of ensuring alignment with human values. The debate is gaining momentum as advanced language models exhibit basic programming capabilities.","link":"https://www.economist.com/science-and-technology/2026/12/13/when-will-ai-start-improving-itself-recursively","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Unidivers","pais":"France","titulo":"Rennes: Reading and writing in the brain. Science put to the test of reality","resumo":"A scientific conference held in Rennes addressed recent research on neurotechnology and the manipulation of brain signals. Advances in brain-computer interfaces promise to transform the treatment of neurological diseases and restore movement to patients. However, the development of these tools also raises important ethical debates regarding mental privacy.","link":"https://unidivers.fr/rennes-lire-ecrire-cerveau-neurotechnologies/","categoria":"SCIENCE","lang":"en"},{"fonte":"Tribuna de Salamanca.","pais":"Spain","titulo":"Drones to fight fire: Regional government bets on technology to prevent and extinguish wildfires","resumo":"The Spanish government administration has reinforced the use of unmanned aerial vehicles in environmental monitoring strategies. Advanced drones operate in thermal mapping and early detection of forest fire hotspots before they spread. The measure aims to optimize emergency response times and reduce ecological and economic damage. The project highlights technology as an essential ally in crisis management and environmental protection.","link":"https://www.tribunasalamanca.com/noticias/470219/drones-para-luchar-contra-el-fuego-la-junta-apuesta-por-la-tecnologia-para-prevenir-y-extinguir-incendios","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Daily Cargo電子版","pais":"Japan","titulo":"Narita Airport and Cuebus bring automated logistics lane technology to the retail sector","resumo":"The Narita Airport operator and Cuebus have announced the expansion of their automated logistics lane technologies to the commercial retail area. The system utilizes autonomous robots and smart conveyors to optimize the transport of goods between warehouses and points of sale. The innovation promises to revolutionize operational efficiency at airports and drastically reduce labor shortages in the logistics sector.","link":"https://www.daily-cargo.com/news/aviation/2026/12/181629/","categoria":"LOGISTICS","lang":"en"},{"fonte":"Vietnam.vn","pais":"China","titulo":"Development of the UAV Ecosystem and Low-Altitude Space Economy in China","resumo":"China is accelerating the expansion of the unmanned aerial vehicle market and the ecosystem of the so-called low-altitude economy. Regulatory advancement and government support are driving the use of drones for cargo transport, industrial inspection, and urban mobility. This new technological frontier promises to transform traditional logistics and create a multi-billion dollar market in the coming years. The initiative reflects the country's commitment to leading emerging sectors in aviation and automation.","link":"https://www.vietnam.vn/pt/phat-trien-he-sinh-thai-uav-va-kinh-te-khong-gian-tam-thap","categoria":"INNOVATION","lang":"en"},{"fonte":"OpenGov Asia","pais":"India","titulo":"India and Canada expand strategic partnership in security and technology","resumo":"The governments of India and Canada have announced the expansion of their bilateral cooperation focusing on national security and technological innovation. The initiative aims to share research in cutting-edge areas, alongside strengthening cybersecurity and digital infrastructure. The agreement seeks to consolidate a more resilient ecosystem in the face of current geopolitical and technological challenges.","link":"https://opengovasia.com/india-and-canada-expand-strategic-partnership-across-security-and-technology/","categoria":"INNOVATION AND SECURITY","lang":"en"},{"fonte":"Jornal de Notícias","pais":"Portugal","titulo":"Silkworms and medicine? Yes, science says","resumo":"Recent scientific research reveals the promising potential of using silkworms in the development of medicines. Biotechnology has harnessed the animal's unique properties to create efficient new therapeutic solutions. The discovery paves the way for significant advancements in the pharmaceutical industry and the treatment of various conditions.","link":"https://www.jn.pt/delas/artigo/bichos-da-seda-e-medicamentos-sim-diz-a-ciencia/18157372","categoria":"BIOTECHNOLOGY","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Elon Musk's data center generates pollution cloud detectable from space","resumo":"New satellite images have revealed that the supercomputer complex maintained by Elon Musk is generating pollutant emissions visible from space. The intensive operation of infrastructure for artificial intelligence models has demanded large volumes of energy and generated a strong local environmental impact. The case raises urgent debates regarding the sustainability and carbon footprint of accelerated AI advancement. Experts are calling for stricter regulations for the large data center sector.","link":"https://oglobo.globo.com/google/amp/economia/tecnologia/noticia/2026/12/13/data-center-de-elon-musk-produz-nuvem-de-poluicao-que-pode-ser-detectada-do-espaco.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"CNBC","pais":"United States","titulo":"Anthropic CEO says AI technology is unpredictable and requires leaders to be on alert","resumo":"Dario Amodei, leader of Anthropic, reinforced the need for extreme caution in the development of advanced artificial intelligence models. He highlighted that the behavior of systems acts unpredictably as their complexity rapidly increases. The statement pressures regulators and the industry to immediately adopt stricter safety protocols. The goal is to contain potential systemic risks and ensure ethical and controlled technological development.","link":"https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"In 2011, a photographer published an insect on Flickr: 8 months later, a specimen collected on-site allowed the confirmation of an unknown species","resumo":"An unusual scientific discovery began when a photograph of an insect was shared on the Flickr platform by an enthusiast. The image caught the attention of entomologists, who organized a field expedition to find and collect the animal. Detailed analysis confirmed a species entirely new to science, highlighting the role of digital collaboration in biology.","link":"https://www.science-et-vie.com/nature-et-environnement/animaux/en-2011-un-photographe-publiait-un-insecte-sur-flickr-8-mois-plus-tard-un-specimen-collecte-sur-place-a-permis-de-confirmer-une-espece-inconnue-269065.html","categoria":"SCIENCE","lang":"en"},{"fonte":"Europa Press","pais":"Spain","titulo":"Pamplona Planetarium promotes MiniCanSat to bring space science closer to youth","resumo":"An educational initiative at the Pamplona Planetarium is promoting the MiniCanSat project, focused on building soda can-sized microsatellites. The program allows students to learn practical concepts of engineering, programming, and space physics. The proposal seeks to stimulate scientific vocations among youth through hands-on, collaborative learning. As a result, the project reinforces the importance of democratizing technology education in schools.","link":"https://www.europapress.es/navarra/noticia-planetario-pamplona-impulsa-minicansat-acercar-ciencia-espacial-mas-jovenes-20261213170948.html","categoria":"SPACE SCIENCE","lang":"en"},{"fonte":"ふーぽ","pais":"Japan","titulo":"Labor reduction and efficiency with recent technology: Practical seminar on drones and cleaning robots in Fukui","resumo":"The city of Fukui will host an event focused on the application of drones and autonomous cleaning robots to solve operational bottlenecks and labor shortages. The practical seminar will demonstrate how process automation can elevate productivity and reduce costs across various industrial sectors. The initiative highlights the accelerated advancement of service robotics in everyday corporate and municipal life in Japan.","link":"https://fupo.jp/event/saisingijutu_fukui1223/","categoria":"ROBOTICS","lang":"en"},{"fonte":"广州日报新花城","pais":"China","titulo":"AI Empowers Science Education: Youth in the Greater Bay Area Aim to Be 'Future Players'","resumo":"Artificial intelligence-based initiatives are transforming science education for students in the Guangdong-Hong Kong-Macao Greater Bay Area. Advanced educational tools offer interactive and practical learning, preparing youth for the challenges of the technological job market. The program encourages the training of new talent in strategic areas of engineering and innovation from an early age. Consequently, the region is consolidating its position as a hub producing capable minds to drive the digital future.","link":"https://huacheng.gz-cmc.com/pages/2026/12/13/16db7c48d8e046129943320a9c7f4cfa.html","categoria":"EDUCATION","lang":"en"},{"fonte":"DD News","pais":"India","titulo":"Defense Minister Rajnath Singh and Chief Minister Adityanath inaugurate military drone technology center at IIT-Kanpur","resumo":"The Defense Minister and the Chief Minister formally inaugurated a facility focused on military drone technology at the prestigious IIT-Kanpur. The center aims to develop unmanned aerial vehicles and autonomous systems for the armed forces. The initiative reinforces the country's manufacturing autonomy and places academia at the forefront of cutting-edge defense and innovation.","link":"https://ddnews.gov.in/en/defence-minister-rajnath-singh-chief-minister-adityanath-inaugurate-military-drone-technology-facility-at-iit-kanpur/","categoria":"TECHNOLOGY AND DEFENSE","lang":"en"},{"fonte":"SIC Notícias","pais":"Portugal","titulo":"A2 Milk: what changes in digestion, what science says, and who should consume it","resumo":"Scientific studies analyze the benefits of A2 milk in the digestive process and its impact on consumer health. The A2 protein is pointed out as a lighter alternative for people experiencing discomfort when consuming conventional milk. Experts detail the biological evidence and for whom this dietary change truly makes sense.","link":"https://sicnoticias.pt/saude-e-bem-estar/alimentacao-e-nutricao/2026-12-13-leite-a2-o-que-muda-na-digestao-o-que-diz-a-ciencia-e-para-quem-faz-sentido-consumir-c4c73bcb","categoria":"HEALTH","lang":"en"},{"fonte":"Exame","pais":"Brazil","titulo":"5,000 °C technology promises to revolutionize global fertilizer production","resumo":"A new technological approach utilizing temperatures of up to 5,000 °C promises to transform the global fertilizer industry. The innovative method seeks to optimize the synthesis of essential compounds for agriculture, increasing the efficiency of the production process. This evolution can significantly reduce operational costs and the environmental impact of large-scale agricultural production. The breakthrough represents a promising alternative for global food security.","link":"https://exame.com/agro/a-tecnologia-de-5-000-c-que-promete-transformar-a-producao-mundial-de-fertilizantes/","categoria":"SCIENCE","lang":"en"},{"fonte":"Forbes","pais":"United States","titulo":"Can kimchi help remove microplastics from your body? What the science says","resumo":"Researchers investigate the properties of fermented foods like kimchi in neutralizing and eliminating microplastics from the body. Probiotic bacteria present in the traditional dish appear to bind to synthetic particles, facilitating their natural excretion. Although preliminary laboratory studies show promising results, scientists emphasize the need for human clinical trials. The discovery paves the way for new nutritional strategies to combat plastic contamination.","link":"https://www.forbes.com/sites/meggenharris/2026/12/13/can-kimchi-help-remove-microplastics-from-your-body-what-the-science-says/","categoria":"SCIENCE","lang":"en"},{"fonte":"Le Dauphiné Libéré","pais":"France","titulo":"'It is always rewarding to drive such a technological jewel': we climbed aboard an electric snow groomer","resumo":"Electric snow-grooming vehicles have begun transforming ski slope maintenance in the French mountains. With zero carbon emissions and silent operation, the new technology efficiently replaces older diesel models. Operators highlight the high driving comfort and the significant advancement for environmental sustainability.","link":"https://www.ledauphine.com/insolite/2026/12/13/c-est-toujours-rejouissant-de-conduire-un-tel-bijou-de-technologie-on-est-monte-a-bord-d-une-dameuse-electrique","categoria":"INNOVATION","lang":"en"},{"fonte":"Mundo Xiaomi","pais":"Spain","titulo":"Sweeping, rotating, and vibrating technology: It is the best toothbrush created by Xiaomi","resumo":"Xiaomi has introduced its latest oral hygiene device integrating three simultaneous movement systems for a deep clean. The appliance combines sweeping, rotation, and vibration in a high-efficiency motor to optimize daily care. The novelty reinforces the brand's presence in the personal health and wellness gadget market. Featuring smart capabilities, the product demonstrates the expansion of home technology beyond traditional electronics.","link":"https://www.mundoxiaomi.com/accesorios/tecnologia-barrido-rotacion-vibracion-no-no-camara-nada-eso-mejor-cepillo-dientes-que-ha-hecho-xiaomi","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"目黒区公式ウェブサイト","pais":"Japan","titulo":"Institute of Science Tokyo and Juntendo University online symposium highlights new emerging leaders","resumo":"Institute of Science Tokyo and Juntendo University will hold a joint symposium focused on leadership development in scientific and medical research. The event will bring together experts to discuss interdisciplinary collaboration, health innovation, and the future of academic research in the country. The meeting aims to boost the training of researchers capable of driving technological advancements of great social impact.","link":"https://www.city.meguro.tokyo.jp/kikakukeiei/event/sciencetokyo_20270126.html","categoria":"SCIENCE","lang":"en"},{"fonte":"联合早报","pais":"China","titulo":"Experts Warn of Debt Crisis Risk in Wealthy Economies by 2027","resumo":"Economists and international analysts warn of the growing risk of a severe fiscal crisis in the most developed economies by the year 2027. The steady increase in public debt, coupled with high global interest rates, persistently pressures these nations' finances. The scenario demands structural reforms and expenditure containment to avoid severe ramifications in global financial systems. The warning highlights the urgency of more rigorous fiscal policies in the face of low economic growth.","link":"https://www.zaobao.com.sg/news/world/story20261213-10148010","categoria":"FINANCE","lang":"en"},{"fonte":"NDTV","pais":"India","titulo":"Defense Minister to inaugurate India's first military drone technology hub at IIT Kanpur","resumo":"The creation of the first hub focused on military drone technology at IIT Kanpur marks a historic moment for the Indian aerospace and defense industry. The hub will support startups, researchers, and the military in creating advanced surveillance and tactical intelligence solutions. With this structure, India intends to accelerate the modernization of its forces with proprietary and sustainable technology.","link":"https://www.ndtv.com/education/defence-minister-to-inaugurate-indias-first-military-drone-technology-hub-at-iit-kanpur-12457177","categoria":"DEFENSE","lang":"en"},{"fonte":"Canal Rural","pais":"Brazil","titulo":"Embrapa develops technology to meet European Union environmental requirements","resumo":"Embrapa has created a technological solution to assist Brazilian producers in complying with the new European anti-deforestation legislation. The tool integrates geospatial data and traceability to prove the sustainable origin of the country's agricultural commodities. With this innovation, national agribusiness guarantees the maintenance of exports to the European market without interruptions. The project reinforces Brazil's leadership in applied agricultural sustainability.","link":"https://www.canalrural.com.br/agricultura/embrapa-desenvolve-tecnologia-para-atender-exigencias-da-lei-antidesmatamento-da-uniao-europeia/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Yahoo Finance","pais":"United States","titulo":"Microchip Technology accelerates the adoption of post-quantum cryptography","resumo":"Microchip Technology has announced solutions aimed at protecting critical infrastructures against cyberattacks based on quantum computing. The initiative anticipates new security standards developed to resist the computational power of future quantum machines. Preventive migration is seen as essential to safeguard confidential data of companies and governments globally. With this, the company positions itself at the forefront of the transition to next-generation encryption systems.","link":"https://finance.yahoo.com/markets/stocks/articles/microchip-technology-mchp-accelerates-post-151028906.html","categoria":"SECURITY","lang":"en"},{"fonte":"Zone Militaire","pais":"France","titulo":"The Directorate General for Armament develops a 'promising' technology for interception drones","resumo":"France's Directorate General for Armament has revealed the development of a new technology aimed at rapid interception drones. The system aims to strengthen air defense by neutralizing unidentified threats with greater precision and speed. This advancement consolidates the modernization of the French armed forces in the face of new global security demands.","link":"https://www.opex360.com/2026/12/13/la-direction-generale-de-larmement-developpe-une-technologie-prometteuse-pour-les-drones-dinterception/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"LaSexta","pais":"Spain","titulo":"Why the new Amflow E-Bike is not just another electric bicycle and boasts unique technology?","resumo":"The new Amflow electric bicycle is catching the market's attention by incorporating an exclusive high-performance propulsion system. The model integrates a high-density battery and a compact motor without compromising lightness or frame geometry. This engineering approach offers smoother and more efficient pedal assistance for different terrains. The launch sets new standards for the urban and sporting sustainable mobility sector.","link":"https://amp.lasexta.com/tecnologia-tecnoxplora/gadgets/que-nueva-amflou-bici-electrica-mas-presume-tecnologia-unica_202612136b1ec110086add055fea91f8.html","categoria":"INNOVATION","lang":"en"},{"fonte":"テレ朝NEWS","pais":"Japan","titulo":"Winner of the top award at the national high school scientific research contest decided","resumo":"The national science and technology contest for high school students awarded the most innovative independent research projects of the year in Japan. The competition aims to encourage critical thinking, scientific experimentation, and youth interest in STEM careers. The winning projects highlighted creative solutions to real-world environmental and technological challenges.","link":"https://news.tv-asahi.co.jp/news_society/articles/000554954.html","categoria":"SCIENCE","lang":"en"},{"fonte":"上观新闻","pais":"China","titulo":"From Simulation to World Models: How Digital Technology Enters the Physical Arena","resumo":"The partner event of the China International Technology Fair explored how AI simulations and world models are being integrated into real-world scenarios. The practical application of these digital tools makes it possible to optimize industrial, urban, and operational processes with high precision. The transition from digital theory to physical execution signals a definitive breakthrough in the digitalization of industry and services. The meeting gathered industry leaders to discuss the next stages of convergence between the physical and virtual worlds.","link":"https://www.jfdaily.com/news/detail?id=1229904","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"CNN Brasil","pais":"Brazil","titulo":"Anthropic leader warns against executives ignoring AI risks","resumo":"The chief executive of Anthropic has strongly criticized industry leaders who minimize the dangers associated with the uncontrolled advancement of artificial intelligence. He emphasized the need to implement strict ethical and regulatory safeguards before models become excessively autonomous. The statement heated up global debates on governance and Big Tech responsibility in AI development. The warning reinforces pressure on governments for stricter guidelines.","link":"https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/chefe-da-anthropic-critica-executivos-que-ignoram-perigos-da-ia/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Popular Science","pais":"United States","titulo":"People prefer poorly wrapped gifts, scientific study suggests","resumo":"Behavioral psychology studies have revealed that the appearance of a gift wrap directly affects the recipient's expectations. Perfectly wrapped packages raise expectations too high, which can lead to disappointment with the actual content. On the other hand, imperfect wrapping sets lower expectations, increasing ultimate contentment with the surprise. The research helps to better understand emotional processing and the perception of value in social relationships.","link":"https://www.popsci.com/science/does-bad-gift-wrap-matter/","categoria":"SCIENCE","lang":"en"},{"fonte":"Car and Driver","pais":"Spain","titulo":"Lepas's ace up the sleeve in Spain: an ingenious zero-emissions technology unused by Toyota or Kia","resumo":"The Lepas brand brings to the Spanish market a zero-emission mechanical solution that differentiates itself from the conventional systems of global competitors. The proposal promises greater energy efficiency and reduced operating costs for clean mobility. This strategy aims to position the manufacturer as an innovative alternative in the competitive eco-friendly vehicle market. The advancement drives the automotive energy transition with new sustainability options.","link":"https://www.caranddriver.com/es/coches/planeta-motor/a74664038/as-en-la-manga-lepas-espana-tecnologia-cero-que-no-usa-toyota-kia-ni-hyundai/","categoria":"INNOVATION","lang":"en"},{"fonte":"BigGo ファイナンス","pais":"Japan","titulo":"Bitcoin protection cryptography: Researchers warn that AI threat is more unpredictable than quantum computing","resumo":"Cybersecurity researchers have warned that the advancement of artificial intelligence may pose a more imminent and unpredictable risk to Bitcoin cryptography than quantum computing. Advanced AI models can discover vulnerabilities in protection algorithms much faster than predicted by traditional metrics. This warning reinforces the urgent need to update blockchain network security protocols.","link":"https://finance.biggo.jp/news/7015c47c-e9f0-40d9-8b56-5894bbe89f08","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"中国科技网","pais":"China","titulo":"Yangtze River Basin Cities Technology Managers Competition Concludes Edition in Wuhan","resumo":"The competition aimed at innovation and technology transfer managers in the Yangtze River region concluded its most recent edition in the city of Wuhan. The event brought together professionals focused on bridging the gap between academic research and the practical demands of the Chinese industrial market. Strengthening this network of managers seeks to accelerate the commercialization of patents and boost regional competitiveness. The initiative reinforces the strategic importance of the innovation ecosystem in promoting local technological development.","link":"https://www.stdaily.com/web/gdxw/2026-12/13/content_629114.html","categoria":"INNOVATION","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
