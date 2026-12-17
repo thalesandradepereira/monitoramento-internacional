@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-F+pKeoEDuNHAt93vXwoekj1n'; script-src 'nonce-F+pKeoEDuNHAt93vXwoekj1n'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="F+pKeoEDuNHAt93vXwoekj1n">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">17/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="F+pKeoEDuNHAt93vXwoekj1n">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Diálogo Américas","pais":"Brasil","titulo":"Tecnologia chinesa expande papel na busca do Brasil por soberania em inteligência artificial","resumo":"A parceria entre instituições brasileiras e empresas de tecnologia chinesas tem se fortalecido para desenvolver infraestrutura avançada de inteligência artificial. Essa cooperação busca reduzir a dependência de fornecedores ocidentais e capacitar a indústria local. O movimento impulsiona a soberania digital do país ao incentivar a transferência de conhecimento técnico. Além disso, a iniciativa promete acelerar novos projetos de pesquisa e inovação tecnológica no território nacional.","link":"https://dialogo-americas.com/articles/chinese-technology-expands-its-role-in-brazils-push-for-ai-sovereignty/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"The Quantum Insider","pais":"Estados Unidos","titulo":"Google seleciona sete projetos de pesquisa para explorar o papel da tecnologia quântica na biologia e medicina","resumo":"O Google anunciou a seleção de sete projetos pioneiros dedicados a investigar como o processamento quântico pode revolucionar as ciências da vida. A iniciativa busca aplicar algoritmos avançados para acelerar a descoberta de medicamentos e a compreensão de estruturas biológicas complexas. Especialistas acreditam que a integração entre física quântica e biologia abrirá novas fronteiras para tratamentos médicos personalizados nos próximos anos.","link":"https://thequantuminsider.com/2026/12/17/google-selects-seven-research-projects-to-explore-quantum-technologys-role-in-biology-and-medicine/","categoria":"TECNOLOGIA QUÂNTICA","lang":"pt"},{"fonte":"Live Science","pais":"França","titulo":"Centenas de ossos de ursos extintos da Idade do Gelo são descobertos em caverna no alto dos Alpes","resumo":"Pesquisadores encontraram centenas de ossos pertencentes a ursos extintos da Idade do Gelo em uma caverna nos Alpes. A descoberta fornece dados valiosos sobre a fauna pré-histórica e as condições climáticas antigas da região europeia. Especialistas acreditam que o achado ajudará a compreender melhor os padrões de extinção de grandes mamíferos. Esse achado paleontológico impressionante lança nova luz sobre a biodiversidade do passado remoto.","link":"https://www.livescience.com/animals/ancient-cave-bear-graveyard-uncovered-in-the-alps-could-reveal-lost-ice-age-ecosystem","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Crown Estate","pais":"Inglaterra","titulo":"The Crown Estate adquire terreno para construir a Culham Science Village com potencial para 3.500 moradias","resumo":"A The Crown Estate adquiriu terras destinadas à construção da Culham Science Village, um projeto que une inovação científica e urbanismo. A iniciativa visa criar um polo tecnológico integrado a áreas residenciais de alta qualidade. O plano prevê a construção de até 3.500 casas, fortalecendo a infraestrutura de pesquisa do Reino Unido. Essa expansão busca atrair talentos e investimentos de ponta para o ecossistema científico da região.","link":"https://www.thecrownestate.co.uk/news/culham-science-village","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"www.energynews.es","pais":"Espanha","titulo":"Reciclagem de baterias de carros elétricos: tecnologia da Eurecat recupera mais de 90% de sua energia","resumo":"O centro tecnológico Eurecat desenvolveu um processo inovador focado no reaproveitamento de componentes energéticos de veículos elétricos. A nova tecnologia permite recuperar mais de 90% da energia residual contida nas baterias em fim de vida útil. Esse avanço promove a economia circular no setor automotivo e reduz significativamente o impacto ambiental dos resíduos industriais.","link":"https://www.energynews.es/eurecat-reciclaje-baterias-coches-electricos/","categoria":"ENERGIA SUSTENTÁVEL","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"Multa recorde: UE exige reformulação do TikTok e aplica penalidade de 1,9 bilhão de euros","resumo":"A Comissão Europeia impôs uma multa histórica de 1,9 bilhão de euros ao TikTok devido a violações graves de privacidade e proteção de dados de menores. A decisão exige que a plataforma realize mudanças estruturais profundas no seu funcionamento no continente europeu. O impacto regulatório reforça a fiscalização da União Europeia sobre gigantes digitais e impõe limites rígidos às suas operações no bloco.","link":"https://www.sueddeutsche.de/politik/rekordstrafe-eu-verlangt-umbau-von-tiktok-1-9-milliarden-euro-strafe-dpa.urn-newsml-dpa-com-20090101-261217-930-163164","categoria":"REGULAMENTAÇÃO","lang":"pt"},{"fonte":"日経BP","pais":"Japão","titulo":"UE publica projeto de lei de economia circular para reforçar a segurança econômica e reduzir a dependência externa de recursos","resumo":"A União Europeia apresentou oficialmente sua proposta de lei para impulsionar a economia circular, visando fortalecer a segurança econômica do bloco. A iniciativa busca reduzir drasticamente a dependência de matérias-primas e recursos provenientes de fora do continente europeu. O plano prevê novas diretrizes de reciclagem e sustentabilidade industrial para garantir a autonomia estratégica em setores tecnológicos críticos.","link":"https://project.nikkeibp.co.jp/ESG/forecast/atcl/trend/121600097/","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"福州大学","pais":"China","titulo":"Universidade de Fuzhou Obtém Grandes Conquistas nos Prêmios de Ciência e Tecnologia de Fujian 2025","resumo":"A Universidade de Fuzhou alcançou expressivo reconhecimento na edição de 2025 dos Prêmios de Ciência e Tecnologia da Província de Fujian. As pesquisas contempladas abrangem avanços significativos em áreas de ponta da engenharia e inovação tecnológica. O resultado reflete a forte capacidade de investigação científica e o engajamento da instituição no desenvolvimento regional. Essas conquistas fortalecem a posição da universidade como um centro líder em produção do conhecimento na China.","link":"https://news.fzu.edu.cn/info/1011/127420.htm","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"hrtoday.in","pais":"Índia","titulo":"Nikhil Sharma assume a liderança da Tecnologia da Informação na JCB Índia","resumo":"A JCB Índia anunciou a contratação de Nikhil Sharma como o novo chefe do departamento de Tecnologia da Informação da empresa. Sharma traz vasta experiência no setor corporativo para liderar a transformação digital da companhia no país. Sua chegada promete otimizar os processos internos e impulsionar a inovação tecnológica no setor industrial pesados. A nomeação fortalece a estratégia de expansão tecnológica da empresa no mercado indiano.","link":"https://hrtoday.in/nikhil-sharma-jcb-india-head-of-information-technology/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"TSF","pais":"Portugal","titulo":"Jovens usam IA para desabafar: \"Tecnologia está tendo uma função que deveria ser das pessoas, principalmente os pais\"","resumo":"Cada vez mais jovens estão recorrendo a ferramentas de inteligência artificial como confidentes emocionais para expressar sentimentos e frustrações. Especialistas alertam que a tecnologia está assumindo um papel afetivo que originalmente pertenceria às interações humanas e aos pais. Essa tendência levanta preocupações sobre a substituição de laços familiares por algoritmos e os impactos no desenvolvimento interpessoal.","link":"https://www.tsf.pt/sociedade/artigo/jovens-usam-ia-para-desabafar-tecnologia-esta-a-ter-uma-funcao-que-devia-ser-das-pessoas-nomeadamente-os-pais/18159884","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"G1","pais":"Brasil","titulo":"Facebook e Instagram lançam funções para limitar tempo de uso de adolescentes após acordo judicial","resumo":"A Meta introduziu novos recursos de controle de tempo e supervisão parental nas redes sociais Facebook e Instagram. A medida surge após pressões regulatórias e acordos judiciais focados na saúde mental dos jovens. As ferramentas buscam reduzir a exposição prolongada e promover comportamentos digitais mais saudáveis. A alteração estabelece um novo padrão global para a responsabilidade das plataformas de mídia social.","link":"https://g1.globo.com/tecnologia/noticia/2026/12/17/facebook-e-instagram-lancam-funcoes-para-limitar-tempo-de-uso-de-adolescentes-nos-eua.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"News-Medical","pais":"Estados Unidos","titulo":"Nova tecnologia acústica detecta câncer e outras doenças graves","resumo":"Pesquisadores desenvolveram um método inovador baseado em ondas acústicas capaz de identificar sinais precoces de câncer e enfermidades graves no organismo. A técnica não invasiva analisa variações microscópicas na densidade celular com alta precisão, oferecendo um diagnóstico rápido e acessível. A expectativa é que essa ferramenta transforme a medicina preventiva e aumente significativamente as taxas de sucesso nos tratamentos clínicos.","link":"https://www.news-medical.net/news/20261217/New-acoustic-technology-detects-cancer-and-other-serious-diseases.aspx","categoria":"MEDICINA E TECNOLOGIA","lang":"pt"},{"fonte":"tv5monde","pais":"França","titulo":"Bolsa de Paris fecha no verde impulsionada pelo otimismo renovado dos investidores","resumo":"O mercado financeiro em Paris registrou alta com o retorno da confiança e otimismo entre os investidores locais. As ações impulsionaram os principais índices econômicos da França após projeções de estabilidade no cenário europeu. Analistas apontam que a reação positiva reflete novos fluxos de capital e expectativas favoráveis de ganhos. A movimentação traz alívio temporário às discussões sobre o crescimento do mercado financeiro da região.","link":"https://information.tv5monde.com/economie/la-bourse-de-paris-dans-le-vert-profite-du-regain-doptimisme-2849305","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Science|Business","pais":"Inglaterra","titulo":"Equilibrando a IA com as metas de baixo carbono da Europa","resumo":"O avanço vertiginoso da inteligência artificial impõe desafios inéditos para o consumo de energia e a sustentabilidade ambiental na Europa. Especialistas analisam como alinhar o processamento massivo de dados com os rigorosos objetivos de emissão zero do continente. Soluções envolvem a busca por centros de dados eficientes e o uso de fontes renováveis. O equilíbrio entre inovação tecnológica e responsabilidade ecológica torna-se uma pauta prioritária na região.","link":"https://sciencebusiness.net/news/squaring-ai-europes-low-carbon-goals","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Gananzia","pais":"Espanha","titulo":"Faes Farma testa tecnologia quântica com startup basca para detectar impurezas na água de medicamentos","resumo":"A farmacêutica Faes Farma iniciou testes utilizando sensores baseados em física quântica desenvolvidos por uma startup do País Basco. A iniciativa busca identificar partículas e impurezas microscópicas na água empregada na produção industrial de medicamentos. Essa aplicação pioneira visa elevar os padrões de segurança e controle de qualidade no setor de saúde.","link":"https://gananzia.com/faes-farma-ensaya-la-tecnologia-cuantica-con-una-startup-vasca-para-detectar-impurezas-en-el-agua-con-la-que-fabrica-medicamentos/","categoria":"TECNOLOGIA QUÂNTICA","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"TikTok: Comissão da UE aplica multa recorde de 1,91 bilhão de euros","resumo":"A União Europeia aplicou uma penalidade sem precedentes de 1,91 bilhão de euros ao TikTok por descumprimento das normas globais de segurança digital. A sanção bilionária reflete o aumento das pressões políticas e econômicas contra grandes plataformas no mercado europeu. A medida pode forçar outras redes sociais a adaptarem seus algoritmos e práticas de tratamento de dados sob risco de severas punições.","link":"https://www.sueddeutsche.de/wirtschaft/tiktok-eu-kommission-digital-services-act-suchtgefahr-bussgeld-li.3597720","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"NCC長崎文化放送","pais":"Japão","titulo":"'Nagasaki Marine Farm' realiza primeira venda de peixes cultivados com inteligência artificial e tecnologia de ponta","resumo":"A fazenda marinha Nagasaki Marine Farm deu início à comercialização de peixes das espécies xaréu-enxada e pargo-vermelho criados com auxílio de IA. O sistema utiliza sensores e algoritmos de inteligência artificial para otimizar a alimentação e monitorar a saúde dos animais na aquicultura. Esta inovação tecnológica promete transformar a indústria pesqueira japonesa ao aumentar a eficiência produtiva e garantir a sustentabilidade dos recursos marinhos.","link":"https://www.ncctv.co.jp/news/article/17141365","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"中国新闻网","pais":"China","titulo":"Oficial: China Planeja Concluir Sistema Industrial Moderno para Aplicações de Tecnologia Nuclear até 2035","resumo":"Autoridades chinesas anunciaram a meta de consolidar um sistema industrial de alta tecnologia para aplicações nucleares até 2035. A iniciativa busca expandir o uso da energia e tecnologia nuclear em áreas como medicina, agricultura e indústria avançada. O plano visa fortalecer a autonomia tecnológica do país e promover um crescimento econômico sustentável de alto valor agregado. Espera-se um grande impulso em investimentos públicos e privados nos próximos anos para alcançar esse objetivo estratégico.","link":"https://www.chinanews.com.cn/cj/2026/12-17/10750553.shtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"BioSpectrum India","pais":"Índia","titulo":"Healthium Medtech obtém patente nos EUA para implante ortopédico 'T-Button®'","resumo":"A empresa de tecnologia médica Healthium Medtech garantiu uma patente nos Estados Unidos para o seu implante ortopédico T-Button®, voltado para medicina esportiva. O dispositivo foi projetado para oferecer maior precisão em cirurgias de reconstrução ligamentar e acelerar a recuperação. Essa conquista internacional destaca a crescente relevância da indústria de inovação médica indiana no cenário global. O avanço representa um grande marco regulatório e comercial para a empresa no mercado norte-americano.","link":"https://www.biospectrumindia.com/news/91/29038/healthium-medtech-secures-us-patent-for-orthopaedic-sports-medicine-implant-t-button.html","categoria":"BIOTECNOLOGIA","lang":"pt"},{"fonte":"Imagens de Marca","pais":"Portugal","titulo":"Em plena era da IA, Kodak recupera tecnologia capaz de preservar documentos por 500 anos","resumo":"Diante do avanço acelerado da inteligência artificial e da volatilidade dos dados digitais, a Kodak aposta no resgate de mídias analógicas duráveis. A tecnologia recuperada garante o armazenamento seguro de documentos críticos por meio século sem degradação. Essa iniciativa traz uma alternativa valiosa para a preservação histórica e institucional contra falhas cibernéticas.","link":"https://www.imagensdemarca.pt/artigo/em-plena-era-da-ia-kodak-recupera-tecnologia-capaz-de-preservar-documentos-durante-500-anos/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Proifes","pais":"Brasil","titulo":"MCTI lança plano com 23 ações para ampliar a diversidade e a inclusão na ciência brasileira","resumo":"O Ministério da Ciência, Tecnologia e Inovação oficializou um plano estratégico voltado ao fortalecimento da diversidade na comunidade científica. A iniciativa reúne 23 diretrizes para incentivar a participação de grupos historicamente sub-representados em projetos acadêmicos. O objetivo principal é democratizar o acesso a bolsas de estudo e recursos de financiamento para pesquisa. Espera-se que a medida promova maior equidade e impulsione a produção de conhecimento no país.","link":"https://www.proifes.org.br/noticias/mcti-lanca-plano-com-23-acoes-para-ampliar-a-diversidade-e-a-inclusao-na-ciencia-brasileira","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Space","pais":"Estados Unidos","titulo":"Uma nova era na ciência de Marte? Empresa lançará o primeiro orbitador totalmente comercial do planeta vermelho em 2028","resumo":"Uma empresa privada anunciou planos para lançar a primeira missão orbital 100% comercial com destino a Marte até o ano de 2028. O projeto pretende fornecer dados científicos essenciais e serviços de comunicação para futuras missões robóticas e tripuladas ao planeta. O movimento marca um marco importante na privatização da exploração espacial profunda, reduzindo custos para agências governamentais e abrindo novos mercados.","link":"https://www.space.com/astronomy/mars/a-new-era-of-mars-science-company-to-launch-1st-fully-commercial-red-planet-orbiter-in-2028","categoria":"EXPLORAÇÃO ESPACIAL","lang":"pt"},{"fonte":"Purebreak","pais":"França","titulo":"Assistimos a Ray Gunn, o novo filme evento de ficção científica da Netflix","resumo":"A Netflix lançou recentemente Ray Gunn, sua mais nova aposta cinematográfica no gênero de ficção científica. A produção vem gerando intensas discussões entre críticos e fãs de cultura pop devido ao seu apelo visual e narrativa. O lançamento reflete a estratégia do streaming em investir fortemente em superproduções de ficção tecnológica. A obra promete ser um dos grandes destaques do catálogo de entretenimento neste período.","link":"https://www.purebreak.com/news/on-a-vu-ray-gunn-le-nouveau-film-de-science-fiction-evenement-de-netflix-et-tres-honnetement/267027","categoria":"ENTRETENIMENTO","lang":"pt"},{"fonte":"HTN Health Tech News","pais":"Inglaterra","titulo":"Accurx adquire a Tortus para dominar tecnologia de escriba de IA ponta a ponta","resumo":"A healthtech Accurx anunciou a aquisição da startup Tortus com o objetivo de consolidar sua plataforma de inteligência artificial na área da saúde. A integração permitirá automatizar o registro de consultas e documentações médicas diretamente nos sistemas clínicos. Essa tecnologia visa reduzir a carga administrativa dos profissionais de saúde, permitindo maior foco no atendimento direto ao paciente. A transação reforça a tendência de automação inteligente na medicina do Reino Unido.","link":"https://htn.co.uk/2026/12/17/accurx-acquires-tortus-in-move-to-own-end-to-end-ai-scribe-technology/","categoria":"SAÚDE E IA","lang":"pt"},{"fonte":"Elplural.com","pais":"Espanha","titulo":"Philip Morris testa nas Canárias tecnologia pioneira para impedir o acesso de menores ao tabaco","resumo":"A Philip Morris escolheu as Ilhas Canárias para realizar os testes de um sistema avançado de verificação de idade. O objetivo é bloquear o acesso e a aquisição de produtos com nicotina por indivíduos menores de idade em pontos de venda. Caso seja bem-sucedida, a tecnologia poderá ser expandida globalmente como um novo padrão de controle regulatório.","link":"https://www.elplural.com/economia/empresas/philip-morris-prueba-canarias-tecnologia-pionera-impedir-acceso-menores-tabaco-nicotina_807502102","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Notícias ao Minuto","pais":"Alemanha","titulo":"Volkswagen deverá trazer tecnologia chinesa da Xpeng para a Europa","resumo":"A fabricante alemã Volkswagen planeja integrar arquitetura e sistemas tecnológicos desenvolvidos em parceria com a chinesa Xpeng em seus veículos europeus. A iniciativa busca acelerar a transição da montadora para a mobilidade elétrica e melhorar sua competitividade no mercado global. Essa integração destaca a crescente influência das tecnologias de software automotivo da China na indústria ocidental.","link":"https://www.noticiasaominuto.com/auto/3101078/volkswagen-devera-trazer-tecnologia-chinesa-da-xpeng-para-a-europa","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"日本経済新聞","pais":"Japão","titulo":"Exposição tecnológica no Centro Espacial Kakuda da JAXA atrai empresas interessadas no setor espacial","resumo":"O Centro Espacial Kakuda da Agência Japonesa de Exploração Aeroespacial (JAXA), localizado na província de Miyagi, sediou uma grande feira de tecnologia. O evento visa incentivar a entrada de novas empresas e startups privadas no ecossistema da indústria espacial do país. Diversas tecnologias avançadas e soluções de engenharia foram apresentadas para impulsionar futuras missões espaciais e parcerias comerciais.","link":"https://www.nikkei.com/article/DGXZQOCC177H70X11C26A2000000/","categoria":"TECNOLOGIA ESPACIAL","lang":"pt"},{"fonte":"新京报","pais":"China","titulo":"Divulgada a Lista de Vencedores do Prêmio de Ciência e Tecnologia para Prevenção de Defeitos Congênitos","resumo":"A Fundação de Intervenção e Socorro a Defeitos Congênitos da China anunciou os vencedores de seu prêmio anual de ciência e tecnologia. A premiação destaca pesquisas pioneiras voltadas para o diagnóstico precoce e tratamento de problemas genéticos e de desenvolvimento. Os projetos premiados demonstraram impacto direto na redução da mortalidade infantil e no avanço da medicina preventiva. O reconhecimento incentiva novas inovações científicas voltadas à saúde pública e bem-estar familiar.","link":"https://www.bjnews.com.cn/detail/1797506069168199.html","categoria":"SAÚDE E CIÊNCIA","lang":"pt"},{"fonte":"EventFAQs","pais":"Índia","titulo":"Eventstrat lança ESTA-Orbit, plataforma movida por IA para tecnologia de eventos","resumo":"A Eventstrat anunciou o lançamento oficial do ESTA-Orbit, uma plataforma focada em revolucionar o setor de eventos por meio da inteligência artificial. A ferramenta oferece análise de dados avançada e automação para melhorar o engajamento do público e otimizar operações. O lançamento reflete a tendência crescente de aplicar IA para modernizar a organização de grandes convenções corporativas. Com isso, a empresa busca consolidar sua liderança na digitalização do setor de entretenimento e negócios.","link":"https://in.eventfaqs.com/2026/12/17/eventstrat-launches-esta-orbit-an-ai-powered-platform-for-event-technology/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"SAPO","pais":"Portugal","titulo":"Nature destaca dez pessoas que marcaram a ciência em 2026","resumo":"A prestigiada revista científica Nature divulgou sua lista anual reconhecendo dez personalidades fundamentais para os avanços científicos globais. O levantamento abrange pesquisadores e líderes que impulsionaram descobertas transformadoras no último ano. O reconhecimento evidencia o impacto dessas contribuições para a inovação global e a resolução de grandes desafios da humanidade.","link":"https://sapo.pt/artigo/nature-destaca-dez-pessoas-que-marcaram-a-ciencia-em-2026-6b23a2684ded98ad67d4a540","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Governo Federal","pais":"Brasil","titulo":"Mulheres vencem as três categorias do Prêmio Jovem Cientista com pesquisas em inteligência artificial","resumo":"Pesquisadoras conquistaram o topo de todas as categorias na edição do Prêmio Jovem Cientista com projetos focados em IA. Os trabalhos premiados aplicam algoritmos avançados para resolver desafios em áreas como saúde, agricultura e sustentabilidade. A conquista destaca a relevância crescente da presença feminina na linha de frente do desenvolvimento tecnológico. O resultado reforça o impacto positivo da inteligência artificial para o avanço da ciência nacional.","link":"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/mulheres-vencem-as-tres-categorias-do-premio-jovem-cientista-2026-com-pesquisas-em-inteligencia-artificial","categoria":"PREMIAÇÃO","lang":"pt"},{"fonte":"Technology Networks","pais":"Estados Unidos","titulo":"Cientistas constroem atlas dos gânglios basais em passo rumo ao atlas celular do cérebro humano","resumo":"Uma equipe internacional de cientistas concluiu o mapeamento detalhado dos gânglios basais, uma região cerebral crítica envolvida no controle motor e nas emoções. O avanço faz parte de um grande esforço global focado em catalogar cada tipo celular do cérebro humano em alta resolução. Essa nova base de dados ajudará pesquisadores a compreender as causas de doenças neurodegenerativas como o Parkinson e a Huntington.","link":"https://www.technologynetworks.com/tn/news/scientists-build-basal-ganglia-atlas-in-step-towards-a-human-brain-cell-atlas-419128","categoria":"NEUROCIÊNCIA","lang":"pt"},{"fonte":"Challenges","pais":"França","titulo":"«Líderes não escolhem entre o humano e a tecnologia»: executivos querem acelerar a IA até 2027","resumo":"Uma nova pesquisa revela que grandes executivos planejam intensificar massivamente o uso da inteligência artificial até 2027. Os líderes corporativos enfatizam que a adoção tecnológica não elimina o papel fundamental do trabalho humano nas empresas. A meta é integrar ferramentas inteligentes para otimizar processos e aumentar a produtividade sem perder o foco nas pessoas. A tendência sinaliza uma transformação profunda no modelo de gestão das corporações globais.","link":"https://www.challenges.fr/economie/les-dirigeants-ne-choisissent-pas-entre-lhumain-et-la-technologie-les-patrons-veulent-accelerer-sur-lia-en-2027_647606","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"UKAuthority","pais":"Inglaterra","titulo":"Alunos de Manchester apresentam ideias de cidades inteligentes a especialistas em tecnologia","resumo":"Estudantes de escolas em Manchester tiveram a oportunidade de apresentar projetos focados em cidades inteligentes para especialistas do setor de tecnologia. As propostas abrangeram soluções inovadoras para mobilidade urbana, eficiência energética e gestão sustentável de resíduos. A iniciativa visa incentivar o interesse de jovens talentos pelas carreiras em ciência e engenharia. O evento destacou a importância de envolver as novas gerações no planejamento do futuro urbano.","link":"https://www.ukauthority.com/articles/manchester-school-pupils-pitch-smart-city-ideas-to-technology-experts","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Universidad Pontificia Comillas","pais":"Espanha","titulo":"Criatividade, tecnologia e patrimônio: uma nova forma de aprender","resumo":"Projetos educacionais na Espanha estão integrando ferramentas tecnológicas de ponta com o ensino do patrimônio cultural. A abordagem utiliza realidade aumentada e ambientes digitais interativos para enriquecer a experiência pedagógica dos estudantes. A iniciativa busca transformar a dinâmica tradicional das salas de aula e engajar as novas gerações na preservação histórica.","link":"https://www.comillas.edu/noticias/creatividad-tecnologia-y-patrimonio-una-nueva-forma-de-aprender/","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"共同网","pais":"Japão","titulo":"Japão e Taiwan assinam acordo econômico para cooperação estratégica em semicondutores e inteligência artificial","resumo":"Representantes do Japão e de Taiwan assinaram um novo acordo de cooperação econômica focado na cadeia de suprimentos de alta tecnologia. A parceria prioriza o desenvolvimento conjunto, a pesquisa e a inovação no setor de semicondutores e na área de inteligência artificial. O movimento visa fortalecer a resiliência tecnológica regional e garantir a liderança global das partes no mercado de microchips.","link":"https://china.kyodonews.net/articles/-/19781","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"WSJ","pais":"China","titulo":"Economia da China Perde Força e Mantém Exportações como Único Ponto Positivo","resumo":"Os indicadores econômicos mais recentes apontam para a desaceleração da demanda interna e do setor imobiliário na China. Diante desse cenário, o crescimento das exportações tem sido o principal motor para sustentar a economia do país. Analistas alertam que a dependência excessiva do mercado externo pode trazer riscos em meio a tensões geopolíticas globais. O governo enfrenta pressões crescentes para implementar novas medidas de estímulo e reativar o consumo doméstico.","link":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVGN4QjV3dDdiUUlyYUhmMG5ZNlJkWDZlRlVyY243eXNsV1ZERzZBRUxJbDJiNk5ucjItejFscU92anVqcXAzQXZWOUxtX1hENkNzNWE0QVEyRm0xbU94Mjlfekp2N2xRRXBremFJQkRjQnZHYlg4dnFYMGw3cFVudkstYXZUNTRpYzh6aUpoS255Qy0zZ3kxZFhjVlJRelpRYndUNUdKR3k?oc=5","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Saur Energy","pais":"Índia","titulo":"Acordo de Livre Comércio entre Índia e UE pode movimentar US$ 3,5 bilhões em tecnologia limpa","resumo":"Um novo relatório aponta que o Acordo de Livre Comércio entre a Índia e a União Europeia pode destravar até 3,5 bilhões de dólares anuais em tecnologia limpa. A parceria visa acelerar a transição energética facilitando a troca de soluções sustentáveis e novos equipamentos renováveis. Essa cooperação bilateral fortalece a posição da Índia como um ator estratégico no desenvolvimento da economia verde. Além disso, impulsionará investimentos privados em infraestrutura sustentável nos próximos anos.","link":"https://www.saurenergy.com/solar-energy-news/india-eu-fta-can-unlock-35-bn-in-additional-annual-clean-technology-trade-report-12917343","categoria":"ENERGIA VERDE","lang":"pt"},{"fonte":"RTP Madeira","pais":"Portugal","titulo":"Tecnologia para prevenção do câncer infantil une ARDITI e LPCC","resumo":"Uma nova parceria entre a ARDITI e a Liga Portuguesa Contra o Cancro visa desenvolver soluções tecnológicas aplicadas à prevenção do câncer em crianças. O projeto busca otimizar diagnósticos precoces e aprimorar ferramentas digitais de monitoramento de saúde infantil. A iniciativa promete gerar impactos significativos na taxa de sobrevivência e na qualidade de vida dos pacientes.","link":"https://madeira.rtp.pt/sociedade/tecnologia-para-prevencao-do-cancro-infantil-junta-arditi-e-lpcc-video/","categoria":"SAÚDE","lang":"pt"},{"fonte":"Senado Federal","pais":"Brasil","titulo":"Proposta com regras para uso de drones avança na Comissão de Ciência e Tecnologia","resumo":"A Comissão de Ciência e Tecnologia deu um importante passo ao aprovar o projeto que regulamenta a operação de drones no país. A proposta define parâmetros claros de segurança, privacidade e limites de navegação para uso comercial e recreativo. A regulamentação visa trazer maior segurança jurídica e incentivar o crescimento de startups do setor aéreo. Com o avanço do texto, o Brasil se aproxima de um ecossistema mais estruturado para novas tecnologias de mobilidade.","link":"https://www12.senado.leg.br/radio/1/noticia/2026/12/16/proposta-com-regras-para-uso-de-drones-avanca-na-comissao-de-ciencia-e-tecnologia","categoria":"REGULAMENTAÇÃO","lang":"pt"},{"fonte":"Time Magazine","pais":"Estados Unidos","titulo":"EUA podem vencer a corrida da IA e ainda assim perder a economia da IA","resumo":"Um novo relatório alerta que a liderança no desenvolvimento de modelos avançados de inteligência artificial não garante o domínio econômico global. Embora empresas americanas liderem em inovação tecnológica, gargalos de infraestrutura e entraves regulatórios podem dificultar a integração em larga escala na indústria. O estudo defende estratégias focadas na aplicação prática e na adoção comercial da tecnologia para sustentar a competitividade do país.","link":"https://time.com/article/2026/12/17/america-could-win-the-ai-race-and-still-lose-the-ai-economy/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Les Echos","pais":"França","titulo":"«Milton», a IA que pretende definir a política monetária no lugar do BCE","resumo":"O projeto de inteligência artificial apelidado de Milton propõe automatizar e otimizar decisões de política monetária. A ferramenta busca substituir análises tradicionais por algoritmos avançados na definição das diretrizes financeiras europeias. Especialistas debatem os impactos e os riscos de delegar o controle econômico a sistemas autônomos. A iniciativa reacende a discussão global sobre a governança e o papel da IA no setor financeiro público.","link":"https://www.lesechos.fr/finance-marches/marches-financiers/milton-lia-qui-veut-decider-la-politique-monetaire-a-la-place-de-la-bce-2268342","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"A tecnologia movida a IA que pode nos ajudar a ver além das esquinas","resumo":"Pesquisadores desenvolveram um sistema baseado em inteligência artificial capaz de reconstruir imagens de objetos ocultos fora do campo de visão direto. A tecnologia analisa o comportamento da luz refletida em superfícies próximas para mapear o ambiente ao redor de esquinas. Essa inovação possui grande potencial de aplicação em veículos autônomos, operações de resgate e segurança. O avanço representa um marco importante para a computação gráfica e a visão computacional.","link":"https://www.bbc.com/future/article/20261215-the-ai-with-a-superpower-seeing-around-corners","categoria":"INTEELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"EL PAÍS","pais":"Espanha","titulo":"Como a inteligência artificial ajuda a resolver catástrofes e sinistros","resumo":"O uso de inteligência artificial na gestão de emergências ambientais e acidentes em grande escala tornou-se uma realidade prática. Algoritmos avançados conseguem prever cenários de risco, otimizar rotas de resgate e coordenar equipes de resposta com alta precisão. O impacto positivo dessa tecnologia tem sido decisivo para salvar vidas e mitigar prejuízos materiais.","link":"https://elpais.com/aniversario/branded/un-futuro-por-escribir/2026-12-17/como-ayuda-la-ia-a-resolver-catastrofes-o-siniestros-y-otros-debates-de-ciencia-ficcion-que-son-ya-presente.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Tribuna do Paraná","pais":"Japão","titulo":"Bolsa de Tóquio avança 2,57% impulsionada por ações do setor de tecnologia e semicondutores","resumo":"O mercado de ações de Tóquio registrou uma forte alta de 2,57%, liderado pelos papéis das grandes empresas de tecnologia e fabricantes de microchips. O otimismo dos investidores foi alimentado pelas projeções positivas para o setor de inteligência artificial e pelos fortes resultados financeiros globais. O desempenho expressivo reforça a relevância do Japão como polo financeiro e tecnológico na região asiática.","link":"https://www.tribunapr.com.br/noticias/economia/bolsa-de-toquio-avanca-257-com-acoes-de-tecnologia-e-semicondutores/","categoria":"MERCADO FINANCEIRO","lang":"pt"},{"fonte":"FoneArena.com","pais":"China","titulo":"realme 17 Ultra: Apresentada a Tecnologia de Jogos AceFPS de 185 FPS","resumo":"A fabricante de smartphones realme revelou sua nova tecnologia AceFPS no modelo realme 17 Ultra, alcançando a taxa de 185 quadros por segundo. A inovação promete uma experiência extremamente fluida e imersiva para jogos eletrônicos competitivos em dispositivos móveis. Além da alta taxa de atualização, o recurso otimiza o consumo de energia e o gerenciamento térmico do aparelho. A novidade posiciona a marca como referência no segmento de smartphones voltados ao público gamer.","link":"https://www.fonearena.com/blog/498965/realme-17-ultra-185-fps-acefps-gaming-technology.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Euronews.com","pais":"Índia","titulo":"Índia e União Europeia selam acordo comercial histórico sob debates políticos","resumo":"A Índia e a União Europeia assinaram um histórico acordo de cooperação comercial focado em expandir mercados e integrar cadeias de suprimentos globais. No entanto, o tratado gerou intensos debates no cenário político local devido a preocupações com setores produtivos internos. O desdobramento das negociações continuará sendo acompanhado de perto por investidores e líderes geopolíticos. A medida promete transformar substancialmente a relação diplomática e econômica entre o país e o bloco europeu.","link":"https://pt.euronews.com/2026/12/17/india-e-ue-fecham-acordo-comercial-historico-que-gera-polemica-politica","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"TSF","pais":"Portugal","titulo":"Guimarães fabricará drones de tecnologia indiana já em 2027","resumo":"A cidade de Guimarães se prepara para sediar a produção de drones avançados desenvolvidos em parceria com a indústria indiana a partir de 2027. O acordo fortalece a posição de Portugal como um polo estratégico de manufatura e inovação aeroespacial na Europa. A expectativa é impulsionar a economia local e criar novos postos de trabalho qualificados.","link":"https://www.tsf.pt/sociedade/artigo/guimaraes-vai-fabricar-drones-de-tecnologia-indiana-ja-em-2027/18159602","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"G1","pais":"Brasil","titulo":"Ciência tenta levar frutas nativas da Mata Atlântica para a mesa dos brasileiros","resumo":"Pesquisadores brasileiros estão utilizando técnicas de biotecnologia e melhoramento genético em espécies como cambuci, uvaia e grumixama. O estudo busca aprimorar o cultivo e a vida útil dessas frutas nativas da Mata Atlântica para viabilizar sua comercialização em grande escala. Além de promover o consumo de alimentos ricos em nutrientes, a pesquisa contribui para a preservação da biodiversidade nacional. A iniciativa abre novas oportunidades econômicas para a agricultura familiar local.","link":"https://g1.globo.com/economia/agronegocios/globo-rural/noticia/2026/12/17/cambuci-uvaia-e-grumixama-ciencia-tenta-levar-frutas-nativas-da-mata-atlantica-para-a-mesa-dos-brasileiros.ghtml","categoria":"BIOTECNOLOGIA","lang":"pt"},{"fonte":"The Washington Post","pais":"Estados Unidos","titulo":"Estados norte-americanos processam OpenAI e outras empresas alegando lançamento de tecnologia perigosa","resumo":"Diversos estados dos EUA abriram processos judiciais contra gigantes da inteligência artificial, acusando-as de disponibilizar sistemas potencialmente nocivos sem salvaguardas adequadas. As ações alegam risco à privacidade dos cidadãos, disseminação de desinformação e potenciais ameaças à segurança pública. A batalha legal promete redefinir a responsabilidade civil das startups de tecnologia e criar novos precedentes para a regulamentação do setor.","link":"https://www.washingtonpost.com/technology/2026/12/16/openai-anthropic-google-others-sued-by-states-over-ai-safety/","categoria":"LEGISLAÇÃO E TECNOLOGIA","lang":"pt"},{"fonte":"Diálogo Américas","pais":"Brazil","titulo":"Chinese Technology Expands Its Role in Brazil's Push for AI Sovereignty","resumo":"The partnership between Brazilian institutions and Chinese tech companies has strengthened to develop advanced artificial intelligence infrastructure. This cooperation aims to reduce reliance on Western suppliers and empower local industry. The move drives the country's digital sovereignty by encouraging the transfer of technical knowledge. Additionally, the initiative promises to accelerate new research projects and technological innovation within the national territory.","link":"https://dialogo-americas.com/articles/chinese-technology-expands-its-role-in-brazils-push-for-ai-sovereignty/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"The Quantum Insider","pais":"United States","titulo":"Google Selects Seven Research Projects to Explore Quantum Technology's Role in Biology and Medicine","resumo":"Google has announced the selection of seven pioneering projects dedicated to investigating how quantum processing can revolutionize the life sciences. The initiative seeks to apply advanced algorithms to accelerate drug discovery and the understanding of complex biological structures. Experts believe that the integration of quantum physics and biology will open new frontiers for personalized medical treatments in the coming years.","link":"https://thequantuminsider.com/2026/12/17/google-selects-seven-research-projects-to-explore-quantum-technologys-role-in-biology-and-medicine/","categoria":"QUANTUM TECHNOLOGY","lang":"en"},{"fonte":"Live Science","pais":"France","titulo":"Hundreds of Extinct Ice Age Bear Bones Discovered in High Alpine Cave","resumo":"Researchers have found hundreds of bones belonging to extinct Ice Age bears in a cave in the Alps. The discovery provides valuable data on the prehistoric fauna and ancient climatic conditions of the European region. Experts believe the find will help better understand extinction patterns of large mammals. This impressive paleontological discovery sheds new light on the biodiversity of the remote past.","link":"https://www.livescience.com/animals/ancient-cave-bear-graveyard-uncovered-in-the-alps-could-reveal-lost-ice-age-ecosystem","categoria":"SCIENCE","lang":"en"},{"fonte":"The Crown Estate","pais":"England","titulo":"The Crown Estate Acquires Land to Build Culham Science Village with Potential for 3,500 Homes","resumo":"The Crown Estate has acquired land earmarked for the construction of Culham Science Village, a project that merges scientific innovation and urbanism. The initiative aims to create a tech hub integrated with high-quality residential areas. The plan envisions the construction of up to 3,500 homes, strengthening the UK's research infrastructure. This expansion seeks to attract top talent and investment to the region's scientific ecosystem.","link":"https://www.thecrownestate.co.uk/news/culham-science-village","categoria":"SCIENCE","lang":"en"},{"fonte":"www.energynews.es","pais":"Spain","titulo":"Electric Vehicle Battery Recycling: Eurecat Technology Recovers Over 90% of Its Energy","resumo":"The Eurecat technology center has developed an innovative process focused on repurposing energy components from electric vehicles. The new technology makes it possible to recover more than 90% of the residual energy contained in end-of-life batteries. This breakthrough promotes the circular economy in the automotive sector and significantly reduces the environmental impact of industrial waste.","link":"https://www.energynews.es/eurecat-reciclaje-baterias-coches-electricos/","categoria":"SUSTAINABLE ENERGY","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"Record Fine: EU Demands TikTok Overhaul and Issues 1.9 Billion Euro Penalty","resumo":"The European Commission has imposed a historic fine of 1.9 billion euros on TikTok due to severe violations of privacy and the protection of minors' data. The decision requires the platform to make deep structural changes to its operations on the European continent. The regulatory impact reinforces the European Union's oversight of digital giants and imposes strict limits on their operations within the bloc.","link":"https://www.sueddeutsche.de/politik/rekordstrafe-eu-verlangt-umbau-von-tiktok-1-9-milliarden-euro-strafe-dpa.urn-newsml-dpa-com-20090101-261217-930-163164","categoria":"REGULATION","lang":"en"},{"fonte":"日経BP","pais":"Japan","titulo":"EU Publishes Circular Economy Bill to Strengthen Economic Security and Reduce External Resource Dependence","resumo":"The European Union has officially presented its legislative proposal to boost the circular economy, aiming to strengthen the bloc's economic security. The initiative seeks to drastically reduce dependence on raw materials and resources coming from outside the European continent. The plan provides new recycling and industrial sustainability guidelines to ensure strategic autonomy in critical technological sectors.","link":"https://project.nikkeibp.co.jp/ESG/forecast/atcl/trend/121600097/","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"福州大学","pais":"China","titulo":"Fuzhou University Achieves Major Milestones at the 2025 Fujian Science and Technology Awards","resumo":"Fuzhou University achieved significant recognition at the 2025 edition of the Fujian Provincial Science and Technology Awards. The recognized research covers significant advancements in cutting-edge fields of engineering and technological innovation. The outcome reflects the institution's strong scientific research capacity and engagement in regional development. These achievements strengthen the university's position as a leading center for knowledge production in China.","link":"https://news.fzu.edu.cn/info/1011/127420.htm","categoria":"SCIENCE","lang":"en"},{"fonte":"hrtoday.in","pais":"India","titulo":"Nikhil Sharma Takes Over Information Technology Leadership at JCB India","resumo":"JCB India has announced the hiring of Nikhil Sharma as the company's new head of Information Technology. Sharma brings vast corporate sector experience to lead the company's digital transformation in the country. His arrival promises to optimize internal processes and drive technological innovation in the heavy industry sector. The appointment strengthens the company's technological expansion strategy in the Indian market.","link":"https://hrtoday.in/nikhil-sharma-jcb-india-head-of-information-technology/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"TSF","pais":"Portugal","titulo":"Youth Use AI to Vent: \"Technology Is Taking On a Role That Should Belong to People, Especially Parents\"","resumo":"An increasing number of young people are turning to artificial intelligence tools as emotional confidants to express feelings and frustrations. Experts warn that technology is taking on an affective role that originally belonged to human interactions and parents. This trend raises concerns about the replacement of family ties by algorithms and the impacts on interpersonal development.","link":"https://www.tsf.pt/sociedade/artigo/jovens-usam-ia-para-desabafar-tecnologia-esta-a-ter-uma-funcao-que-devia-ser-das-pessoas-nomeadamente-os-pais/18159884","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"G1","pais":"Brazil","titulo":"Facebook and Instagram Launch Features to Limit Teen Screen Time Following Legal Settlement","resumo":"Meta has introduced new time-control and parental supervision features on Facebook and Instagram. The measure comes after regulatory pressure and legal settlements focused on youth mental health. The tools aim to reduce prolonged exposure and promote healthier digital behaviors. The change establishes a new global standard for the responsibility of social media platforms.","link":"https://g1.globo.com/tecnologia/noticia/2026/12/17/facebook-e-instagram-lancam-funcoes-para-limitar-tempo-de-uso-de-adolescentes-nos-eua.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"News-Medical","pais":"United States","titulo":"New Acoustic Technology Detects Cancer and Other Serious Diseases","resumo":"Researchers have developed an innovative method based on acoustic waves capable of identifying early signs of cancer and severe illnesses in the body. The non-invasive technique analyzes microscopic variations in cell density with high precision, offering rapid and affordable diagnostics. The expectation is that this tool will transform preventive medicine and significantly increase clinical treatment success rates.","link":"https://www.news-medical.net/news/20261217/New-acoustic-technology-detects-cancer-and-other-serious-diseases.aspx","categoria":"MEDICINE AND TECHNOLOGY","lang":"en"},{"fonte":"tv5monde","pais":"France","titulo":"Paris Stock Exchange Closes in the Green Boosted by Renewed Investor Optimism","resumo":"The financial market in Paris posted gains with the return of confidence and optimism among local investors. Equities boosted France's main economic indexes following projections of stability in the European scenario. Analysts point out that the positive reaction reflects new capital flows and favorable earnings expectations. The movement brings temporary relief to discussions regarding the region's financial market growth.","link":"https://information.tv5monde.com/economie/la-bourse-de-paris-dans-le-vert-profite-du-regain-doptimisme-2849305","categoria":"ECONOMY","lang":"en"},{"fonte":"Science|Business","pais":"England","titulo":"Balancing AI with Europe's Low-Carbon Goals","resumo":"The dizzying advancement of artificial intelligence imposes unprecedented challenges for energy consumption and environmental sustainability in Europe. Experts analyze how to align massive data processing with the continent's rigorous net-zero emission targets. Solutions involve the search for efficient data centers and the use of renewable sources. The balance between technological innovation and ecological responsibility is becoming a priority agenda in the region.","link":"https://sciencebusiness.net/news/squaring-ai-europes-low-carbon-goals","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Gananzia","pais":"Spain","titulo":"Faes Farma Tests Quantum Technology with Basque Startup to Detect Impurities in Pharmaceutical Water","resumo":"Pharmaceutical company Faes Farma has initiated tests using quantum physics-based sensors developed by a startup from the Basque Country. The initiative seeks to identify microscopic particles and impurities in the water used in industrial drug manufacturing. This pioneering application aims to raise safety standards and quality control in the healthcare sector.","link":"https://gananzia.com/faes-farma-ensaya-la-tecnologia-cuantica-con-una-startup-vasca-para-detectar-impurezas-en-el-agua-con-la-que-fabrica-medicamentos/","categoria":"QUANTUM TECHNOLOGY","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"TikTok: EU Commission Imposes Record Fine of 1.91 Billion Euros","resumo":"The European Union has imposed an unprecedented penalty of 1.91 billion euros on TikTok for non-compliance with global digital safety standards. The multi-billion-euro sanction reflects rising political and economic pressure against major platforms in the European market. The measure could force other social networks to adapt their algorithms and data handling practices under the risk of severe penalties.","link":"https://www.sueddeutsche.de/wirtschaft/tiktok-eu-kommission-digital-services-act-suchtgefahr-bussgeld-li.3597720","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"NCC長崎文化放送","pais":"Japan","titulo":"Nagasaki Marine Farm Makes First Sale of Fish Cultured with Artificial Intelligence and Cutting-Edge Technology","resumo":"The Nagasaki Marine Farm has started commercializing amberjack and red snapper raised with the help of AI. The system uses sensors and artificial intelligence algorithms to optimize feeding and monitor animal health in aquaculture. This technological innovation promises to transform the Japanese fishing industry by increasing productive efficiency and ensuring the sustainability of marine resources.","link":"https://www.ncctv.co.jp/news/article/17141365","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"中国新闻网","pais":"China","titulo":"Official: China Plans to Complete Modern Industrial System for Nuclear Technology Applications by 2035","resumo":"Chinese authorities have announced the goal of consolidating a high-tech industrial system for nuclear applications by 2035. The initiative seeks to expand the use of nuclear energy and technology in areas such as medicine, agriculture, and advanced industry. The plan aims to strengthen the country's technological autonomy and promote high-value-added sustainable economic growth. A major boost in public and private investments is expected in the coming years to achieve this strategic goal.","link":"https://www.chinanews.com.cn/cj/2026/12-17/10750553.shtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"BioSpectrum India","pais":"India","titulo":"Healthium Medtech Secures US Patent for 'T-Button®' Orthopedic Implant","resumo":"Medical technology company Healthium Medtech has secured a United States patent for its T-Button® orthopedic implant, aimed at sports medicine. The device is designed to offer greater precision in ligament reconstruction surgeries and accelerate recovery. This international achievement highlights the growing relevance of the Indian medical innovation industry on the global stage. The advance represents a major regulatory and commercial milestone for the company in the North American market.","link":"https://www.biospectrumindia.com/news/91/29038/healthium-medtech-secures-us-patent-for-orthopaedic-sports-medicine-implant-t-button.html","categoria":"BIOTECHNOLOGY","lang":"en"},{"fonte":"Imagens de Marca","pais":"Portugal","titulo":"In the Midst of the AI Era, Kodak Recovers Technology Capable of Preserving Documents for 500 Years","resumo":"Faced with the accelerated advancement of artificial intelligence and the volatility of digital data, Kodak is betting on the rescue of durable analog media. The recovered technology ensures the secure storage of critical documents for half a millennium without degradation. This initiative provides a valuable alternative for historical and institutional preservation against cyber failures.","link":"https://www.imagensdemarca.pt/artigo/em-plena-era-da-ia-kodak-recupera-tecnologia-capaz-de-preservar-documentos-durante-500-anos/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Proifes","pais":"Brazil","titulo":"MCTI Launches Plan with 23 Actions to Expand Diversity and Inclusion in Brazilian Science","resumo":"The Ministry of Science, Technology and Innovation has formalized a strategic plan aimed at strengthening diversity in the scientific community. The initiative brings together 23 guidelines to encourage the participation of historically underrepresented groups in academic projects. The main objective is to democratize access to scholarships and funding resources for research. The measure is expected to promote greater equity and boost knowledge production in the country.","link":"https://www.proifes.org.br/noticias/mcti-lanca-plano-com-23-acoes-para-ampliar-a-diversidade-e-a-inclusao-na-ciencia-brasileira","categoria":"SCIENCE","lang":"en"},{"fonte":"Space","pais":"United States","titulo":"A New Era in Mars Science? Company to Launch Red Planet's First Fully Commercial Orbiter in 2028","resumo":"A private company has announced plans to launch the first 100% commercial orbital mission to Mars by the year 2028. The project aims to provide essential scientific data and communication services for future robotic and crewed missions to the planet. The move marks a major milestone in the privatization of deep space exploration, reducing costs for government agencies and opening new markets.","link":"https://www.space.com/astronomy/mars/a-new-era-of-mars-science-company-to-launch-1st-fully-commercial-red-planet-orbiter-in-2028","categoria":"SPACE EXPLORATION","lang":"en"},{"fonte":"Purebreak","pais":"France","titulo":"We Watched Ray Gunn, Netflix's New Sci-Fi Event Film","resumo":"Netflix recently released Ray Gunn, its newest cinematic venture in the science fiction genre. The production has been generating intense discussions among critics and pop culture fans due to its visual appeal and narrative. The release reflects the streaming service's strategy to heavily invest in technological fiction blockbuster productions. The work promises to be one of the major highlights of the entertainment catalog during this period.","link":"https://www.purebreak.com/news/on-a-vu-ray-gunn-le-nouveau-film-de-science-fiction-evenement-de-netflix-et-tres-honnetement/267027","categoria":"ENTERTAINMENT","lang":"en"},{"fonte":"HTN Health Tech News","pais":"England","titulo":"Accurx Acquires Tortus to Dominate End-to-End AI Scribe Technology","resumo":"Healthtech firm Accurx has announced the acquisition of startup Tortus with the goal of consolidating its artificial intelligence platform in healthcare. The integration will automate the recording of consultations and medical documentation directly into clinical systems. This technology aims to reduce the administrative burden on healthcare professionals, allowing greater focus on direct patient care. The transaction reinforces the trend of intelligent automation in UK medicine.","link":"https://htn.co.uk/2026/12/17/accurx-acquires-tortus-in-move-to-own-end-to-end-ai-scribe-technology/","categoria":"HEALTH AND AI","lang":"en"},{"fonte":"Elplural.com","pais":"Spain","titulo":"Philip Morris Tests Pioneering Technology in the Canary Islands to Prevent Minors' Access to Tobacco","resumo":"Philip Morris has chosen the Canary Islands to carry out tests on an advanced age-verification system. The goal is to block access to and the purchase of nicotine products by underage individuals at points of sale. If successful, the technology could be expanded globally as a new regulatory control standard.","link":"https://www.elplural.com/economia/empresas/philip-morris-prueba-canarias-tecnologia-pionera-impedir-acceso-menores-tabaco-nicotina_807502102","categoria":"INNOVATION","lang":"en"},{"fonte":"Notícias ao Minuto","pais":"Germany","titulo":"Volkswagen Expected to Bring Chinese Xpeng Technology to Europe","resumo":"German automaker Volkswagen plans to integrate architecture and technological systems developed in partnership with China's Xpeng into its European vehicles. The initiative seeks to accelerate the automaker's transition to electric mobility and improve its competitiveness in the global market. This integration highlights the growing influence of China's automotive software technologies in the Western industry.","link":"https://www.noticiasaominuto.com/auto/3101078/volkswagen-devera-trazer-tecnologia-chinesa-da-xpeng-para-a-europa","categoria":"INNOVATION","lang":"en"},{"fonte":"日本経済新聞","pais":"Japan","titulo":"Technology Exhibition at JAXA's Kakuda Space Center Attracts Companies Interested in the Space Sector","resumo":"The Kakuda Space Center of the Japan Aerospace Exploration Agency (JAXA), located in Miyagi Prefecture, hosted a major technology fair. The event aims to encourage the entry of new companies and private startups into the country's space industry ecosystem. Various advanced technologies and engineering solutions were presented to boost future space missions and commercial partnerships.","link":"https://www.nikkei.com/article/DGXZQOCC177H70X11C26A2000000/","categoria":"SPACE TECHNOLOGY","lang":"en"},{"fonte":"新京报","pais":"China","titulo":"Winner List Released for Science and Technology Award for Birth Defect Prevention","resumo":"The China Birth Defect Intervention and Rescue Foundation has announced the winners of its annual science and technology award. The award highlights pioneering research aimed at the early diagnosis and treatment of genetic and developmental problems. The winning projects demonstrated a direct impact on reducing infant mortality and advancing preventive medicine. The recognition encourages new scientific innovations aimed at public health and family well-being.","link":"https://www.bjnews.com.cn/detail/1797506069168199.html","categoria":"HEALTH AND SCIENCE","lang":"en"},{"fonte":"EventFAQs","pais":"India","titulo":"Eventstrat Launches ESTA-Orbit, an AI-Powered Platform for Event Technology","resumo":"Eventstrat has announced the official launch of ESTA-Orbit, a platform focused on revolutionizing the events sector through artificial intelligence. The tool offers advanced data analysis and automation to improve audience engagement and optimize operations. The launch reflects the growing trend of applying AI to modernize the organization of large corporate conventions. With this, the company aims to solidify its leadership in the digitalization of the entertainment and business sector.","link":"https://in.eventfaqs.com/2026/12/17/eventstrat-launches-esta-orbit-an-ai-powered-platform-for-event-technology/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"SAPO","pais":"Portugal","titulo":"Nature Highlights Ten People Who Shaped Science in 2026","resumo":"The prestigious scientific journal Nature has released its annual list recognizing ten fundamental personalities for global scientific advancements. The survey covers researchers and leaders who drove transformative discoveries over the past year. The recognition highlights the impact of these contributions on global innovation and the resolution of humanity's major challenges.","link":"https://sapo.pt/artigo/nature-destaca-dez-pessoas-que-marcaram-a-ciencia-em-2026-6b23a2684ded98ad67d4a540","categoria":"SCIENCE","lang":"en"},{"fonte":"Governo Federal","pais":"Brazil","titulo":"Women win all three categories of the Young Scientist Award with artificial intelligence research","resumo":"Researchers swept the top spots across all categories in this edition of the Young Scientist Award with projects focused on AI. The awarded works apply advanced algorithms to solve challenges in areas such as healthcare, agriculture, and sustainability. This achievement highlights the growing relevance of female representation on the front lines of technological development. The results reinforce the positive impact of artificial intelligence on the advancement of national science.","link":"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/mulheres-vencem-as-tres-categorias-do-premio-jovem-cientista-2026-com-pesquisas-em-inteligencia-artificial","categoria":"AWARDS","lang":"en"},{"fonte":"Technology Networks","pais":"United States","titulo":"Scientists build basal ganglia atlas in step toward human brain cell atlas","resumo":"An international team of scientists has completed a detailed mapping of the basal ganglia, a critical brain region involved in motor control and emotions. This breakthrough is part of a major global effort focused on cataloging every cell type in the human brain at high resolution. This new database will help researchers understand the causes of neurodegenerative diseases such as Parkinson's and Huntington's.","link":"https://www.technologynetworks.com/tn/news/scientists-build-basal-ganglia-atlas-in-step-towards-a-human-brain-cell-atlas-419128","categoria":"NEUROSCIENCE","lang":"en"},{"fonte":"Challenges","pais":"France","titulo":"\"Leaders do not choose between humans and technology\": Executives want to accelerate AI by 2027","resumo":"A new survey reveals that top executives plan to massively intensify their use of artificial intelligence by 2027. Corporate leaders emphasize that technology adoption does not eliminate the fundamental role of human labor within companies. The goal is to integrate intelligent tools to optimize processes and boost productivity without losing focus on people. This trend signals a profound transformation in the management models of global corporations.","link":"https://www.challenges.fr/economie/les-dirigeants-ne-choisissent-pas-entre-lhumain-et-la-technologie-les-patrons-veulent-accelerer-sur-lia-en-2027_647606","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"UKAuthority","pais":"England","titulo":"Manchester students pitch smart city ideas to technology experts","resumo":"School students in Manchester had the opportunity to pitch projects focused on smart cities to technology sector experts. The proposals covered innovative solutions for urban mobility, energy efficiency, and sustainable waste management. The initiative aims to spark young talent's interest in careers in science and engineering. The event highlighted the importance of involving new generations in urban future planning.","link":"https://www.ukauthority.com/articles/manchester-school-pupils-pitch-smart-city-ideas-to-technology-experts","categoria":"INNOVATION","lang":"en"},{"fonte":"Universidad Pontificia Comillas","pais":"Spain","titulo":"Creativity, technology, and heritage: A new way of learning","resumo":"Educational projects in Spain are integrating cutting-edge technological tools with the teaching of cultural heritage. The approach uses augmented reality and interactive digital environments to enrich students' pedagogical experiences. The initiative seeks to transform traditional classroom dynamics and engage new generations in historical preservation.","link":"https://www.comillas.edu/noticias/creatividad-tecnologia-y-patrimonio-una-nueva-forma-de-aprender/","categoria":"EDUCATION","lang":"en"},{"fonte":"共同网","pais":"Japan","titulo":"Japan and Taiwan sign economic agreement for strategic cooperation in semiconductors and artificial intelligence","resumo":"Representatives from Japan and Taiwan have signed a new economic cooperation agreement focused on the high-tech supply chain. The partnership prioritizes joint development, research, and innovation in the semiconductor and artificial intelligence sectors. The move aims to strengthen regional technological resilience and secure both parties' global leadership in the microchip market.","link":"https://china.kyodonews.net/articles/-/19781","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"WSJ","pais":"China","titulo":"China's Economy Loses Steam, Keeps Exports as Only Bright Spot","resumo":"The latest economic indicators point to a slowdown in domestic demand and the real estate sector in China. Given this scenario, export growth has been the primary driver sustaining the country's economy. Analysts warn that excessive reliance on foreign markets could pose risks amid global geopolitical tensions. The government faces mounting pressure to implement new stimulus measures and revive domestic consumption.","link":"https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVGN4QjV3dDdiUUlyYUhmMG5ZNlJkWDZlRlVyY243eXNsV1ZERzZBRUxJbDJiNk5ucjItejFscU92anVqcXAzQXZWOUxtX1hENkNzNWE0QVEyRm0xbU94Mjlfekp2N2xRRXBremFJQkRjQnZHYlg4dnFYMGw3cFVudkstYXZUNTRpYzh6aUpoS255Qy0zZ3kxZFhjVlJRelpRYndUNUdKR3k?oc=5","categoria":"BUSINESS","lang":"en"},{"fonte":"Saur Energy","pais":"India","titulo":"India-EU Free Trade Agreement could drive $3.5 billion in clean technology","resumo":"A new report indicates that the Free Trade Agreement between India and the European Union could unlock up to $3.5 billion annually in clean technology. The partnership aims to accelerate the energy transition by facilitating the exchange of sustainable solutions and new renewable equipment. This bilateral cooperation strengthens India's position as a strategic player in green economy development. Furthermore, it will boost private investments in sustainable infrastructure over the coming years.","link":"https://www.saurenergy.com/solar-energy-news/india-eu-fta-can-unlock-35-bn-in-additional-annual-clean-technology-trade-report-12917343","categoria":"GREEN ENERGY","lang":"en"},{"fonte":"RTP Madeira","pais":"Portugal","titulo":"Technology for childhood cancer prevention unites ARDITI and LPCC","resumo":"A new partnership between ARDITI and the Portuguese League Against Cancer aims to develop technological solutions applied to childhood cancer prevention. The project seeks to optimize early diagnoses and improve digital tools for pediatric health monitoring. The initiative promises to generate significant impacts on survival rates and patients' quality of life.","link":"https://madeira.rtp.pt/sociedade/tecnologia-para-prevencao-do-cancro-infantil-junta-arditi-e-lpcc-video/","categoria":"HEALTHCARE","lang":"en"},{"fonte":"Senado Federal","pais":"Brazil","titulo":"Bill establishing rules for drone use advances in Science and Technology Committee","resumo":"The Science and Technology Committee took an important step by approving a bill that regulates drone operations in the country. The proposal defines clear parameters for safety, privacy, and navigation limits for commercial and recreational use. The regulation aims to provide greater legal certainty and encourage the growth of startups in the aviation sector. With the bill's advancement, Brazil moves closer to a more structured ecosystem for new mobility technologies.","link":"https://www12.senado.leg.br/radio/1/noticia/2026/12/16/proposta-com-regras-para-uso-de-drones-avanca-na-comissao-de-ciencia-e-tecnologia","categoria":"REGULATION","lang":"en"},{"fonte":"Time Magazine","pais":"United States","titulo":"U.S. could win the AI race and still lose the AI economy","resumo":"A new report warns that leadership in developing advanced artificial intelligence models does not guarantee global economic dominance. Although American companies lead in technological innovation, infrastructure bottlenecks and regulatory hurdles could hinder large-scale industrial integration. The study advocates for strategies focused on practical application and commercial adoption of the technology to sustain the country's competitiveness.","link":"https://time.com/article/2026/12/17/america-could-win-the-ai-race-and-still-lose-the-ai-economy/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Les Echos","pais":"France","titulo":"\"Milton\": The AI aiming to set monetary policy instead of the ECB","resumo":"The artificial intelligence project dubbed Milton proposes automating and optimizing monetary policy decisions. The tool seeks to replace traditional analyses with advanced algorithms in defining European financial guidelines. Experts are debating the impacts and risks of delegating economic control to autonomous systems. The initiative reignites the global discussion regarding governance and the role of AI in the public financial sector.","link":"https://www.lesechos.fr/finance-marches/marches-financiers/milton-lia-qui-veut-decider-la-politique-monetaire-a-la-place-de-la-bce-2268342","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"BBC","pais":"England","titulo":"The AI-powered technology that can help us see around corners","resumo":"Researchers have developed an artificial intelligence-based system capable of reconstructing images of hidden objects outside the direct field of view. The technology analyzes the behavior of light reflected off nearby surfaces to map the environment around corners. This innovation holds great potential for application in autonomous vehicles, rescue operations, and security. The breakthrough represents an important milestone for computer graphics and computer vision.","link":"https://www.bbc.com/future/article/20261215-the-ai-with-a-superpower-seeing-around-corners","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"EL PAÍS","pais":"Spain","titulo":"How artificial intelligence helps resolve catastrophes and disasters","resumo":"The use of artificial intelligence in managing environmental emergencies and large-scale accidents has become a practical reality. Advanced algorithms can predict risk scenarios, optimize rescue routes, and coordinate response teams with high precision. The positive impact of this technology has been decisive in saving lives and mitigating material losses.","link":"https://elpais.com/aniversario/branded/un-futuro-por-escribir/2026-12-17/como-ayuda-la-ia-a-resolver-catastrofes-o-siniestros-y-otros-debates-de-ciencia-ficcion-que-son-ya-presente.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Tribuna do Paraná","pais":"Japan","titulo":"Tokyo Stock Exchange rises 2.57% boosted by technology and semiconductor stocks","resumo":"The Tokyo stock market posted a strong gain of 2.57%, led by shares of major tech companies and microchip manufacturers. Investor optimism was fueled by positive projections for the artificial intelligence sector and strong global financial results. This expressive performance reinforces Japan's relevance as a financial and technological hub in the Asian region.","link":"https://www.tribunapr.com.br/noticias/economia/bolsa-de-toquio-avanca-257-com-acoes-de-tecnologia-e-semicondutores/","categoria":"FINANCIAL MARKET","lang":"en"},{"fonte":"FoneArena.com","pais":"China","titulo":"realme 17 Ultra: 185 FPS AceFPS Gaming Technology Unveiled","resumo":"Smartphone manufacturer realme has revealed its new AceFPS technology in the realme 17 Ultra model, achieving a rate of 185 frames per second. The innovation promises an extremely smooth and immersive experience for competitive mobile gaming. In addition to the high refresh rate, the feature optimizes energy consumption and thermal management of the device. This new development positions the brand as a benchmark in the gamer-focused smartphone segment.","link":"https://www.fonearena.com/blog/498965/realme-17-ultra-185-fps-acefps-gaming-technology.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Euronews.com","pais":"India","titulo":"India and European Union Seal Historic Trade Agreement Amid Political Debate","resumo":"India and the European Union have signed a historic trade cooperation agreement focused on expanding markets and integrating global supply chains. However, the treaty has sparked intense debates in the local political arena due to concerns regarding domestic productive sectors. The unfolding of the negotiations will continue to be closely monitored by investors and geopolitical leaders. The measure promises to substantially transform the diplomatic and economic relationship between the country and the European bloc.","link":"https://pt.euronews.com/2026/12/17/india-e-ue-fecham-acordo-comercial-historico-que-gera-polemica-politica","categoria":"BUSINESS","lang":"en"},{"fonte":"TSF","pais":"Portugal","titulo":"Guimarães to Manufacture Indian Technology Drones by 2027","resumo":"The city of Guimarães is preparing to host the production of advanced drones developed in partnership with the Indian industry starting in 2027. The agreement strengthens Portugal's position as a strategic hub for aerospace manufacturing and innovation in Europe. The expectation is to boost the local economy and create new skilled jobs.","link":"https://www.tsf.pt/sociedade/artigo/guimaraes-vai-fabricar-drones-de-tecnologia-indiana-ja-em-2027/18159602","categoria":"INNOVATION","lang":"en"},{"fonte":"G1","pais":"Brazil","titulo":"Science Attempts to Bring Native Atlantic Forest Fruits to the Brazilian Table","resumo":"Brazilian researchers are using biotechnology and genetic improvement techniques on species such as cambuci, uvaia, and grumixama. The study aims to improve the cultivation and shelf life of these native Atlantic Forest fruits to make large-scale commercialization viable. In addition to promoting the consumption of nutrient-rich foods, the research contributes to the preservation of national biodiversity. The initiative opens new economic opportunities for local family farming.","link":"https://g1.globo.com/economia/agronegocios/globo-rural/noticia/2026/12/17/cambuci-uvaia-e-grumixama-ciencia-tenta-levar-frutas-nativas-da-mata-atlantica-para-a-mesa-dos-brasileiros.ghtml","categoria":"BIOTECHNOLOGY","lang":"en"},{"fonte":"The Washington Post","pais":"United States","titulo":"U.S. States Sue OpenAI and Other Companies Claiming Launch of Dangerous Technology","resumo":"Several U.S. states have filed lawsuits against artificial intelligence giants, accusing them of releasing potentially harmful systems without adequate safeguards. The lawsuits allege risks to citizens' privacy, the spread of misinformation, and potential threats to public safety. The legal battle promises to redefine the civil liability of tech startups and create new precedents for industry regulation.","link":"https://www.washingtonpost.com/technology/2026/12/16/openai-anthropic-google-others-sued-by-states-over-ai-safety/","categoria":"LAW AND TECHNOLOGY","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
