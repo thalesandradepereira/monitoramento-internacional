@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-xNe6OvtDOvJ+f1cUlMKYNf51'; script-src 'nonce-xNe6OvtDOvJ+f1cUlMKYNf51'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="xNe6OvtDOvJ+f1cUlMKYNf51">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">18/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="xNe6OvtDOvJ+f1cUlMKYNf51">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"6.200 objetos recém-descobertos estão cruzando o Sistema Solar","resumo":"Uma grande quantidade de novos corpos celestes foi identificada cruzando as fronteiras do nosso Sistema Solar por meio de telescópios avançados. A descoberta abre novos caminhos para entender a formação e a evolução dos planetas e asteroides na nossa vizinhança cósmica. Cientistas acreditam que o estudo desses objetos ajudará a responder perguntas fundamentais sobre a origem do cosmos e a dinâmica orbital de longo prazo.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/6200-objetos-recem-descobertos-estao-cruzando-o-sistema-solar.shtml","categoria":"ASTRONOMIA","lang":"pt"},{"fonte":"Technology Networks","pais":"Estados Unidos","titulo":"Consumo de Mirtilos Aumenta o Fluxo Sanguíneo em Regiões do Cérebro Ligadas à Cognição","resumo":"Um novo estudo científico revelou que a inclusão de mirtilos na dieta diária pode melhorar significativamente a saúde cerebral de forma natural. Pesquisadores observaram um aumento notável no fluxo sanguíneo para áreas associadas à memória e ao processamento cognitivo. Essa descoberta reforça a importância dos flavonoides na prevenção do declínio cognitivo relacionado à idade. O impacto dessa pesquisa pode orientar futuras recomendações nutricionais focadas no bem-estar neurológico.","link":"https://www.technologynetworks.com/tn/news/eating-blueberries-increases-blood-flow-to-brain-regions-linked-to-cognition-419178","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"maville.com","pais":"França","titulo":"INFOGRÁFICO: Por que a economia francesa continuará em ritmo lento no início de 2027","resumo":"Análises econômicas recentes indicam que a França manterá uma trajetória de crescimento desacelerado no começo de 2027. O cenário reflete desafios fiscais, incertezas no consumo interno e oscilações do mercado europeu. Especialistas destacam os impactos diretos nos investimentos privados e na geração de empregos. A projeção reforça a urgência de reformas estruturais para revitalizar o dinamismo produtivo do país.","link":"https://vannes.maville.com/actu/actudet_-infographie-pourquoi-l-economie-francaise-va-continuer-a-tourner-au-ralenti-en-debut-d-annee-2027_54135-7618458_actu.Htm","categoria":"ECONOMIA","lang":"pt"},{"fonte":"University of Aberdeen","pais":"Inglaterra","titulo":"Universidade garante £500 mil para desenvolver tecnologia de monitoramento de carbono oceânico de última geração","resumo":"A universidade obteve um financiamento significativo de 500 mil libras para impulsionar a inovação no monitoramento ambiental marinho. O projeto visa criar sensores de última geração capazes de medir os níveis de carbono nos oceanos com maior precisão e eficiência. Essa tecnologia ajudará pesquisadores a compreender melhor o impacto das mudanças climáticas nos ecossistemas aquáticos. Além disso, a iniciativa fortalece a posição do Reino Unido na vanguarda da ciência e sustentabilidade global.","link":"https://www.abdn.ac.uk/news/26789/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"ABC","pais":"Espanha","titulo":"ORTOPRO 3D une tecnologia, formação e autonomia para ajudar pessoas com deficiência","resumo":"A iniciativa ORTOPRO 3D surge como uma proposta inovadora para transformar a produção de órteses e próteses por meio da manufatura aditiva. O projeto combina o uso de impressão 3D avançada com capacitação técnica e foco na autonomia dos usuários finais. Essa abordagem reduz custos de fabricação e acelera a entrega de dispositivos personalizados. O impacto social e tecnológico promete melhorar significativamente a qualidade de vida de pessoas com deficiência.","link":"https://www.abc.es/sociedad/ortopro-une-tecnologia-formacion-autonomia-ayudar-personas-20261218110010-nt.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Handelsblatt","pais":"Alemanha","titulo":"Tecnologia: Como Peter Thiel e os Tech-Bros Mal-interpretam Seu Mestre Pensador","resumo":"A influência do filósofo René Girard sobre figuras proeminentes do Vale do Silício, como Peter Thiel, tem moldado fortemente a visão ideológica da tecnologia moderna. No entanto, analistas apontam que a interpretação adotada por esses executivos distorce os conceitos fundamentais da teoria mimética original. Em vez de usar a filosofia para mitigar disputas destrutivas, a elite tecnológica a utiliza para justificar monopólios e a busca desenfreada pelo poder. Essa apropriação intelectual levanta importantes debates sobre a ética e o impacto social das grandes corporações globais.","link":"https://www.handelsblatt.com/technik/technologie-wie-peter-thiel-und-die-tech-bros-ihren-vordenker-missverstehen/100239876.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"TBS NEWS DIG","pais":"Japão","titulo":"Empresa de construção civil de Hiroshima realiza aulas universitárias para apresentar IA e tecnologias de ponta em DX","resumo":"Uma construtora da região de Hiroshima iniciou aulas itinerantes em universidades em parceria com a academia e o governo. O objetivo é apresentar aos estudantes o uso prático de operação remota e inteligência artificial na infraestrutura. A iniciativa busca combater a grave escassez de mão de obra e aumentar a produtividade no setor de construção civil. Com isso, busca-se acelerar a transformação digital e atrair novos talentos para a engenharia.","link":"https://newsdig.tbs.co.jp/articles/-/3168574?display=1","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"South China Morning Post","pais":"China","titulo":"China emite diretrizes para avanços em tecnologia nuclear até 2035","resumo":"A China publicou novas diretrizes estratégicas focadas no desenvolvimento e inovação da tecnologia nuclear nos próximos anos. O plano estabelece metas claras para alcançar avanços em segurança, eficiência energética e novas aplicações industriais até o ano de 2035. A iniciativa visa fortalecer a autonomia tecnológica do país no setor de energia limpa e de alta tecnologia. O impacto esperado inclui a aceleração da transição energética e o avanço da pesquisa científica nacional.","link":"https://www.scmp.com/economy/china-economy/article/3378612/china-sets-out-ambitions-nuclear-technology-breakthroughs-guidelines","categoria":"TECNOLOGIA NUCLEAR","lang":"pt"},{"fonte":"ANI News","pais":"Índia","titulo":"Dois grandes fabricantes de materiais semicondutores se comprometem a fabricar na Índia, afirma Vaishnaw","resumo":"O ministro Ashwini Vaishnaw anunciou que duas grandes empresas globais de materiais semicondutores se comprometeram a estabelecer unidades de fabricação na Índia. Essa iniciativa reforça a ambição do país de se tornar um polo global na cadeia de suprimentos de chips e tecnologia de ponta. O movimento promete atrair investimentos significativos, gerar empregos qualificados e impulsionar a infraestrutura tecnológica local nos próximos anos.","link":"https://www.aninews.in/news/business/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw20261218150821/","categoria":"SEMICONDUTORES","lang":"pt"},{"fonte":"Jornal Económico","pais":"Portugal","titulo":"IA e cibersegurança nas finanças: proteger sistemas exige mais do que tecnologia","resumo":"A crescente integração da inteligência artificial no setor financeiro traz avanços operacionais, mas também amplia a superfície de ataques cibernéticos. Para garantir a segurança dos sistemas, especialistas apontam que ferramentas tecnológicas isoladas não são suficientes. É fundamental combinar automação inteligente, governança rigorosa e capacitação humana contínua. Esse modelo integrado visa mitigar riscos financeiros e proteger dados sensíveis contra ameaças sofisticadas.","link":"https://news.google.com/rss/articles/CBMivgFBVV95cUxPZFFSQTJ3WlNNS0FMNHRKTmtXNFhtYzhUN2E1TkxvN1NzNWM0ZlRKNlBYcDA3Qi1vZDMyTEZGTVBacE1HQnFSN1AtbVo5RnlZXzJmdlI3aC1IVV81SFFxTEc2d0t5bk5pLVlNMTRUZGhwZUtJbnFmbHB2NkItb3B5bDB0bkdxVUVsRVZlUWhucnVHMnlBT282M0Q5Y25VTjdNYUFzVlhWZVVvY0E1bFhKV2Q0el9ydV85bFlnZC1R?oc=5","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Anthropic oferece US$ 100 milhões para validação de hipóteses biológicas geradas por IA","resumo":"A empresa de inteligência artificial Anthropic anunciou um fundo de investimento massivo destinado a pesquisadores que consigam comprovar na prática hipóteses científicas. O foco principal da iniciativa é a área de biologia molecular e medicina, cujas teorias foram formuladas autonomamente por seus modelos de linguagem. A medida visa acelerar o avanço de tratamentos e validar a aplicação da IA na pesquisa científica de ponta.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/anthropic-oferece-us-100-mi-para-quem-ajudar-a-comprovar-hipoteses-na-area-da-biologia-formuladas-por-sua-ia.ghtml","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"BBC","pais":"Estados Unidos","titulo":"Anthropic Oferece US$ 100 Milhões em Subvenções para Testar Biologia Gerada por IA","resumo":"A startup de inteligência artificial Anthropic anunciou um fundo massivo destinado a impulsionar pesquisas na interseção entre tecnologia e biologia. O objetivo principal é avaliar e validar experimentalmente hipóteses biológicas desenvolvidas por modelos avançados de IA. A iniciativa promete acelerar a descoberta de novos medicamentos e a compreensão de complexos sistemas biológicos. Especialistas consideram esse investimento um marco decisivo para o avanço da biotecnologia moderna.","link":"https://www.bbc.com/news/articles/cq8e00j065nro","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"L'Humanité","pais":"França","titulo":"Morre Serge Moati, influente jornalista e analista político francês","resumo":"Faleceu o renomado jornalista e cineasta Serge Moati, uma das figuras mais conhecidas da cobertura política na França. Ao longo de sua vasta carreira, ele documentou momentos históricos decisivos e debates cruciais da república francesa. Diversas personalidades públicas e profissionais da comunicação prestaram tributo ao seu legado. Sua trajetória permanece como um marco de profundidade e rigor na análise da cena pública.","link":"https://www.humanite.fr/carnet/audiovisuel-public/mort-de-serge-moati-journaliste-et-observateur-de-la-vie-politique-francaise","categoria":"SOCIEDADE","lang":"pt"},{"fonte":"Fortune","pais":"Inglaterra","titulo":"Por dentro da luta da Europa para proteger a tecnologia por trás de sua vantagem na fabricação de chips","resumo":"A Europa está intensificando seus esforços para salvaguardar as tecnologias críticas que sustentam sua indústria de semicondutores. Diante de crescentes tensões geopolíticas, o continente busca proteger a propriedade intelectual e as cadeias de suprimentos essenciais. A iniciativa visa garantir a soberania tecnológica europeia em um mercado global altamente competitivo e estratégico. Especialistas alertam que a perda dessa vantagem pode comprometer a inovação industrial e a segurança da região.","link":"https://fortune.com/2026/12/18/inside-europes-fight-to-protect-technology-behind-chipmaking-edge-zeiss/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Microsoft Source","pais":"Espanha","titulo":"BBVA Technology lança ELIA, assistente de IA com tecnologia Microsoft para agilizar processos internos","resumo":"A BBVA Technology apresentou o ELIA, um novo assistente virtual baseado em inteligência artificial desenvolvido em parceria com a Microsoft. A ferramenta foi projetada para otimizar consultas e fluxos de trabalho internos de mais de 3.700 colaboradores da empresa. O sistema integra capacidades de linguagem natural para resolver dúvidas operacionais e automatizar tarefas repetitivas. A medida reflete a aposta crescente do setor bancário e de TI no uso prático da IA corporativa.","link":"https://news.microsoft.com/source/emea/features/bbva-technology-lanza-elia-su-asistente-de-ia-con-tecnologia-microsoft-que-agiliza-las-consultas-y-gestiones-internas-de-sus-3-700-profesionales/?lang=es","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"ビジネスネットワーク","pais":"Japão","titulo":"NTT desenvolve tecnologia de expansão de banda e amplia capacidade da fibra óptica em cinco vezes","resumo":"A NTT anunciou o desenvolvimento bem-sucedido de uma tecnologia que aproveita as bandas S e U para expansão de comprimento de onda. A novidade permite elevar em cerca de cinco vezes a capacidade de transmissão de dados nas redes de fibra óptica já existentes. Essa solução elimina a necessidade de instalação de novos cabos físicos em grande escala, otimizando investimentos. A inovação é fundamental para suportar o crescimento contínuo do tráfego global de dados.","link":"https://businessnetwork.jp/article/39192/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"中国新闻网","pais":"China","titulo":"Foguete reutilizável chinês conclui com sucesso teste de decolagem e pouso vertical","resumo":"Mais um modelo de foguete reutilizável desenvolvido na China concluiu com êxito os testes de validação tecnológica de decolagem e pouso vertical. O ensaio representa um passo crucial para a consolidação de capacidades espaciais mais sustentáveis e de menor custo no país. A conquista reforça a corrida tecnológica espacial e a independência operacional de lançadores chineses. A expectativa é que o sistema seja integrado em futuras missões comerciais e de exploração.","link":"https://www.chinanews.com.cn/gn/2026/12-18/10750980.shtml","categoria":"TECNOLOGIA ESPACIAL","lang":"pt"},{"fonte":"Business Standard","pais":"Índia","titulo":"Chandigarh University, em colaboração com a ISRO, lança Bootcamp de Tecnologia de Satélites 2026","resumo":"A Universidade de Chandigarh lançou um bootcamp focado em tecnologia de satélites em parceria com a agência espacial indiana ISRO. O programa foi projetado para capacitar a próxima geração de estudantes e pesquisadores em engenharia aeroespacial e microssatélites. A iniciativa visa fortalecer as capacidades tecnológicas da Índia e formar talentos altamente qualificados para a crescente indústria espacial do país.","link":"https://www.business-standard.com/content/press-releases-ani/chandigarh-university-in-collaboration-with-isro-launches-satellite-technology-boot-camp-2026-to-nurture-next-generation-space-innovators-126121800448_1.html","categoria":"CIÊNCIA ESPACIAL","lang":"pt"},{"fonte":"Meios \u0026 Publicidade","pais":"Portugal","titulo":"Mastercard prevê crescimento de 1,5% da economia portuguesa em 2027","resumo":"Projeções divulgadas pela Mastercard indicam um crescimento moderado de 1,5% para a economia de Portugal até o ano de 2027. O estudo analisa tendências de consumo, digitalização dos pagamentos e o panorama macroeconômico europeu. Apesar dos desafios globais, a estabilização do consumo interno deve impulsionar a recuperação gradual. Os dados servem como referência estratégica para investidores e empresas que atuam no mercado português.","link":"https://meiosepublicidade.pt/2026/12/18/mastercard-preve-crescimento-de-15-da-economia-portuguesa-em-2027","categoria":"ECONOMIA","lang":"pt"},{"fonte":"G1","pais":"Brasil","titulo":"Inteligência artificial na matemática é eleita o maior avanço científico de 2026 pela revista Science","resumo":"A prestigiada revista Science escolheu a aplicação de modelos de IA na resolução de problemas matemáticos complexos como a maior conquista científica do ano. As ferramentas automatizadas conseguiram demonstrar teoremas históricos e encontrar padrões inéditos que desafiavam especialistas há décadas. O avanço estabelece um novo paradigma para o método científico, integrando tecnologia de ponta e matemática pura.","link":"https://g1.globo.com/educacao/noticia/2026/12/17/ia-na-matematica-maior-avanco-cientifico-de-2026-revista-science.ghtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"University of Houston","pais":"Estados Unidos","titulo":"Pesquisa Apoiada pela UH Energy Explora Nova Tecnologia de Resfriamento para Reduzir o Consumo de Energia em Data Centers","resumo":"Cientistas e engenheiros estão desenvolvendo um sistema inovador de refrigeração voltado para infraestruturas de dados de alta demanda. A nova tecnologia visa combater o consumo vertiginoso de eletricidade impulsionado pelo crescimento do processamento em nuvem e da inteligência artificial. Os testes preliminares indicam uma eficiência energética superior sem comprometer o desempenho dos servidores. A solução representa um passo crucial para tornar o setor de tecnologia mais sustentável ecologicamente.","link":"https://www.uh.edu/energy/news/stories/2026/data-center-cooling-uh0energy-study-2026.php","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Le Monde.fr","pais":"França","titulo":"Jornalista Serge Moati, histórico observador da política francesa, falece","resumo":"O jornalismo francês perdeu Serge Moati, reconhecido observador de longa data dos bastidores e dinâmicas políticas do país. Moati destacou-se por documentários impactantes e programas televisivos de ampla repercussão nacional. Seu trabalho ajudou a moldar a percepção pública sobre grandes eventos e líderes franceses. A notícia de sua morte gerou comoção na imprensa e entre lideranças de diversos espectros políticos.","link":"https://www.lemonde.fr/disparitions/article/2026/12/17/le-journaliste-serge-moati-observateur-de-longue-date-de-la-vie-politique-francaise-est-mort_6822586_3382.html","categoria":"SOCIEDADE","lang":"pt"},{"fonte":"Politics.co.uk","pais":"Inglaterra","titulo":"Sistema de exames da Inglaterra precisa lidar com a inteligência artificial","resumo":"O sistema educacional e de exames da Inglaterra enfrenta o desafio urgente de se adaptar ao avanço rápido da inteligência artificial. Especialistas alertam que as ferramentas de IA generativa exigem revisões profundas nas formas de avaliação acadêmica tradicionais. A integração dessas novas tecnologias pode transformar a aprendizagem, mas exige regras claras para conter fraudes. O debate destaca a necessidade de modernizar as diretrizes pedagógicas para preparar os estudantes para o futuro.","link":"https://www.politics.co.uk/2026/12/englands-exam-system-needs-to-reckon-with-artificial-intelligence/","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"Madrid Norte 24 horas","pais":"Espanha","titulo":"Tres Cantos celebrará em 2027 o Ano da Ciência e da Inovação com amplo programa de atividades","resumo":"O município espanhol de Tres Cantos anunciou que o ano de 2027 será dedicado a celebrar a ciência e a inovação tecnológica na região. A programação incluirá eventos educativos, congressos científicos e exibições para aproximação entre o público e as empresas do setor. O objetivo principal é consolidar a cidade como um polo tecnológico e científico de referência na Espanha. A iniciativa pretende atrair investimentos e incentivar novas vocações científicas nos jovens.","link":"https://www.madridnorte24horas.com/tres-cantos/tres-cantos-celebrara-2027-ano-ciencia-innovacion-amplio-programa-actividades/20261218094921133617.html","categoria":"CIÊNCIA E INOVAÇÃO","lang":"pt"},{"fonte":"株式会社共同通信社","pais":"Japão","titulo":"MetaMoJi utiliza IA para aumentar a eficiência na criação de documentos e transferência de técnicas na construção civil","resumo":"A empresa MetaMoJi está promovendo a eficiência na documentação de obras de engenharia por meio de sistemas avançados de IA. A tecnologia permite reduzir drasticamente as horas dedicadas a tarefas administrativas manuais no canteiro de obras. Além de economizar recursos, o sistema auxilia na transferência de conhecimentos técnicos entre gerações de profissionais. Essa abordagem ajuda o setor a enfrentar a escassez estrutural de trabalhadores qualificados.","link":"https://www.kyodo.co.jp/news/2026-12-18_4057748/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"中国科学院","pais":"China","titulo":"Pesquisadores desenvolvem técnica inédita para visualizar peneiras moleculares após dez anos de estudos","resumo":"Um grupo de cientistas chineses dedicou uma década de pesquisas para criar um método inovador de visualização de estruturas moleculares. A novidade funciona como uma lente de alta precisão capaz de observar detalhadamente o comportamento de peneiras moleculares. Essa descoberta tem potencial para revolucionar processos industriais na área de química e refino de materiais. O avanço destaca o compromisso de longo prazo da ciência chinesa com a pesquisa fundamental.","link":"https://www.cas.cn/cm/202612/t20261218_5126672.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Inc42","pais":"Índia","titulo":"Dream11 inicia nova fase com plataforma de inteligência artificial para fãs de esportes","resumo":"A plataforma de esportes fantasia Dream11 está lançando uma nova infraestrutura baseada em inteligência artificial para transformar a experiência dos torcedores. O sistema oferecerá análises preditivas, estatísticas personalizadas e conteúdos interativos em tempo real para milhões de usuários. Com essa inovação, a empresa busca consolidar sua liderança no ecossistema de tecnologia esportiva e entretenimento digital na Índia.","link":"https://inc42.com/buzz/dream11-to-begin-new-innings-with-ai-platform-for-sports-fans/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"O Mirante","pais":"Portugal","titulo":"Tomar quer ser centro de inovação tecnológica com investimento dinamarquês","resumo":"O município de Tomar está atraindo novos investimentos internacionais vindos da Dinamarca com o objetivo de se consolidar como um polo tecnológico. A iniciativa busca fomentar o ecossistema local de startups, criar empregos altamente qualificados e atrair talentos do setor de tecnologia. O projeto prevê a criação de infraestruturas modernas para apoiar a transição digital na região. Com isso, a cidade visa posicionar Portugal no mapa europeu do empreendedorismo inovador.","link":"https://omirante.pt/economia/2026-12-18-tomar-quer-ser-centro-de-inovacao-tecnologica-com-investimento-dinamarques-a38e9807","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"www.gov.br","pais":"Brasil","titulo":"LNCC e Abin criarão IA brasileira utilizando o acervo da Biblioteca Nacional","resumo":"O Laboratório Nacional de Computação Científica e a Agência Brasileira de Inteligência se uniram para desenvolver um modelo soberano de inteligência artificial. O projeto utilizará a rica base de dados digitalizada da Biblioteca Nacional para treinar um sistema focado na cultura e linguagem do Brasil. A iniciativa busca fortalecer a autonomia tecnológica nacional e proteger o patrimônio histórico do país no cenário digital.","link":"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/lncc-e-abin-criarao-ia-brasileira-com-acervo-da-biblioteca-nacional","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Nasdaq","pais":"Estados Unidos","titulo":"Micron Technology Registra Resultados Recordes no Primeiro Trimestre do Ano Fiscal de 2027","resumo":"A fabricante de semicondutores Micron superou as expectativas do mercado ao divulgar um faturamento recorde em seu relatório financeiro recente. O avanço surpreendente foi impulsionado pela demanda global aquecida por chips de memória de alto desempenho voltados para IA. O desempenho financeiro positivo reflete a consolidação da empresa na cadeia global de suprimentos tecnológicos. Investidores comemoraram os dados, sinalizando forte otimismo para a continuidade do crescimento do setor.","link":"https://www.nasdaq.com/articles/micron-technology-inc-reports-record-results-first-quarter-fiscal-2027","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"The Guardian","pais":"Inglaterra","titulo":"Grã-Bretanha é atingida por mais de 100 ciberataques por semana, afirma órgão fiscalizador","resumo":"Relatórios de órgãos fiscalizadores revelam que a Grã-Bretanha enfrenta mais de uma centena de ataques cibernéticos a cada semana. Essas ofensivas digitais visam infraestruturas críticas, órgãos governamentais e empresas privadas de grande porte. O aumento vertiginoso das ameaças ressalta a vulnerabilidade dos sistemas de segurança da informação no país. Autoridades pedem investimentos urgentes em defesa cibernética para proteger dados sensíveis e manter a estabilidade nacional.","link":"https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"Motorsport.com España","pais":"Espanha","titulo":"Nissan levará sua tecnologia e-4ORCE para a Fórmula E como laboratório de corridas no Gen4","resumo":"A Nissan anunciou a incorporação de sua renomada tecnologia de tração nas quatro rodas e-4ORCE na quarta geração dos carros da Fórmula E. O campeonato servirá como um rigoroso laboratório de testes em condições extremas de competição automobilística. Os dados coletados na pista ajudarão no desenvolvimento contínuo de veículos elétricos de passeio da marca. Essa estratégia reforça a ponte entre o esporte a motor e a inovação em mobilidade sustentável.","link":"https://es.motorsport.com/formula-e/news/nissan-tecnologia-e4orce-formulae-gen4/10883473/","categoria":"MOBILIDADE","lang":"pt"},{"fonte":"経済産業省","pais":"Japão","titulo":"Projeto FRONTia iniciará a disponibilização de modelos fundamentais multimodais voltados para robôs e IA física","resumo":"O Projeto FRONTia começará a disponibilizar em 2026 modelos de fundação multimodais desenvolvidos especialmente para a IA física e robótica. A plataforma visa fornecer uma base tecnológica capaz de integrar percepção sensorial avançada e controle de robôs no mundo real. A iniciativa pretende acelerar a automação inteligente em diversos setores da indústria e serviços. O avanço representa um passo estratégico para consolidar a presença da robótica de última geração no cotidiano.","link":"https://www.meti.go.jp/press/2026/12/20261218004.html","categoria":"ROBÓTICA","lang":"pt"},{"fonte":"Baidu AI Cloud","pais":"China","titulo":"Chamadas de modelos multimodais de inteligência artificial registram forte aumento no mercado","resumo":"O volume de utilização de grandes modelos de inteligência artificial multimodal apresentou um crescimento expressivo recentemente. O fenômeno reflete avanços técnicos consistentes e a rápida adoção dessas ferramentas por diversos setores comerciais. A análise de mercado indica uma reconfiguração na concorrência entre empresas de tecnologia e desenvolvedores de software. Esse aumento expressivo impulsiona novos investimentos em infraestrutura e inovação em IA.","link":"https://intl.cloud.baidu.com/zh/article/8943333","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Expresso","pais":"Portugal","titulo":"Empresa da Madeira produz os primeiros robôs humanoides portugueses","resumo":"Uma empresa sediada na Região Autónoma da Madeira desenvolveu os primeiros robôs humanoides fabricados inteiramente em Portugal. O projeto representa um marco importante para a indústria de robótica do país, demonstrando capacidade de inovação de ponta. Os dispositivos utilizam inteligência artificial avançada para executar tarefas complexas de forma autônoma. O avanço abre novas oportunidades comerciais e consolida a tecnologia nacional no cenário global.","link":"https://expresso.pt/economia/2026-12-17-empresa-da-madeira-produz-os-primeiros-robos-humanoides-portugueses-64207570","categoria":"ROBÓTICA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Projeto de regulamentação da IA no Brasil avança no Congresso Nacional","resumo":"O Poder Legislativo brasileiro deu passos significativos na tramitação da proposta de lei que estabelece regras para o desenvolvimento e uso da inteligência artificial. O texto abrange mecanismos de transparência, gestão de riscos algorítmicos e forte proteção para direitos autorais de criadores. A medida busca equilibrar a atração de investimentos tecnológicos com a segurança jurídica e a defesa dos direitos dos cidadãos.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/projeto-que-regulamenta-ia-no-brasil-avanca-no-congresso-entenda-modelo-de-controle-e-protecao-de-direitos-autorais.ghtml","categoria":"LEGISLAÇÃO","lang":"pt"},{"fonte":"ABC7 Los Angeles","pais":"Estados Unidos","titulo":"Condado de Riverside Expande Uso de Grappler para Parar Perseguições Perigosas com Taxa de Sucesso de 90%","resumo":"As autoridades policiais do Condado de Riverside decidiram ampliar o uso da tecnologia Grappler em viaturas patrulha para interceptar veículos em fuga. O dispositivo mecânico se fixa à roda traseira do automóvel suspeito, permitindo uma parada controlada e extremamente segura. Com uma taxa de sucesso reportada em torno de noventa por cento, a ferramenta reduziu drasticamente acidentes graves em vias públicas. A inovação tecnológica vem sendo adotada por outras jurisdições como padrão para segurança viária.","link":"https://abc7.com/story/riverside-county-expands-use-grappler-technology-stop-dangerous-chases-citing-90-success-rate/20172990/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"The Telegraph","pais":"Inglaterra","titulo":"Graduados descobrem que seus diplomas perdem valor enquanto a IA elimina empregos de programação","resumo":"Recém-formados em áreas de tecnologia estão enfrentando um mercado de trabalho severamente impactado pela automação e inteligência artificial. A rápida evolução das ferramentas de IA reduziu a demanda por programadores em início de carreira, desvalorizando os diplomas tradicionais. Muitos jovens profissionais agora precisam se requalificar para buscar funções estratégicas que exijam habilidades além da escrita de código básico. O cenário acende o alerta sobre o futuro do ensino superior na era da automação digital.","link":"https://www.telegraph.co.uk/business/2026/12/18/computer-science-degrees-become-useless-ai-kills-off-coding/","categoria":"MERCADO","lang":"pt"},{"fonte":"LOS40","pais":"Espanha","titulo":"A tecnologia da Dreame que você não conhecia: testamos sua entrada na cozinha com resultado surpreendente","resumo":"A marca Dreame, tradicionalmente conhecida por seus robôs aspiradores e eletrodomésticos de limpeza, expandiu sua atuação para a linha de eletrodomésticos de cozinha. Novos testes de produtos revelam que a empresa aplicou sua engenharia e sensores inteligentes para otimizar o preparo de alimentos. Os resultados demonstraram alta precisão, eficiência energética e design funcional para os consumidores. O movimento marca a consolidação da empresa no ecossistema de casas inteligentes.","link":"https://los40.com/2026/12/21/la-tecnologia-de-dreame-que-no-conocias-probamos-su-salto-a-la-cocina-y-el-resultado-es-espectacular/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"科学技術振興機構（JST）","pais":"Japão","titulo":"ARPA-E anuncia até 30 milhões de dólares para apoiar tecnologia de geração geotérmica de ultra-alta temperatura","resumo":"A agência governamental ARPA-E revelou um programa de investimento de até 30 milhões de dólares focado em energia geotérmica. O financiamento é voltado para o desenvolvimento de sistemas de carga base que operam em temperaturas extremamente elevadas. Essa abordagem promete fornecer energia limpa, renovável e ininterrupta em larga escala para a rede elétrica. O projeto busca superar os limites técnicos atuais e viabilizar a exploração de fontes profundas da Terra.","link":"https://www.jst.go.jp/crds/kaigaikiji/20261218-06.html","categoria":"ENERGIA","lang":"pt"},{"fonte":"国际科技创新中心","pais":"China","titulo":"Equipe chinesa alcança avanço em refrigeração de microkelvin aproximando-se do zero absoluto","resumo":"Cientistas da equipe de Huairou conseguiram alcançar um novo patamar em tecnologia de refrigeração atingindo a faixa de microkelvin. A conquista permite aproximar sistemas experimentais extremamente perto do zero absoluto com grande estabilidade. Esse marco técnico é essencial para o progresso em física quântica e desenvolvimento de novos materiais supercondutores. O resultado posiciona a China na vanguarda da pesquisa em baixíssimas temperaturas.","link":"https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202612/t20261218_270065.html","categoria":"FÍSICA","lang":"pt"},{"fonte":"Expresso","pais":"Portugal","titulo":"Empresa da Madeira produz os primeiros robôs humanoides portugueses treinados para limpar quartos de hotéis","resumo":"Pioneira no setor de robótica em Portugal, uma empresa sediada na Madeira criou robôs humanoides projetados especificamente para a hotelaria. Equipados com algoritmos avançados, os dispositivos foram treinados para realizar a limpeza e arrumação de quartos de forma autônoma. A inovação visa otimizar a eficiência operacional no turismo e suprir a escassez de mão de obra no setor de hospitalidade. Trata-se de uma aplicação prática da automação inteligente no cotidiano das empresas.","link":"https://expresso.pt/economia/2026-12-17-empresa-da-madeira-produz-os-primeiros-robos-humanoides-portugueses-ja-treinados-para-limpar-quartos-nos-hoteis-64207570","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Brasil Inovador","pais":"Brasil","titulo":"Energy Summit projeta economia de US$ 110 bilhões com uso de IA na rede elétrica","resumo":"Durante o evento Energy Summit, especialistas apresentaram estimativas de que a automação inteligente pode gerar um alívio financeiro bilionário no setor energético global. A aplicação de algoritmos preditivos permite otimizar o fluxo de distribuição de eletricidade e prevenir falhas na infraestrutura existente. Além do impacto financeiro positivo, a tecnologia impulsiona a integração de fontes renováveis à matriz energética mundial.","link":"https://brasilinovador.com.br/energy-summit-projeta-economia-de-us-110-bi-com-inteligencia-artificial-na-rede-eletrica/","categoria":"ENERGIA","lang":"pt"},{"fonte":"UT San Antonio Today","pais":"Estados Unidos","titulo":"Programa USAA Ascent Scholars Prepara Estudantes para Carreiras em Tecnologia","resumo":"Uma nova iniciativa educacional está capacitando estudantes de diversas origens para ingressarem no mercado de trabalho tecnológico. O programa oferece treinamento prático, mentoria corporativa e acesso a qualificações exigidas pelas grandes empresas de tecnologia. O foco central é preencher a lacuna de talentos em áreas críticas como cibersegurança e desenvolvimento de software. A expectativa é formar centenas de novos profissionais qualificados nos próximos anos.","link":"https://news.utsa.edu/2026/12/usaa-ascent-scholars-program-prepares-students-for-technology-careers/","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"ESA","pais":"Inglaterra","titulo":"Pesquisadores avançam na ciência do sistema terrestre no EarthCODE Hackathon","resumo":"Pesquisadores e cientistas se reuniram no EarthCODE Hackathon para desenvolver soluções inovadoras voltadas ao estudo da Terra. O evento promoveu a colaboração multidisciplinar usando grandes volumes de dados e inteligência artificial para mapear mudanças ambientais. As ferramentas criadas ajudam a prever eventos climáticos e a aprimorar a gestão de recursos naturais no planeta. A iniciativa reforça a importância da tecnologia de código aberto no avanço da pesquisa científica global.","link":"https://www.esa.int/ga/articles/about-us/directorates/earth-observation-programmes/futureeo/researchers-advance-earth-system-science-at-earthcode-hackathon","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"SegurosNews","pais":"Espanha","titulo":"Benjamin Funk (Acrisure): A tecnologia e a IA serão decisivas para competir no mercado de seguros do futuro","resumo":"Em entrevista sobre o futuro do mercado segurador, Benjamin Funk, executivo da Acrisure, destacou que a inteligência artificial será o principal diferencial competitivo da indústria. A adoção de ferramentas preditivas e análise de dados massiva deve revolucionar a precificação de riscos e o atendimento aos clientes. Empresas que não adaptarem seus processos à transformação digital correm o risco de perder relevância rapidamente. O setor avança rumo a uma personalização sem precedentes nos serviços prestados.","link":"https://segurosnews.com/mediacion/benjamin-funk-acrisure-la-tecnologia-y-la-ia-seran-decisivas-para-competir-en-el-seguro-del-futuro","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"科学技術振興機構（JST）","pais":"Japão","titulo":"JST-CRDS e Ministério da Educação divulgam relatório do simpósio sobre IA para a ciência","resumo":"O relatório oficial do simpósio público sobre inteligência artificial aplicada à ciência foi lançado em parceria pela JST-CRDS e pelo MEXT. O documento reúne as principais discussões sobre o papel da IA em revolucionar métodos de pesquisa e acelerar descobertas científicas. Também foram abordadas estratégias nacionais para fomentar parcerias entre cientistas e desenvolvedores de tecnologia. A publicação estabelece diretrizes cruciais para o ecossistema científico do país nos próximos anos.","link":"https://www.jst.go.jp/crds/report/CRDS-FY2026-SY-03.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"新华网","pais":"China","titulo":"Tecnologia de interferência supercondutora atômica traz novas pistas para a física de alta temperatura","resumo":"Pesquisadores desenvolveram uma técnica de interferência supercondutora em escala atômica para investigar mecanismos físicos complexos. A inovação oferece dados inéditos sobre o comportamento de materiais supercondutores de alta temperatura. O avanço pode abrir caminhos para a criação de componentes eletrônicos mais eficientes e sistemas de transmissão de energia sem perdas. A descoberta é vista como um importante passo para desvendar mistérios duradouros da física da matéria condensada.","link":"https://www.news.cn/liangzi/20261218/d65147c51d62482592f2051e389bfbca/c.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Expresso","pais":"Portugal","titulo":"Fujitsu quer instalar computador quântico em Portugal","resumo":"A multinacional de tecnologia Fujitsu planeja instalar uma infraestrutura de computação quântica em território português. A iniciativa visa impulsionar pesquisas científicas avançadas e acelerar o desenvolvimento de soluções industriais complexas. Caso seja concretizado, o projeto colocará Portugal na vanguarda do processamento de dados de altíssima velocidade na Europa. A parceria promete fortalecer a colaboração entre a indústria tecnológica e os centros acadêmicos locais.","link":"https://expresso.pt/economia/2026-12-17-fujitsu-quer-instalar-computador-quantico-em-portugal-8f21ee62","categoria":"COMPUTAÇÃO QUÂNTICA","lang":"pt"},{"fonte":"R7 Esportes","pais":"Brasil","titulo":"Entenda como a tecnologia de simuladores da F1 virtual impacta as corridas reais","resumo":"Os simuladores de corrida de alta precisão deixaram de ser meros jogos para se tornarem pilares vitais no desenvolvimento dos carros da Fórmula 1 moderna. As equipes utilizam sistemas virtuais com telemetria avançada para testar ajustes aerodinâmicos e treinar pilotos antes de irem para as pistas reais. Essa convergência entre o ambiente digital e a engenharia automotiva demonstra a força da tecnologia no esporte a motor.","link":"https://esportes.r7.com/prisma/entre-curvas/f1-virtual-ajuda-a-formula-1-real-entenda-como-funciona-tecnologia-de-simuladores-18122026/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"6,200 Newly Discovered Objects Are Crossing the Solar System","resumo":"A large number of new celestial bodies has been identified crossing the borders of our Solar System using advanced telescopes. The discovery opens new paths to understand the formation and evolution of planets and asteroids in our cosmic neighborhood. Scientists believe that the study of these objects will help answer fundamental questions about the origin of the cosmos and long-term orbital dynamics.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/6200-objetos-recem-descobertos-estao-cruzando-o-sistema-solar.shtml","categoria":"ASTRONOMY","lang":"en"},{"fonte":"Technology Networks","pais":"United States","titulo":"Blueberry Consumption Increases Blood Flow to Brain Regions Linked to Cognition","resumo":"A new scientific study has revealed that the inclusion of blueberries in the daily diet can significantly improve brain health in a natural way. Researchers observed a notable increase in blood flow to areas associated with memory and cognitive processing. This finding reinforces the importance of flavonoids in preventing age-related cognitive decline. The impact of this research could guide future nutritional recommendations focused on neurological well-being.","link":"https://www.technologynetworks.com/tn/news/eating-blueberries-increases-blood-flow-to-brain-regions-linked-to-cognition-419178","categoria":"SCIENCE","lang":"en"},{"fonte":"maville.com","pais":"France","titulo":"INFOGRAPHIC: Why the French Economy Will Continue at a Slow Pace in Early 2027","resumo":"Recent economic analyses indicate that France will maintain a slowed growth trajectory at the beginning of 2027. The scenario reflects fiscal challenges, uncertainties in domestic consumption, and European market fluctuations. Experts highlight the direct impacts on private investments and job creation. The projection reinforces the urgency of structural reforms to revitalize the country's productive dynamism.","link":"https://vannes.maville.com/actu/actudet_-infographie-pourquoi-l-economie-francaise-va-continuer-a-tourner-au-ralenti-en-debut-d-annee-2027_54135-7618458_actu.Htm","categoria":"ECONOMY","lang":"en"},{"fonte":"University of Aberdeen","pais":"England","titulo":"University Secures £500k to Develop Next-Generation Ocean Carbon Monitoring Technology","resumo":"The university has secured significant funding of 500,000 pounds to boost innovation in marine environmental monitoring. The project aims to create cutting-edge sensors capable of measuring carbon levels in the oceans with greater precision and efficiency. This technology will help researchers better understand the impact of climate change on aquatic ecosystems. Furthermore, the initiative strengthens the UK's position at the forefront of global science and sustainability.","link":"https://www.abdn.ac.uk/news/26789/","categoria":"SCIENCE","lang":"en"},{"fonte":"ABC","pais":"Spain","titulo":"ORTOPRO 3D Combines Technology, Training, and Autonomy to Help People with Disabilities","resumo":"The ORTOPRO 3D initiative emerges as an innovative proposal to transform the production of orthoses and prostheses through additive manufacturing. The project combines the use of advanced 3D printing with technical training and a focus on the autonomy of end-users. This approach reduces manufacturing costs and accelerates the delivery of personalized devices. The social and technological impact promises to significantly improve the quality of life for people with disabilities.","link":"https://www.abc.es/sociedad/ortopro-une-tecnologia-formacion-autonomia-ayudar-personas-20261218110010-nt.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Handelsblatt","pais":"Germany","titulo":"Technology: How Peter Thiel and the Tech Bros Misunderstand Their Master Thinker","resumo":"The influence of philosopher René Girard on prominent Silicon Valley figures, such as Peter Thiel, has strongly shaped the ideological vision of modern technology. However, analysts point out that the interpretation adopted by these executives distorts the fundamental concepts of original mimetic theory. Instead of using philosophy to mitigate destructive disputes, the technological elite uses it to justify monopolies and the unbridled pursuit of power. This intellectual appropriation raises important debates about the ethics and social impact of large global corporations.","link":"https://www.handelsblatt.com/technik/technologie-wie-peter-thiel-und-die-tech-bros-ihren-vordenker-missverstehen/100239876.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"TBS NEWS DIG","pais":"Japan","titulo":"Hiroshima Construction Company Holds University Classes to Present AI and Cutting-Edge DX Technologies","resumo":"A construction company from the Hiroshima region has initiated traveling classes at universities in partnership with academia and government. The objective is to introduce students to the practical use of remote operation and artificial intelligence in infrastructure. The initiative seeks to combat the severe labor shortage and increase productivity in the construction sector. Consequently, it aims to accelerate digital transformation and attract new talent to engineering.","link":"https://newsdig.tbs.co.jp/articles/-/3168574?display=1","categoria":"INNOVATION","lang":"en"},{"fonte":"South China Morning Post","pais":"China","titulo":"China Issues Guidelines for Breakthroughs in Nuclear Technology by 2035","resumo":"China has published new strategic guidelines focused on the development and innovation of nuclear technology in the coming years. The plan establishes clear goals to achieve breakthroughs in safety, energy efficiency, and new industrial applications by the year 2035. The initiative aims to strengthen the country's technological autonomy in the clean energy and high-tech sectors. The expected impact includes accelerating the energy transition and advancing national scientific research.","link":"https://www.scmp.com/economy/china-economy/article/3378612/china-sets-out-ambitions-nuclear-technology-breakthroughs-guidelines","categoria":"NUCLEAR TECHNOLOGY","lang":"en"},{"fonte":"ANI News","pais":"India","titulo":"Two Major Semiconductor Material Manufacturers Commit to Manufacturing in India, Says Vaishnaw","resumo":"Minister Ashwini Vaishnaw announced that two major global semiconductor material companies have committed to establishing manufacturing units in India. This initiative reinforces the country's ambition to become a global hub in the chip supply chain and cutting-edge technology. The move promises to attract significant investments, generate skilled jobs, and boost local technological infrastructure in the coming years.","link":"https://www.aninews.in/news/business/two-major-semiconductor-material-manufacturers-commit-to-manufacturing-in-india-vaishnaw20261218150821/","categoria":"SEMICONDUCTORS","lang":"en"},{"fonte":"Jornal Económico","pais":"Portugal","titulo":"AI and Cybersecurity in Finance: Protecting Systems Requires More Than Technology","resumo":"The growing integration of artificial intelligence in the financial sector brings operational advancements, but also expands the surface of cyber attacks. To ensure system security, experts point out that isolated technological tools are not enough. It is essential to combine intelligent automation, rigorous governance, and continuous human training. This integrated model aims to mitigate financial risks and protect sensitive data against sophisticated threats.","link":"https://news.google.com/rss/articles/CBMivgFBVV95cUxPZFFSQTJ3WlNNS0FMNHRKTmtXNFhtYzhUN2E1TkxvN1NzNWM0ZlRKNlBYcDA3Qi1vZDMyTEZGTVBacE1HQnFSN1AtbVo5RnlZXzJmdlI3aC1IVV81SFFxTEc2d0t5bk5pLVlNMTRUZGhwZUtJbnFmbHB2NkItb3B5bDB0bkdxVUVsRVZlUWhucnVHMnlBT282M0Q5Y25VTjdNYUFzVlhWZVVvY0E1bFhKV2Q0el9ydV85bFlnZC1R?oc=5","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Anthropic Offers $100 Million for Validation of Biological Hypotheses Generated by AI","resumo":"Artificial intelligence company Anthropic has announced a massive investment fund intended for researchers who can practically prove scientific hypotheses. The primary focus of the initiative is the field of molecular biology and medicine, whose theories were autonomously formulated by its language models. The measure aims to accelerate the advancement of treatments and validate the application of AI in cutting-edge scientific research.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/anthropic-oferece-us-100-mi-para-quem-ajudar-a-comprovar-hipoteses-na-area-da-biologia-formuladas-por-sua-ia.ghtml","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"BBC","pais":"United States","titulo":"Anthropic Offers $100 Million in Grants to Test AI-Generated Biology","resumo":"Artificial intelligence startup Anthropic has announced a massive fund aimed at boosting research at the intersection of technology and biology. The main objective is to evaluate and experimentally validate biological hypotheses developed by advanced AI models. The initiative promises to accelerate drug discovery and the understanding of complex biological systems. Experts consider this investment a decisive milestone for the advancement of modern biotechnology.","link":"https://www.bbc.com/news/articles/cq8e00j065nro","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"L'Humanité","pais":"France","titulo":"Serge Moati, Influential French Journalist and Political Analyst, Passes Away","resumo":"Renowned journalist and filmmaker Serge Moati, one of the best-known figures in political coverage in France, has passed away. Throughout his vast career, he documented decisive historical moments and crucial debates of the French republic. Several public personalities and communication professionals paid tribute to his legacy. His trajectory remains a benchmark of depth and rigor in the analysis of the public scene.","link":"https://www.humanite.fr/carnet/audiovisuel-public/mort-de-serge-moati-journaliste-et-observateur-de-la-vie-politique-francaise","categoria":"SOCIETY","lang":"en"},{"fonte":"Fortune","pais":"England","titulo":"Inside Europe's Fight to Protect the Technology Behind Its Chipmaking Edge","resumo":"Europe is stepping up its efforts to safeguard the critical technologies underpinning its semiconductor industry. In the face of growing geopolitical tensions, the continent seeks to protect intellectual property and essential supply chains. The initiative aims to guarantee European technological sovereignty in a highly competitive and strategic global market. Experts warn that losing this advantage could compromise industrial innovation and the region's security.","link":"https://fortune.com/2026/12/18/inside-europes-fight-to-protect-technology-behind-chipmaking-edge-zeiss/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Microsoft Source","pais":"Spain","titulo":"BBVA Technology Launches ELIA, a Microsoft-Powered AI Assistant to Streamline Internal Processes","resumo":"BBVA Technology has introduced ELIA, a new artificial intelligence-based virtual assistant developed in partnership with Microsoft. The tool was designed to optimize queries and internal workflows for more than 3,700 company employees. The system integrates natural language capabilities to resolve operational questions and automate repetitive tasks. The measure reflects the growing commitment of the banking and IT sector to the practical use of corporate AI.","link":"https://news.microsoft.com/source/emea/features/bbva-technology-lanza-elia-su-asistente-de-ia-con-tecnologia-microsoft-que-agiliza-las-consultas-y-gestiones-internas-de-sus-3-700-profesionales/?lang=es","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"ビジネスネットワーク","pais":"Japan","titulo":"NTT develops band expansion technology and multiplies fiber optic capacity by five","resumo":"NTT announced the successful development of a technology that leverages the S and U bands for wavelength expansion. This innovation makes it possible to increase data transmission capacity in existing fiber-optic networks by about five times. The solution eliminates the need to install new large-scale physical cables, optimizing investments. The innovation is essential to support the continuous growth of global data traffic.","link":"https://businessnetwork.jp/article/39192/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"中国新闻网","pais":"China","titulo":"Chinese reusable rocket successfully completes vertical takeoff and landing test","resumo":"Another reusable rocket model developed in China has successfully completed technological validation tests for vertical takeoff and landing. The test represents a crucial step toward consolidating more sustainable and lower-cost space capabilities in the country. This achievement reinforces the space technology race and the operational independence of Chinese launch vehicles. The system is expected to be integrated into future commercial and exploration missions.","link":"https://www.chinanews.com.cn/gn/2026/12-18/10750980.shtml","categoria":"SPACE TECHNOLOGY","lang":"en"},{"fonte":"Business Standard","pais":"India","titulo":"Chandigarh University, in collaboration with ISRO, launches Satellite Technology Bootcamp 2026","resumo":"Chandigarh University has launched a bootcamp focused on satellite technology in partnership with the Indian space agency ISRO. The program is designed to train the next generation of students and researchers in aerospace engineering and microsatellites. The initiative aims to strengthen India's technological capabilities and develop highly skilled talent for the country's growing space industry.","link":"https://www.business-standard.com/content/press-releases-ani/chandigarh-university-in-collaboration-with-isro-launches-satellite-technology-boot-camp-2026-to-nurture-next-generation-space-innovators-126121800448_1.html","categoria":"SPACE SCIENCE","lang":"en"},{"fonte":"Meios \u0026 Publicidade","pais":"Portugal","titulo":"Mastercard forecasts 1.5% growth for the Portuguese economy in 2027","resumo":"Projections released by Mastercard indicate a moderate growth of 1.5% for Portugal's economy through 2027. The study analyzes consumption trends, payment digitization, and the European macroeconomic outlook. Despite global challenges, the stabilization of domestic consumption is expected to drive a gradual recovery. The data serves as a strategic benchmark for investors and companies operating in the Portuguese market.","link":"https://meiosepublicidade.pt/2026/12/18/mastercard-preve-crescimento-de-15-da-economia-portuguesa-em-2027","categoria":"ECONOMY","lang":"en"},{"fonte":"G1","pais":"Brazil","titulo":"Artificial intelligence in mathematics voted Science magazine's biggest scientific breakthrough of 2026","resumo":"The prestigious Science magazine has chosen the application of AI models to solve complex mathematical problems as the biggest scientific achievement of the year. The automated tools managed to prove historical theorems and find unprecedented patterns that had challenged experts for decades. This advancement establishes a new paradigm for the scientific method, integrating cutting-edge technology with pure mathematics.","link":"https://g1.globo.com/educacao/noticia/2026/12/17/ia-na-matematica-maior-avanco-cientifico-de-2026-revista-science.ghtml","categoria":"SCIENCE","lang":"en"},{"fonte":"University of Houston","pais":"United States","titulo":"UH Energy-Backed Research Explores New Cooling Technology to Reduce Data Center Energy Consumption","resumo":"Scientists and engineers are developing an innovative cooling system aimed at high-demand data infrastructures. The new technology aims to combat skyrocketing electricity consumption driven by the growth of cloud computing and artificial intelligence. Preliminary tests indicate superior energy efficiency without compromising server performance. The solution represents a crucial step toward making the technology sector more environmentally sustainable.","link":"https://www.uh.edu/energy/news/stories/2026/data-center-cooling-uh0energy-study-2026.php","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Le Monde.fr","pais":"France","titulo":"Journalist Serge Moati, long-time observer of French politics, passes away","resumo":"French journalism has lost Serge Moati, a renowned long-term observer of the country's political backstage and dynamics. Moati stood out for impactful documentaries and television programs of wide national resonance. His work helped shape public perception of major events and French leaders. The news of his death caused a stir in the press and among leaders across various political spectrums.","link":"https://www.lemonde.fr/disparitions/article/2026/12/17/le-journaliste-serge-moati-observateur-de-longue-date-de-la-vie-politique-francaise-est-mort_6822586_3382.html","categoria":"SOCIETY","lang":"en"},{"fonte":"Politics.co.uk","pais":"England","titulo":"England's exam system needs to reckon with artificial intelligence","resumo":"England's educational and examination system faces the urgent challenge of adapting to the rapid advancement of artificial intelligence. Experts warn that generative AI tools require profound revisions in traditional forms of academic assessment. The integration of these new technologies can transform learning, but demands clear rules to curb cheating. The debate highlights the need to modernize pedagogical guidelines to prepare students for the future.","link":"https://www.politics.co.uk/2026/12/englands-exam-system-needs-to-reckon-with-artificial-intelligence/","categoria":"EDUCATION","lang":"en"},{"fonte":"Madrid Norte 24 horas","pais":"Spain","titulo":"Tres Cantos to celebrate 2027 as the Year of Science and Innovation with a broad program of activities","resumo":"The Spanish municipality of Tres Cantos announced that 2027 will be dedicated to celebrating science and technological innovation in the region. The program will include educational events, scientific congresses, and exhibitions to bring the public and sector companies closer together. The main objective is to consolidate the city as a benchmark technological and scientific hub in Spain. The initiative aims to attract investment and encourage new scientific vocations among young people.","link":"https://www.madridnorte24horas.com/tres-cantos/tres-cantos-celebrara-2027-ano-ciencia-innovacion-amplio-programa-actividades/20261218094921133617.html","categoria":"SCIENCE AND INNOVATION","lang":"en"},{"fonte":"株式会社共同通信社","pais":"Japan","titulo":"MetaMoJi uses AI to increase document creation efficiency and technical transfer in construction","resumo":"MetaMoJi is promoting efficiency in engineering project documentation through advanced AI systems. The technology makes it possible to drastically reduce the hours dedicated to manual administrative tasks on the construction site. In addition to saving resources, the system helps transfer technical knowledge between generations of professionals. This approach helps the sector tackle the structural shortage of skilled workers.","link":"https://www.kyodo.co.jp/news/2026-12-18_4057748/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"中国科学院","pais":"China","titulo":"Researchers develop unprecedented technique to visualize molecular sieves after ten years of studies","resumo":"A group of Chinese scientists dedicated a decade of research to create an innovative method for visualizing molecular structures. The novelty works like a high-precision lens capable of closely observing the behavior of molecular sieves. This discovery has the potential to revolutionize industrial processes in the fields of chemistry and material refining. The advancement highlights Chinese science's long-term commitment to fundamental research.","link":"https://www.cas.cn/cm/202612/t20261218_5126672.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"Inc42","pais":"India","titulo":"Dream11 kicks off new phase with artificial intelligence platform for sports fans","resumo":"Fantasy sports platform Dream11 is launching a new artificial intelligence-based infrastructure to transform the fan experience. The system will offer predictive analytics, personalized statistics, and real-time interactive content to millions of users. With this innovation, the company seeks to consolidate its leadership in India's sports tech and digital entertainment ecosystem.","link":"https://inc42.com/buzz/dream11-to-begin-new-innings-with-ai-platform-for-sports-fans/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"O Mirante","pais":"Portugal","titulo":"Tomar aims to be a technological innovation center with Danish investment","resumo":"The municipality of Tomar is attracting new international investments from Denmark with the goal of establishing itself as a tech hub. The initiative seeks to foster the local startup ecosystem, create highly skilled jobs, and attract talent from the tech sector. The project envisions the creation of modern infrastructure to support the digital transition in the region. Through this, the city aims to position Portugal on the European map of innovative entrepreneurship.","link":"https://omirante.pt/economia/2026-12-18-tomar-quer-ser-centro-de-inovacao-tecnologica-com-investimento-dinamarques-a38e9807","categoria":"INNOVATION","lang":"en"},{"fonte":"www.gov.br","pais":"Brazil","titulo":"LNCC and Abin to create Brazilian AI using the National Library's collection","resumo":"The National Laboratory for Scientific Computing and the Brazilian Intelligence Agency have teamed up to develop a sovereign artificial intelligence model. The project will use the National Library's rich digitized database to train a system focused on Brazil's culture and language. The initiative seeks to strengthen national technological autonomy and protect the country's historical heritage in the digital landscape.","link":"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/lncc-e-abin-criarao-ia-brasileira-com-acervo-da-biblioteca-nacional","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Nasdaq","pais":"United States","titulo":"Micron Technology Posts Record Results in Fiscal First Quarter 2027","resumo":"Semiconductor manufacturer Micron exceeded market expectations by reporting record revenue in its recent financial report. The surprising surge was driven by heated global demand for high-performance memory chips aimed at AI. The positive financial performance reflects the company's consolidation in the global tech supply chain. Investors celebrated the data, signaling strong optimism for the sector's continued growth.","link":"https://www.nasdaq.com/articles/micron-technology-inc-reports-record-results-first-quarter-fiscal-2027","categoria":"BUSINESS","lang":"en"},{"fonte":"The Guardian","pais":"England","titulo":"Britain hit by more than 100 cyberattacks a week, says watchdog","resumo":"Watchdog reports reveal that Britain faces more than a hundred cyberattacks every week. These digital offensives target critical infrastructure, government agencies, and large private enterprises. The soaring increase in threats highlights the vulnerability of the nation's information security systems. Authorities are calling for urgent investments in cybersecurity to protect sensitive data and maintain national stability.","link":"https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"Motorsport.com España","pais":"Spain","titulo":"Nissan to bring its e-4ORCE technology to Formula E as a Gen4 racing laboratory","resumo":"Nissan has announced the integration of its renowned e-4ORCE all-wheel-drive technology into the fourth generation of Formula E cars. The championship will serve as a rigorous testing laboratory under extreme motorsport competition conditions. The data collected on the track will assist in the continuous development of the brand's production electric vehicles. This strategy reinforces the bridge between motorsports and sustainable mobility innovation.","link":"https://es.motorsport.com/formula-e/news/nissan-tecnologia-e4orce-formulae-gen4/10883473/","categoria":"MOBILITY","lang":"en"},{"fonte":"経済産業省","pais":"Japan","titulo":"FRONTia Project to begin offering multimodal foundational models for robots and physical AI","resumo":"The FRONTia Project will begin releasing multimodal foundation models developed especially for physical AI and robotics in 2026. The platform aims to provide a technological foundation capable of integrating advanced sensory perception and real-world robot control. The initiative intends to accelerate intelligent automation across various industrial and service sectors. This advancement represents a strategic step to consolidate the presence of next-generation robotics in everyday life.","link":"https://www.meti.go.jp/press/2026/12/20261218004.html","categoria":"ROBOTICS","lang":"en"},{"fonte":"Baidu AI Cloud","pais":"China","titulo":"Calls to multimodal artificial intelligence models register sharp increase in the market","resumo":"The usage volume of large multimodal artificial intelligence models has experienced expressive growth recently. The phenomenon reflects consistent technical advancements and the rapid adoption of these tools by various commercial sectors. Market analysis indicates a reconfiguration in the competition between technology companies and software developers. This expressive surge drives new investments in infrastructure and AI innovation.","link":"https://intl.cloud.baidu.com/zh/article/8943333","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Expresso","pais":"Portugal","titulo":"Madeira-based company produces the first Portuguese humanoid robots","resumo":"A company based in the Autonomous Region of Madeira has developed the first humanoid robots manufactured entirely in Portugal. The project represents a major milestone for the country's robotics industry, demonstrating cutting-edge innovation capacity. The devices utilize advanced artificial intelligence to perform complex tasks autonomously. This breakthrough opens new commercial opportunities and consolidates national technology on the global stage.","link":"https://expresso.pt/economia/2026-12-17-empresa-da-madeira-produz-os-primeiros-robos-humanoides-portugueses-64207570","categoria":"ROBOTICS","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"AI regulation bill in Brazil advances in the National Congress","resumo":"The Brazilian legislature has taken significant steps in advancing the proposed bill that establishes rules for the development and use of artificial intelligence. The text covers transparency mechanisms, algorithmic risk management, and strong copyright protection for creators. The measure seeks to balance the attraction of technological investments with legal certainty and the defense of citizens' rights.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/projeto-que-regulamenta-ia-no-brasil-avanca-no-congresso-entenda-modelo-de-controle-e-protecao-de-direitos-autorais.ghtml","categoria":"LEGISLATION","lang":"en"},{"fonte":"ABC7 Los Angeles","pais":"United States","titulo":"Riverside County Expands Use of Grappler to Stop Dangerous Chases with 90% Success Rate","resumo":"Law enforcement authorities in Riverside County have decided to expand the use of Grappler technology on patrol vehicles to intercept fleeing vehicles. The mechanical device attaches to the rear wheel of the suspect's automobile, allowing for a controlled and extremely safe stop. With a reported success rate of around ninety percent, the tool has drastically reduced severe accidents on public roads. The technological innovation is being adopted by other jurisdictions as a standard for road safety.","link":"https://abc7.com/story/riverside-county-expands-use-grappler-technology-stop-dangerous-chases-citing-90-success-rate/20172990/","categoria":"INNOVATION","lang":"en"},{"fonte":"The Telegraph","pais":"England","titulo":"Graduates find their degrees losing value as AI kills off coding jobs","resumo":"Recent graduates in technology fields are facing a job market severely impacted by automation and artificial intelligence. The rapid evolution of AI tools has reduced the demand for entry-level programmers, devaluing traditional degrees. Many young professionals now need to reskill to pursue strategic roles that require abilities beyond basic coding. This scenario raises alarms about the future of higher education in the era of digital automation.","link":"https://www.telegraph.co.uk/business/2026/12/18/computer-science-degrees-become-useless-ai-kills-off-coding/","categoria":"MARKET","lang":"en"},{"fonte":"LOS40","pais":"Spain","titulo":"The Dreame technology you didn't know: we tested its entry into the kitchen with surprising results","resumo":"The Dreame brand, traditionally known for its robotic vacuums and cleaning appliances, has expanded its operations into kitchen appliances. New product tests reveal that the company applied its engineering and smart sensors to optimize food preparation. The results demonstrated high precision, energy efficiency, and functional design for consumers. The move marks the company's consolidation into the smart home ecosystem.","link":"https://los40.com/2026/12/21/la-tecnologia-de-dreame-que-no-conocias-probamos-su-salto-a-la-cocina-y-el-resultado-es-espectacular/","categoria":"INNOVATION","lang":"en"},{"fonte":"科学技術振興機構（JST）","pais":"Japan","titulo":"ARPA-E announces up to 30 million dollars to support ultra-high-temperature geothermal power generation technology","resumo":"The government agency ARPA-E has unveiled an investment program of up to 30 million dollars focused on geothermal energy. The funding is aimed at developing base-load systems that operate at extremely high temperatures. This approach promises to provide clean, renewable, and uninterrupted energy on a large scale to the power grid. The project seeks to overcome current technical limits and enable the exploration of deep Earth sources.","link":"https://www.jst.go.jp/crds/kaigaikiji/20261218-06.html","categoria":"ENERGY","lang":"en"},{"fonte":"国际科技创新中心","pais":"China","titulo":"Chinese team achieves breakthrough in microkelvin refrigeration, approaching absolute zero","resumo":"Scientists from the Huairou team have managed to achieve a new standard in refrigeration technology, reaching the microkelvin range. This achievement allows experimental systems to get extremely close to absolute zero with high stability. This technical milestone is essential for progress in quantum physics and the development of new superconducting materials. The result positions China at the forefront of ultra-low temperature research.","link":"https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202612/t20261218_270065.html","categoria":"PHYSICS","lang":"en"},{"fonte":"Expresso","pais":"Portugal","titulo":"Madeira-based company produces the first Portuguese humanoid robots trained to clean hotel rooms","resumo":"A pioneer in Portugal's robotics sector, a Madeira-based company has created humanoid robots designed specifically for the hospitality industry. Equipped with advanced algorithms, the devices have been trained to clean and tidy rooms autonomously. The innovation aims to optimize operational efficiency in tourism and address labor shortages in the hospitality sector. This is a practical application of intelligent automation in everyday business.","link":"https://expresso.pt/economia/2026-12-17-empresa-da-madeira-produz-os-primeiros-robos-humanoides-portugueses-ja-treinados-para-limpar-quartos-nos-hoteis-64207570","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Brasil Inovador","pais":"Brazil","titulo":"Energy Summit projects $110 billion in savings with the use of AI in the power grid","resumo":"During the Energy Summit event, experts presented estimates that intelligent automation could generate a multi-billion dollar financial relief in the global energy sector. The application of predictive algorithms makes it possible to optimize electricity distribution flow and prevent failures in existing infrastructure. In addition to the positive financial impact, the technology drives the integration of renewable sources into the world's energy matrix.","link":"https://brasilinovador.com.br/energy-summit-projeta-economia-de-us-110-bi-com-inteligencia-artificial-na-rede-eletrica/","categoria":"ENERGY","lang":"en"},{"fonte":"UT San Antonio Today","pais":"United States","titulo":"USAA Ascent Scholars Program Prepares Students for Technology Careers","resumo":"A new educational initiative is empowering students from diverse backgrounds to enter the tech job market. The program offers hands-on training, corporate mentorship, and access to qualifications demanded by major tech companies. The core focus is to fill the talent gap in critical areas such as cybersecurity and software development. The expectation is to train hundreds of new qualified professionals in the coming years.","link":"https://news.utsa.edu/2026/12/usaa-ascent-scholars-program-prepares-students-for-technology-careers/","categoria":"EDUCATION","lang":"en"},{"fonte":"ESA","pais":"England","titulo":"Researchers advance Earth system science at the EarthCODE Hackathon","resumo":"Researchers and scientists gathered at the EarthCODE Hackathon to develop innovative solutions aimed at studying the Earth. The event promoted multidisciplinary collaboration using large volumes of data and artificial intelligence to map environmental changes. The tools created help predict weather events and improve natural resource management on the planet. The initiative reinforces the importance of open-source technology in advancing global scientific research.","link":"https://www.esa.int/ga/articles/about-us/directorates/earth-observation-programmes/futureeo/researchers-advance-earth-system-science-at-earthcode-hackathon","categoria":"SCIENCE","lang":"en"},{"fonte":"SegurosNews","pais":"Spain","titulo":"Benjamin Funk (Acrisure): Technology and AI will be decisive for competing in the insurance market of the future","resumo":"In an interview regarding the future of the insurance market, Benjamin Funk, an executive at Acrisure, highlighted that artificial intelligence will be the industry's main competitive differentiator. The adoption of predictive tools and massive data analysis is set to revolutionize risk pricing and customer service. Companies that fail to adapt their processes to digital transformation risk losing relevance rapidly. The sector is moving toward unprecedented personalization in the services provided.","link":"https://segurosnews.com/mediacion/benjamin-funk-acrisure-la-tecnologia-y-la-ia-seran-decisivas-para-competir-en-el-seguro-del-futuro","categoria":"BUSINESS","lang":"en"},{"fonte":"科学技術振興機構（JST）","pais":"Japan","titulo":"JST-CRDS and Ministry of Education release report on symposium about AI for science","resumo":"The official report of the public symposium on artificial intelligence applied to science was released jointly by JST-CRDS and MEXT. The document compiles key discussions on AI's role in revolutionizing research methods and accelerating scientific discoveries. National strategies to foster partnerships between scientists and technology developers were also addressed. The publication establishes crucial guidelines for the country's scientific ecosystem in the coming years.","link":"https://www.jst.go.jp/crds/report/CRDS-FY2026-SY-03.html","categoria":"SCIENCE","lang":"en"},{"fonte":"新华网","pais":"China","titulo":"Atomic superconducting interference technology brings new clues to high-temperature physics","resumo":"Researchers have developed an atomic-scale superconducting interference technique to investigate complex physical mechanisms. The innovation provides unprecedented data on the behavior of high-temperature superconducting materials. The breakthrough could pave the way for creating more efficient electronic components and lossless power transmission systems. The discovery is seen as a major step toward unraveling long-standing mysteries in condensed matter physics.","link":"https://www.news.cn/liangzi/20261218/d65147c51d62482592f2051e389bfbca/c.html","categoria":"SCIENCE","lang":"en"},{"fonte":"Expresso","pais":"Portugal","titulo":"Fujitsu aims to install a quantum computer in Portugal","resumo":"Technology multinational Fujitsu plans to install quantum computing infrastructure in Portuguese territory. The initiative aims to boost advanced scientific research and accelerate the development of complex industrial solutions. If materialized, the project will place Portugal at the forefront of ultra-high-speed data processing in Europe. The partnership promises to strengthen collaboration between the tech industry and local academic centers.","link":"https://expresso.pt/economia/2026-12-17-fujitsu-quer-instalar-computador-quantico-em-portugal-8f21ee62","categoria":"QUANTUM COMPUTING","lang":"en"},{"fonte":"R7 Esportes","pais":"Brazil","titulo":"Understand how virtual F1 simulator technology impacts real races","resumo":"High-precision racing simulators have evolved from mere games into vital pillars in the development of modern Formula 1 cars. Teams utilize virtual systems with advanced telemetry to test aerodynamic adjustments and train drivers before hitting the real tracks. This convergence between the digital environment and automotive engineering demonstrates the power of technology in motorsports.","link":"https://esportes.r7.com/prisma/entre-curvas/f1-virtual-ajuda-a-formula-1-real-entenda-como-funciona-tecnologia-de-simuladores-18122026/","categoria":"INNOVATION","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
