@@ -1,6 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import { fetchRssXml, isRetryableRssError, newsHistoryKey, normalizeTitle } from '../src/fetchNews'
+
+test('o parser do decodificador de notícias reconhece os atributos de links do Google', () => {
+  // Resolve a mesma cópia do parser que o GoogleDecoder usa, mesmo se aninhada.
+  const fromDecoder = createRequire(require.resolve('google-news-url-decoder'))
+  const { parse } = fromDecoder('node-html-parser')
+  const doc = parse('<c-wiz><div></div><div jscontroller="news" data-n-a-sg="abc" data-n-a-ts="123"></div></c-wiz>')
+  const target = doc.querySelector('c-wiz > div[jscontroller][data-n-a-ts]')
+  assert.equal(target?.getAttribute('data-n-a-sg'), 'abc')
+  assert.equal(target?.getAttribute('data-n-a-ts'), '123')
+  assert.equal(doc.querySelector('c-wiz > div[data-n-a-sg="outra"]'), null)
+})
 
 test('normalização preserva alfabetos não latinos e remove apenas pontuação', () => {
   assert.equal(normalizeTitle('中国：人工智能发展！'), '中国人工智能发展')
