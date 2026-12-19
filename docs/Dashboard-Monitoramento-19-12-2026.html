@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-F3p8RGqaa2Fglvq5Y4m+GLZN'; script-src 'nonce-F3p8RGqaa2Fglvq5Y4m+GLZN'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="F3p8RGqaa2Fglvq5Y4m+GLZN">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">19/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="F3p8RGqaa2Fglvq5Y4m+GLZN">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"O GLOBO","pais":"Brasil","titulo":"Anthropic, criadora da IA Claude, ultrapassa marca histórica em valor de mercado","resumo":"A Anthropic, empresa responsável pelo desenvolvimento do modelo de inteligência artificial Claude, atingiu um feito financeiro sem precedentes no setor tecnológico. A valorização reflete a crescente demanda global por soluções avançadas de IA generativa e a forte competição com a OpenAI. Este marco consolida o papel central da empresa nas transformações digitais e atrai investimentos massivos para o ecossistema de inovação.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/anthropic-criadora-da-ia-claude-ultrapassa-pela-primeira-vez-os-us-2-trilhoes-em-valor-de-mercado.ghtml","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"WTOP News","pais":"Estados Unidos","titulo":"Por que a Nvidia é importante? Ela é um pilar da indústria de IA, de Wall Street e da economia dos EUA","resumo":"A Nvidia consolidou sua posição como elemento central no desenvolvimento global de inteligência artificial e na sustentação do mercado financeiro americano. O domínio da empresa na produção de chips avançados a transforma em uma peça chave para a economia global. Especialistas destacam seu impacto estratégico na inovação tecnológica moderna.","link":"https://wtop.com/national/2026/12/why-does-nvidia-matter-its-a-pillar-of-the-ai-industry-wall-street-and-the-us-economy/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"TradingView","pais":"França","titulo":"Ações americanas se recuperam impulsionadas pelo setor de tecnologia","resumo":"O mercado de ações dos Estados Unidos registrou uma recuperação expressiva com o forte desempenho das empresas de tecnologia. Investidores demonstraram otimismo renovado diante dos avanços no setor de inteligência artificial e semicondutores. O movimento impulsionou os principais índices financeiros globais, refletindo a resiliência das grandes corporações tecnológicas frente às incertezas econômicas.","link":"https://fr.tradingview.com/news/reuters.com,2026:newsml_L5N47T1TN:0/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"WKYT","pais":"Inglaterra","titulo":"Comissão reformula proposta de política tecnológica do Reino Unido após forte reação","resumo":"O governo britânico enfrentou resistência significativa de especialistas e empresas em relação à sua diretriz anterior. Para contornar o impasse, a comissão competente revisou os pontos mais polêmicos do documento regulatório. A medida busca equilibrar a inovação tecnológica com a segurança jurídica e a proteção de dados dos cidadãos. Espera-se que o novo texto proporcione um ambiente mais estável e atrativo para investimentos no setor.","link":"https://www.wkyt.com/2026/12/19/committee-reworks-proposed-uk-technology-policy-after-backlash/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Alicante Plaza","pais":"Espanha","titulo":"Facephi adapta sua tecnologia ao novo fraude digital impulsionado pela IA","resumo":"A empresa Facephi atualizou seu sistema de segurança para combater golpes virtuais cada vez mais sofisticados criados por inteligência artificial. A medida visa proteger empresas e usuários contra fraudes de identidade avançadas. Essa inovação surge em um momento crítico de aumento de ataques cibernéticos globais.","link":"https://alicanteplaza.es/alicanteplaza/tierra-de-empresas-alicante/facephi-adapta-su-tecnologia-al-nuevo-fraude-digital-impulsado-por-la-ia","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"RTP","pais":"Alemanha","titulo":"Economia alemã com recuperação duradoura mas riscos permanecem","resumo":"A economia da Alemanha apresenta sinais de uma recuperação que tende a ser duradoura nos próximos trimestres. No entanto, analistas alertam que diversos riscos globais e internos ainda permanecem no horizonte. Medidas governamentais continuam sendo avaliadas para garantir a estabilidade do crescimento a longo prazo.","link":"https://www.rtp.pt/noticias/economia/economia-alema-com-recuperacao-duradoura-mas-riscos-permanecem_n1786396","categoria":"ECONOMIA","lang":"pt"},{"fonte":"4Gamer.net","pais":"Japão","titulo":"Tecnologia por trás da VTuber com IA Yumemi Nana é revelada","resumo":"A Yumekaiko Production realizou um evento de imprensa para revelar os bastidores da criação de sua VTuber movida a inteligência artificial. A apresentação detalhou as tecnologias inovadoras utilizadas para dar vida, interatividade e autonomia à personagem virtual. Essa iniciativa marca um avanço importante na fusão entre entretenimento digital e algoritmos avançados de conversação no Japão.","link":"https://www.4gamer.net/games/983/G098383/20261219004/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"新浪网","pais":"China","titulo":"Fronteira da competição científica global muda para regras e traz novas oportunidades para empresas chinesas no exterior","resumo":"A competição tecnológica internacional avança além do hardware e foca em padrões e regulamentações globais. Especialistas apontam que essa mudança estrutural abre novas janelas de oportunidade para a expansão internacional de empresas da China. A adaptação a esse novo cenário exige estratégias mais robustas de conformidade e inovação regulatória.","link":"https://k.sina.com.cn/article_5953740931_162dee083067047z55.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Investing.com India","pais":"Índia","titulo":"Formulário 4 eBay Inc: Mazen Rawashdeh (Diretor de Tecnologia) Em: 17 de Dezembro","resumo":"O documento oficial da SEC registra a movimentação de ações realizada pelo diretor de tecnologia da eBay. A transação reflete a gestão patrimonial de executivos de alto escalão em grandes corporações de tecnologia. O evento atrai a atenção de analistas de mercado que monitoram a confiança interna na empresa.","link":"https://in.investing.com/news/stock-market-news/form-4-ebay-inc-mazen-rawashdeh-svp-chief-technology-officer-for-17-december-93CH-5766251","categoria":"MERCADO","lang":"pt"},{"fonte":"Motor24","pais":"Portugal","titulo":"Polestar 4: controles por tela sensível ao toque viram comandos de voz","resumo":"A montadora Polestar atualizou o modelo 4 para substituir controles tradicionais de tela sensível ao toque por comandos de voz avançados. A mudança visa melhorar a segurança no trânsito ao reduzir a distração do motorista. A novidade representa um avanço importante na integração de inteligência artificial em veículos elétricos.","link":"https://www.motor24.pt/eletricos-hibridos/polestar-4-controlos-por-ecr%C3%A3-t%C3%A1til-passam-a-comandos-de-voz","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"www.gov.br","pais":"Brasil","titulo":"MCTI e Prefeitura do Rio firmam acordo para instalação de supercomputador","resumo":"O Ministério da Ciência, Tecnologia e Inovação formalizou uma parceria estratégica com a Prefeitura do Rio de Janeiro para abrigar um novo supercomputador. A iniciativa visa impulsionar a capacidade de processamento de dados científicos e apoiar pesquisas complexas no país. O projeto fortalece a infraestrutura tecnológica nacional e posiciona a cidade como um polo de inovação de alto desempenho.","link":"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/mcti-e-prefeitura-do-rio-de-janeiro-firmam-acordo-para-viabilizar-instalacao-de-supercomputador-na-cidade","categoria":"INFRAESTRUTURA","lang":"pt"},{"fonte":"KLTV.com","pais":"Estados Unidos","titulo":"Política do Leste do Texas: Deputado Nathaniel Moran sobre IA: 'Temos que começar com controle humano'","resumo":"O deputado americano Nathaniel Moran defendeu a necessidade imperativa de manter o controle humano sobre o desenvolvimento da inteligência artificial. O debate destaca as crescentes preocupações éticas e legislativas em torno da autonomia dos sistemas de IA. A proposta visa estabelecer diretrizes claras para mitigar riscos à segurança pública e à privacidade.","link":"https://www.kltv.com/2026/12/19/east-texas-politics-rep-nathaniel-moran-ai-weve-got-start-with-human-control/","categoria":"REGULAMENTAÇÃO","lang":"pt"},{"fonte":"ESA","pais":"França","titulo":"Agência Espacial Europeia publica o Relatório da Economia Espacial 2026","resumo":"A Agência Espacial Europeia apresentou seu relatório anual detalhando o panorama econômico do setor espacial para os próximos anos. O documento destaca o crescimento expressivo de investimentos privados e o fortalecimento de infraestruturas orbitais. A análise ressalta o papel estratégico da Europa na inovação tecnológica e na exploração espacial sustentável.","link":"https://www.esa.int/ro/articles/business/business-with-esa/esa-releases-2026-space-economy-report","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Guardian","pais":"Inglaterra","titulo":"Pesquisador líder em IA do Google renuncia, alerta sobre 'Chernobyl da IA' e pede desaceleração","resumo":"Um dos principais cientistas da gigante da tecnologia deixou seu cargo expressando preocupações profundas sobre os rumos da inteligência artificial. Ele destacou os riscos existenciais associados ao desenvolvimento acelerado e desregulado de modelos avançados. O alerta gerou debates intensos na comunidade científica internacional sobre a necessidade de salvaguardas éticas urgentes. A renúncia coloca pressão adicional sobre as empresas para priorizarem a segurança em detrimento da velocidade comercial.","link":"https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"El Debate","pais":"Espanha","titulo":"A economia do \"paraferno\": a IA entre a promessa de prosperidad e o risco de concentração","resumo":"O debate econômico atual examina o impacto da inteligência artificial dividida entre o potencial de crescimento e o perigo do monopólio. Especialistas alertam sobre a concentração de poder tecnológico nas mãos de poucas gigantes globais. O cenário exige novas políticas regulatórias para garantir uma distribuição justa dos benefícios.","link":"https://www.eldebate.com/economia/20261219/economia-paraferno-ia-entre-promesa-prosperidad-riesgo-concentracion_490002.html","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"DW.com","pais":"Alemanha","titulo":"Alemanha: A economia da Saxônia-Anhalt está realmente lutando?","resumo":"Um estudo detalhado examina a real situação econômica do estado federado da Saxônia-Anhalt, na Alemanha. O relatório analisa os principais desafios enfrentados pelas indústrias locais e o impacto das políticas regionais. Especialistas debatem se o cenário atual reflete uma crise estrutural ou apenas um momento de transição.","link":"https://www.dw.com/en/is-saxony-anhalt-economy-as-disadvantaged-as-afd-claims-germany/a-78867143","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"Primeiro-ministro do Canadá propõe Conselho de Estabilidade Tecnológica no G20","resumo":"Durante a reunião do G20, foi proposta a criação de um Conselho de Estabilidade Tecnológica focado em mitigar os riscos em cadeia da inteligência artificial. A iniciativa visa estabelecer um sistema de alerta precoce para prevenir crises sistêmicas globais impulsionadas por falhas tecnológicas. A medida reforça a urgência de cooperação internacional na regulamentação e monitoramento de sistemas autônomos avançados.","link":"https://news.yahoo.co.jp/expert/articles/88125eaa1a34080ac7885f7abc32a8272d43aca2","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Sohu","pais":"China","titulo":"Conferência de Tecnologia Lenovo NetApp 2026: Foco no valor de dados na era da IA e infraestrutura inteligente","resumo":"O evento anual destacou a importância crítica dos dados na era da inteligência artificial generativa e aprendizado de máquina. A companhia apresentou soluções avançadas para construir uma base sólida de infraestrutura de dados inteligente. O objetivo é ajudar empresas a acelerarem suas transformações digitais com segurança e eficiência máxima.","link":"https://m.sohu.com/a/1117010975_610727?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Investing.com India","pais":"Índia","titulo":"Diretor de tecnologia do eBay vende US$ 242.900 em ações da empresa","resumo":"O executivo chefe de tecnologia da gigante do comércio eletrônico realizou a venda de uma parcela significativa de suas ações. A movimentação financeira foi reportada publicamente conforme as regulamentações do mercado de capitais norte-americano. Ações dessa natureza costumam ser analisadas por investidores em busca de sinais sobre o desempenho corporativo.","link":"https://in.investing.com/news/stock-market-news/ebay-chief-technology-officer-sells-242900-in-company-shares-93CH-5766250","categoria":"FINANÇAS","lang":"pt"},{"fonte":"SIC Notícias","pais":"Portugal","titulo":"A tecnologia funcionava: Elizabeth Holmes, fundadora da Theranos, volta a contestar condenação por fraude","resumo":"Elizabeth Holmes, ex-CEO da falida startup Theranos, entrou com novos recursos legais contestando sua condenação por fraude. A defesa argumenta que a tecnologia de exames de sangue funcionava em determinados aspectos e aponta falhas no processo judicial original. O caso continua sendo um dos maiores escândalos do Vale do Silício.","link":"https://sicnoticias.pt/mundo/eua/2026-12-18-a-tecnologia-funcionava-elizabeth-holmes-fundadora-da-theranos-volta-a-contestar-condenacao-por-fraude-1d1d6cd0","categoria":"JUSTIÇA","lang":"pt"},{"fonte":"Valor Econômico","pais":"Brasil","titulo":"Governo projeta salto expressivo em Inteligência Artificial no Brasil até 2030","resumo":"Em declaração recente, a presidência da República destacou metas ambiciosas para impulsionar a infraestrutura e a formação de talentos em Inteligência Artificial no Brasil até o final da década. O plano prevê incentivos governamentais e parcerias com o setor privado para acelerar a transformação digital. O objetivo é colocar o país em posição de liderança regional no desenvolvimento de tecnologias emergentes.","link":"https://valor.globo.com/politica/noticia/2026/12/18/lula-diz-que-pais-dara-salto-em-inteligencia-artificial-ate-2030.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"NASA (.gov)","pais":"Estados Unidos","titulo":"Parcerias de Tecnologia de Pequenos Satélites e Inovações em Estágio Inicial de Tecnologia Espacial são Lançadas","resumo":"Novos programas e parcerias focados em pequenas tecnologias de satélites foram oficialmente apresentados para impulsionar a exploração espacial. A iniciativa visa acelerar inovações em estágio inicial por meio da colaboração entre agências e empresas do setor. O projeto promete baratear custos e expandir as capacidades de pesquisa em órbita.","link":"https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/","categoria":"TECNOLOGIA ESPACIAL","lang":"pt"},{"fonte":"ESA","pais":"França","titulo":"Destaques científicos das recentes descobertas da missão Mars Express","resumo":"A missão orbital Mars Express alcançou novos marcos científicos ao revelar dados inéditos sobre a superfície e atmosfera de Marte. As descobertas incluem mapeamentos detalhados de depósitos de gelo e variações sazonais do clima marciano. Os resultados impulsionam a compreensão sobre a história geológica do planeta vermelho e preparam o terreno para futuras explorações.","link":"https://www.esa.int/sv/articles/about-us/directorates/science/mars-express/mars-express-science-highlights","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Science Daily","pais":"Inglaterra","titulo":"Engenheiros criam nova tecnologia sonora revolucionária que pode transformar a música","resumo":"Pesquisadores desenvolveram um sistema inovador capaz de redefinir a forma como o áudio é capturado, processado e reproduzido. A tecnologia promete uma experiência imersiva sem precedentes para ouvintes e profissionais da indústria fonográfica. Especialistas apontam que a novidade pode alterar padrões de consumo em dispositivos móveis e sistemas de som domésticos. O impacto econômico e criativo deve se estender por diversos setores do entretenimento globalmente.","link":"https://www.sciencedaily.com/releases/2026/12/261217005658.htm","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"El Debate","pais":"Espanha","titulo":"Redescobrem um pequeno mamífero que estava há quase 100 anos sem deixar rastros: a ciência o julgava extinto","resumo":"Pesquisadores anunciaram a redescoberta surpreendente de uma espécie de mamífero que não era avistada há quase um século. O animal, considerado extinto pela comunidade científica, foi localizado em seu habitat natural. O achado renova as esperanças para os esforços de conservação da biodiversidade.","link":"https://www.eldebate.com/ciencia/20261219/redescubren-pequeno-mamifero-llevaba-casi-100-anos-dejar-rastro-ciencia-creia-extinto_490323.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"東洋経済オンライン","pais":"Japão","titulo":"História oculta de 100 anos de rádio entre Japão e Taiwan é destacada","resumo":"Um estudo detalha a trajetória centenária das transmissões de rádio conectando o Japão e Taiwan, superando barreiras de controle estatal e tecnológicas. O relato ressalta a criatividade e a resiliência dos profissionais de radiodifusão em tempos de intensa transformação geopolítica e restrições técnicas. A recuperação dessa memória histórica evidencia o papel pioneiro das telecomunicações na Ásia.","link":"https://toyokeizai.net/articles/-/967845","categoria":"HISTÓRIA","lang":"pt"},{"fonte":"东方财富","pais":"China","titulo":"Microsoft acelera adoção de criptografia pós-quântica com meta antecipada para o final de 2027","resumo":"A gigante da tecnologia anunciou a antecipação de seus planos para implementar defesas contra futuras ameaças de computadores quânticos. A nova meta estabelece a transição completa para a criptografia pós-quântica até o final de 2027. A iniciativa visa proteger infraestruturas críticas e dados corporativos contra o avanço inevitável da computação quântica.","link":"https://wap.eastmoney.com/a/202612193959736759.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Fortune India","pais":"Índia","titulo":"2027: Cinco previsões para o futuro do trabalho e da tecnologia","resumo":"Um estudo recente aponta as principais tendências que moldarão o ambiente corporativo e a adoção de novas tecnologias até o ano de 2027. O relatório destaca a automação avançada, a inteligência artificial generativa e a descentralização das equipes como fatores centrais. As empresas precisarão se adaptar rapidamente para manter a competitividade diante dessas profundas transformações.","link":"https://www.fortuneindia.com/opinion/2027-five-predictions-for-the-future-of-work-and-technology/176862","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Aquela Máquina","pais":"Portugal","titulo":"Tecnologia reforçada: Polestar 4 ganha novos comandos vocais pelo Gemini","resumo":"O veículo Polestar 4 recebeu uma atualização significativa ao integrar a tecnologia de comandos vocais baseada no Gemini, do Google. Essa implementação promete revolucionar a interação entre o motorista e o sistema de entretenimento do carro. A novidade destaca a crescente parceria entre gigantes tecnológicos e a indústria automotiva.","link":"https://www.aquelamaquina.pt/tome-nota/AMP/tecnologia-reforcada-polestar-4-ganha-novos-comandos-vocais-pelo-gemini.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"G1","pais":"Brasil","titulo":"Regulamentação do Redata ameaça US$ 15 bilhões em investimentos de data centers no Brasil","resumo":"Atrasos na regulamentação do programa Redata estão gerando incertezas no setor de infraestrutura digital e colocando em risco aportes bilionários no país. Investidores alertam que a falta de segurança jurídica pode redirecionar projetos de grande porte de data centers para outros mercados internacionais. A definição célere das regras é vista como crucial para sustentar o crescimento do ecossistema de computação em nuvem e IA.","link":"https://g1.globo.com/tecnologia/noticia/2026/12/18/demora-na-regulamentacao-do-redata-ameaca-us-15-bilhoes-em-investimentos-em-data-centers-no-brasil.ghtml","categoria":"INVESTIMENTOS","lang":"pt"},{"fonte":"Barron's","pais":"Estados Unidos","titulo":"Kodak Volta no Tempo com uma Tecnologia à Prova de Hackers","resumo":"A Kodak está resgatando e adaptando soluções analógicas e físicas para criar métodos de armazenamento imunes a ataques cibernéticos modernos. Em um momento de vulnerabilidade de dados digitais, abordagens offline ganham força como alternativa de segurança máxima. A estratégia combina tradição técnica com as necessidades contemporâneas de proteção contra hackers.","link":"https://www.barrons.com/articles/eastman-kodak-stock-ai-cybersecurity-microfilm-5f91fd40","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"TIME France","pais":"França","titulo":"Cosmética francesa aposta na ciência como nova arma diante da pressão do mercado","resumo":"A prestigiada indústria francesa de cosméticos está intensificando investimentos em pesquisa científica para manter sua competitividade global. Diante do aumento dos custos e da concorrência internacional, marcas apostam na biotecnologia e em fórmulas dermatológicas avançadas. Essa transição consolida a inovação como pilar essencial para atender consumidores cada vez mais exigentes.","link":"https://www.timefrance.fr/business/cosmetique-francaise-la-science-nouvelle-arme-dune-industrie-sous-pression/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Industria Química","pais":"Espanha","titulo":"Uma tecnologia de desaireação de óleos hidráulicos recebe o prêmio Product of the Year 2026","resumo":"Um sistema inovador para remoção de ar em óleos hidráulicos foi coroado como o Produto do Ano de 2026. A tecnologia melhora significativamente a eficiência e a durabilidade de maquinários industriais complexos. O reconhecimento destaca o avanço em engenharia mecânica e sustentabilidade operacional.","link":"https://www.industriaquimica.es/noticias/20261219/una-tecnologia-desaireacion-aceites-hidraulicos-recibe-premio-product-of-the-year-2026","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"時事ドットコム","pais":"Japão","titulo":"Documentos de segurança nacional do Japão enfatizam resiliência coletiva e soberania de IA","resumo":"A revisão dos três documentos relacionados à segurança nacional destaca a importância da resiliência econômica e da cooperação com nações aliadas. O texto enfatiza o fortalecimento da segurança econômica global e a busca por soberania tecnológica no campo da inteligência artificial. Com essas diretrizes, o governo japonês pretende blindar infraestruturas críticas contra vulnerabilidades cibernéticas e geopolíticas.","link":"https://www.jiji.com/jc/article?k=2026121801014\u0026g=pol","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"雷峰网","pais":"China","titulo":"Horizon Robotics revela novos avanços tecnológicos e une forças com parceiros para a nova jornada da IA física","resumo":"A empresa apresentou suas inovações mais recentes voltadas para a convergência entre inteligência artificial e o mundo físico. O ecossistema de parcerias industriais foi fortalecido para acelerar o desenvolvimento de soluções aplicadas à robótica e veículos autônomos. A iniciativa marca um passo importante na consolidação da China no mercado global de IA avançada.","link":"https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"The New Indian Express","pais":"Índia","titulo":"Universidade Osmania desenvolve tecnologia sem produtos químicos para manter a Neera fresca por seis meses","resumo":"Pesquisadores indianos criaram um método inovador de preservação que dispensa o uso de aditivos químicos na bebida tradicional Neera. A tecnologia prolonga a vida útil do produto por até meio ano, mantendo suas propriedades originais intactas. Essa solução promete revolucionar a cadeia de suprimentos e impulsionar a economia agrícola local.","link":"https://www.newindianexpress.com/states/telangana/2026/Dec/19/osmania-university-develops-chemical-free-technology-to-keep-neera-fresh-for-six-months","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Criptografia pós-quântica: os primeiros passos devem ser dados agora e a opção não é comprar tecnologia","resumo":"Especialistas alertam que a transição para a criptografia pós-quântica exige mudanças estratégicas imediatas nas organizações. O desafio vai muito além de simplesmente adquirir novas ferramentas tecnológicas no mercado. É necessário repensar processos de segurança para proteger dados contra futuros ataques quânticos.","link":"https://tek.sapo.pt/noticias/computadores/artigos/criptografia-pos-quantica-os-primeiros-passos-tem-de-ser-dados-ja-e-a-decisao-nao-e-comprar-tecnologia/","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Trump declara que China lidera fabricação mundial de chips em crítica a Taiwan","resumo":"Declarações recentes do ex-presidente americano reacenderam debates sobre a geopolítica dos semicondutores e a cadeia global de suprimentos. A fala aponta para a crescente capacidade industrial chinesa no setor de tecnologia de ponta, rivalizando com o domínio tradicional taiwanês. O cenário evidencia as tensões internacionais em torno do controle da produção dos componentes eletrônicos mais valiosos do mundo.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/em-alfinetada-a-taiwan-trump-aponta-china-como-lider-na-fabricacao-de-chips.ghtml","categoria":"GEOPOLÍTICA","lang":"pt"},{"fonte":"NBC News","pais":"Estados Unidos","titulo":"O governo Trump não consegue escapar da Nvidia: Análise Política","resumo":"A relevância econômica e tecnológica da Nvidia coloca a empresa no centro das discussões políticas e estratégicas do governo americano. As decisões regulatórias e comerciais envolvendo a gigante dos semicondutores afetam diretamente as relações internacionais. A dinâmica evidencia o peso geopolítico que as empresas de tecnologia assumiram recentemente.","link":"https://www.nbcnews.com/politics/politics-news/trump-administration-cant-escape-nvidia-politics-desk-rcna615403","categoria":"POLÍTICA E TECH","lang":"pt"},{"fonte":"L'Indépendant","pais":"França","titulo":"Debate político no Natal: 34% dos franceses consideram uma péssima ideia","resumo":"Uma pesquisa recente revelou a hesitação dos franceses em abordar temas políticos durante as festividades de fim de ano. Cerca de 34% dos entrevistados acreditam que discussões ideológicas na ceia de Natal comprometem a harmonia familiar. O levantamento reflete a polarização social e a busca por momentos de neutralidade e convivência pacífica.","link":"https://www.lindependant.fr/2026/12/18/vous-comptez-debattre-sur-la-politique-durant-le-repas-de-noel-34-des-francais-pensent-que-ce-nest-pas-une-bonne-idee-13710371.php","categoria":"TENDÊNCIA","lang":"pt"},{"fonte":"Noerr","pais":"Espanha","titulo":"Comissão Europeia apresenta Lei de Economia Circular","resumo":"A União Europeia propôs uma nova legislação abrangente focada em impulsionar práticas sustentáveis de economia circular. A norma estabelece metas rigorosas para a reutilização de materiais e redução de resíduos industriais. A iniciativa faz parte do plano estratégico do bloco para alcançar a neutralidade climática.","link":"https://www.noerr.com/en/insights/eu-kommission-legt-circular-economy-act-vor","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"JBpress","pais":"Japão","titulo":"Oficinas de drones na Ucrânia revelam a rápida evolução da guerra aérea","resumo":"Uma análise detalhada das oficinas de fabricação de drones militares na Ucrânia mostra como a tecnologia aérea se transforma radicalmente a cada poucos meses. A produção em larga escala depende de estratégias ágeis de aquisição de peças, utilizando inclusive plataformas de comércio eletrônico chinesas. O cenário ilustra a nova face dos conflitos modernos, onde a inovação civil é adaptada rapidamente para fins táticos.","link":"https://jbpress.ismedia.jp/articles/-/98624","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"中工网","pais":"China","titulo":"Tecnologia avançada de inspeção inteligente por drones da Guangzhou Power Supply Bureau protege redes elétricas no Peru","resumo":"A expertise tecnológica chinesa em manutenção de redes elétricas foi aplicada com sucesso em regiões montanhosas peruanas. O uso de drones autônomos e inteligentes reduziu riscos operacionais e garantiu maior estabilidade ao fornecimento de energia local. O projeto destaca a crescente exportação de infraestrutura tecnológica avançada pelo país.","link":"https://www.workercn.cn/c/2026-12-19/8966150.shtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Press Information Bureau","pais":"Índia","titulo":"Cerimônia de abertura do 12º Festival Internacional de Ciência da Índia é realizada no JNCASR, em Bengaluru","resumo":"O prestigioso evento científico teve sua prévia realizada no Centro Jawaharlal Nehru de Pesquisa Científica Avançada. A iniciativa reúne mentes brilhantes e pesquisadores para discutir os rumos da inovação tecnológica no país. O festival consolida a Índia como um polo emergente de destaque global em pesquisas científicas e desenvolvimento.","link":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351482\u0026lang=1\u0026reg=48","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"RTP","pais":"Portugal","titulo":"Reciclagem têxtil na Covilhã com tecnologia inovadora","resumo":"A cidade da Covilhã implementou um novo projeto de reciclagem têxtil utilizando processos tecnológicos avançados. A iniciativa visa transformar resíduos de vestuário em novos fios e materiais sustentáveis. O projeto fortalece a economia circular na região e serve de exemplo para a indústria têxtil europeia.","link":"https://www.rtp.pt/noticias/mundo/reciclagem-textil-na-covilha-com-tecnologia-inovadora_n1786494","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"TeleSíntese","pais":"Brasil","titulo":"MCTI prevê plano de R$ 138 bilhões para impulsionar ciência e tecnologia até 2031","resumo":"O Governo Federal apresentou uma proposta orçamentária expressiva voltada para fortalecer o ecossistema nacional de inovação nos próximos anos. O investimento visa financiar pesquisas de ponta, infraestrutura acadêmica e projetos de autonomia tecnológica no Brasil. Espera-se que a medida reverta contingenciamentos históricos e retenha talentos científicos no país.","link":"https://telesintese.com.br/mcti-propoe-carteira-de-r-138-bilhoes-para-ciencia-tecnologia-e-inovacao-ate-2031/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"TradingView","pais":"Estados Unidos","titulo":"Ações dos EUA sobem com forte impulso da tecnologia","resumo":"Os principais índices acionários dos Estados Unidos registraram ganhos significativos puxados pelo excelente desempenho do setor tecnológico. Investidores demonstraram otimismo renovado com os resultados e perspectivas de grandes empresas de inovação. A recuperação do setor continua a impulsionar o crescimento geral do mercado financeiro.","link":"https://www.tradingview.com/news/reuters.com,2026:newsml_L2N47T0Y6:0/","categoria":"MERCADO FINANCEIRO","lang":"pt"},{"fonte":"Lefebvre Dalloz Compétences","pais":"França","titulo":"Inteligência artificial exige redefinição jurídica do conceito de nova tecnologia","resumo":"O avanço acelerado da inteligência artificial está provocando profundos debates no meio acadêmico e jurídico europeu. Especialistas defendem que os critérios tradicionais de propriedade intelectual e inovação não contemplam as especificidades dos algoritmos gerativos. Essa revisão conceitual é vista como fundamental para garantir uma regulamentação eficaz e justa para o futuro digital.","link":"https://formation.lefebvre-dalloz.fr/actualite/intelligence-artificielle-pourquoi-la-science-nous-oblige-repenser-la-notion-juridique-de-nouvelle-technologie","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Conferencia Episcopal Española","pais":"Espanha","titulo":"Líderes apelam para \"desarmar a tecnologia\" e frear a corrida militar da inteligência artificial","resumo":"Em pronunciamento recente, autoridades religiosas e civis alertaram sobre os perigos da militarização da inteligência artificial. O apelo enfatiza a necessidade de regulamentação ética para evitar o uso de algoritmos em conflitos armados. A discussão ganha força diante do avanço desenfreado de armas autônomas.","link":"https://social.conferenciaepiscopal.es/noticias/pastoral-social/leon-xiv-pide-desarmar-la-tecnologia-y-frenar-la-carrera-militar-de-la-inteligencia-artificial-en-su-mensaje-para-la-lx-jornada-mundial-de-la-paz/","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"日本農業新聞","pais":"Japão","titulo":"Ministério da Agricultura do Japão elege as 10 principais notícias de tecnologia agrícola","resumo":"O Ministério da Agricultura divulgou o ranking anual com as dez inovações mais impactantes do setor, destacando genes de arroz resistentes ao calor. Tecnologias voltadas para a agricultura inteligente também dominaram a lista, refletindo a urgência de adaptação climática na produção de alimentos. Essas soluções tecnológicas buscam garantir a segurança alimentar do país diante do aquecimento global.","link":"https://www.agrinews.co.jp/news/index/426175","categoria":"AGRICULTURA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Anthropic, creator of the Claude AI, crosses historic milestone in market value","resumo":"Anthropic, the company responsible for developing the Claude artificial intelligence model, has achieved an unprecedented financial milestone in the tech sector. The valuation reflects the growing global demand for advanced generative AI solutions and fierce competition with OpenAI. This milestone solidifies the company's central role in digital transformations and attracts massive investments into the innovation ecosystem.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/anthropic-criadora-da-ia-claude-ultrapassa-pela-primeira-vez-os-us-2-trilhoes-em-valor-de-mercado.ghtml","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"WTOP News","pais":"United States","titulo":"Why does Nvidia matter? It's a pillar of the AI industry, Wall Street, and the US economy","resumo":"Nvidia has solidified its position as a central element in the global development of artificial intelligence and in sustaining the American financial market. The company's dominance in producing advanced chips makes it a key piece for the global economy. Experts highlight its strategic impact on modern technological innovation.","link":"https://wtop.com/national/2026/12/why-does-nvidia-matter-its-a-pillar-of-the-ai-industry-wall-street-and-the-us-economy/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"TradingView","pais":"France","titulo":"US stocks rebound driven by the technology sector","resumo":"The United States stock market registered a significant recovery with the strong performance of technology companies. Investors showed renewed optimism in the face of advancements in the artificial intelligence and semiconductor sectors. The movement boosted major global financial indices, reflecting the resilience of large technology corporations in the face of economic uncertainties.","link":"https://fr.tradingview.com/news/reuters.com,2026:newsml_L5N47T1TN:0/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"WKYT","pais":"United Kingdom","titulo":"Committee reworks proposed UK technology policy after backlash","resumo":"The British government faced significant resistance from experts and companies regarding its previous guideline. To bypass the impasse, the competent committee revised the most controversial points of the regulatory document. The measure seeks to balance technological innovation with legal certainty and the protection of citizens' data. The new text is expected to provide a more stable and attractive environment for investments in the sector.","link":"https://www.wkyt.com/2026/12/19/committee-reworks-proposed-uk-technology-policy-after-backlash/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Alicante Plaza","pais":"Spain","titulo":"Facephi adapts its technology to new AI-driven digital fraud","resumo":"The company Facephi has updated its security system to combat increasingly sophisticated virtual scams created by artificial intelligence. The measure aims to protect companies and users against advanced identity fraud. This innovation comes at a critical moment of rising global cyberattacks.","link":"https://alicanteplaza.es/alicanteplaza/tierra-de-empresas-alicante/facephi-adapta-su-tecnologia-al-nuevo-fraude-digital-impulsado-por-la-ia","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"RTP","pais":"Germany","titulo":"German economy shows lasting recovery but risks remain","resumo":"Germany's economy shows signs of a recovery that tends to be lasting over the coming quarters. However, analysts warn that various global and internal risks still remain on the horizon. Government measures continue to be evaluated to ensure the stability of long-term growth.","link":"https://www.rtp.pt/noticias/economia/economia-alema-com-recuperacao-duradoura-mas-riscos-permanecem_n1786396","categoria":"ECONOMY","lang":"en"},{"fonte":"4Gamer.net","pais":"Japan","titulo":"Technology behind AI VTuber Yumemi Nana is revealed","resumo":"Yumekaiko Production held a press event to reveal the behind-the-scenes creation of its AI-powered VTuber. The presentation detailed the innovative technologies used to bring life, interactivity, and autonomy to the virtual character. This initiative marks an important advance in the fusion of digital entertainment and advanced conversational algorithms in Japan.","link":"https://www.4gamer.net/games/983/G098383/20261219004/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"新浪网","pais":"China","titulo":"Global scientific competition frontier shifts to rules, bringing new opportunities for Chinese companies abroad","resumo":"International technological competition is moving beyond hardware and focusing on global standards and regulations. Experts point out that this structural shift opens new windows of opportunity for the international expansion of Chinese companies. Adapting to this new scenario demands more robust compliance and regulatory innovation strategies.","link":"https://k.sina.com.cn/article_5953740931_162dee083067047z55.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Investing.com India","pais":"India","titulo":"Form 4 eBay Inc: Mazen Rawashdeh (Chief Technology Officer) On: December 17","resumo":"The official SEC document records the stock movement carried out by eBay's chief technology officer. The transaction reflects the asset management of high-ranking executives in major technology corporations. The event attracts the attention of market analysts who monitor internal confidence in the company.","link":"https://in.investing.com/news/stock-market-news/form-4-ebay-inc-mazen-rawashdeh-svp-chief-technology-officer-for-17-december-93CH-5766251","categoria":"MARKET","lang":"en"},{"fonte":"Motor24","pais":"Portugal","titulo":"Polestar 4: touchscreen controls turn into voice commands","resumo":"Automaker Polestar has updated the Model 4 to replace traditional touchscreen controls with advanced voice commands. The change aims to improve traffic safety by reducing driver distraction. The novelty represents an important advance in the integration of artificial intelligence into electric vehicles.","link":"https://www.motor24.pt/eletricos-hibridos/polestar-4-controlos-por-ecr%C3%A3-t%C3%A1til-passam-a-comandos-de-voz","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"www.gov.br","pais":"Brazil","titulo":"MCTI and Rio City Hall sign agreement for supercomputer installation","resumo":"The Ministry of Science, Technology and Innovation has formalized a strategic partnership with the Rio de Janeiro City Hall to house a new supercomputer. The initiative aims to boost scientific data processing capacity and support complex research in the country. The project strengthens national technological infrastructure and positions the city as a high-performance innovation hub.","link":"https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/12/mcti-e-prefeitura-do-rio-de-janeiro-firmam-acordo-para-viabilizar-instalacao-de-supercomputador-na-cidade","categoria":"INFRASTRUCTURE","lang":"en"},{"fonte":"KLTV.com","pais":"United States","titulo":"East Texas Politics: Rep. Nathaniel Moran on AI: 'We've got to start with human control'","resumo":"US Representative Nathaniel Moran defended the imperative need to maintain human control over the development of artificial intelligence. The debate highlights growing ethical and legislative concerns surrounding the autonomy of AI systems. The proposal aims to establish clear guidelines to mitigate risks to public safety and privacy.","link":"https://www.kltv.com/2026/12/19/east-texas-politics-rep-nathaniel-moran-ai-weve-got-start-with-human-control/","categoria":"REGULATION","lang":"en"},{"fonte":"ESA","pais":"France","titulo":"European Space Agency publishes the 2026 Space Economy Report","resumo":"The European Space Agency presented its annual report detailing the economic outlook of the space sector for the coming years. The document highlights the expressive growth of private investments and the strengthening of orbital infrastructures. The analysis underscores Europe's strategic role in technological innovation and sustainable space exploration.","link":"https://www.esa.int/ro/articles/business/business-with-esa/esa-releases-2026-space-economy-report","categoria":"SCIENCE","lang":"en"},{"fonte":"The Guardian","pais":"United Kingdom","titulo":"Google lead AI researcher resigns, warns of 'AI Chernobyl' and urges slowdown","resumo":"One of the leading scientists at the tech giant has left his post expressing deep concerns about the direction of artificial intelligence. He highlighted the existential risks associated with the accelerated and unregulated development of advanced models. The warning generated intense debates in the international scientific community regarding the need for urgent ethical safeguards. The resignation places additional pressure on companies to prioritize safety over commercial speed.","link":"https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown","categoria":"SCIENCE","lang":"en"},{"fonte":"El Debate","pais":"Spain","titulo":"The economy of \"paradarkness\": AI between the promise of prosperity and the risk of concentration","resumo":"The current economic debate examines the impact of artificial intelligence divided between growth potential and the danger of monopoly. Experts warn about the concentration of technological power in the hands of a few global giants. The scenario demands new regulatory policies to guarantee a fair distribution of benefits.","link":"https://www.eldebate.com/economia/20261219/economia-paraferno-ia-entre-promesa-prosperidad-riesgo-concentracion_490002.html","categoria":"BUSINESS","lang":"en"},{"fonte":"DW.com","pais":"Germany","titulo":"Germany: Is Saxony-Anhalt's Economy Really Struggling?","resumo":"A detailed study examines the actual economic situation of the federal state of Saxony-Anhalt in Germany. The report analyzes the main challenges faced by local industries and the impact of regional policies. Experts debate whether the current scenario reflects a structural crisis or merely a moment of transition.","link":"https://www.dw.com/en/is-saxony-anhalt-economy-as-disadvantaged-as-afd-claims-germany/a-78867143","categoria":"BUSINESS","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"Canadian Prime Minister Proposes Technological Stability Council at G20","resumo":"During the G20 meeting, the creation of a Technological Stability Council focused on mitigating the cascading risks of artificial intelligence was proposed. The initiative aims to establish an early warning system to prevent global systemic crises driven by technological failures. The measure reinforces the urgency of international cooperation in the regulation and monitoring of advanced autonomous systems.","link":"https://news.yahoo.co.jp/expert/articles/88125eaa1a34080ac7885f7abc32a8272d43aca2","categoria":"SCIENCE","lang":"en"},{"fonte":"Sohu","pais":"China","titulo":"Lenovo NetApp Technology Conference 2026: Focus on Data Value in the AI Era and Intelligent Infrastructure","resumo":"The annual event highlighted the critical importance of data in the era of generative artificial intelligence and machine learning. The company presented advanced solutions to build a solid foundation of intelligent data infrastructure. The goal is to help companies accelerate their digital transformations with maximum security and efficiency.","link":"https://m.sohu.com/a/1117010975_610727?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Investing.com India","pais":"India","titulo":"eBay Chief Technology Officer Sells $242,900 in Company Shares","resumo":"The chief technology officer of the e-commerce giant carried out the sale of a significant portion of their shares. The financial transaction was reported publicly in accordance with North American capital market regulations. Actions of this nature are commonly analyzed by investors seeking clues about corporate performance.","link":"https://in.investing.com/news/stock-market-news/ebay-chief-technology-officer-sells-242900-in-company-shares-93CH-5766250","categoria":"FINANCE","lang":"en"},{"fonte":"SIC Notícias","pais":"Portugal","titulo":"The Technology Worked: Theranos Founder Elizabeth Holmes Again Challenges Fraud Conviction","resumo":"Elizabeth Holmes, former CEO of the bankrupt startup Theranos, has filed new legal appeals challenging her fraud conviction. The defense argues that the blood-testing technology worked in certain aspects and points out flaws in the original judicial process. The case continues to be one of Silicon Valley's biggest scandals.","link":"https://sicnoticias.pt/mundo/eua/2026-12-18-a-tecnologia-funcionava-elizabeth-holmes-fundadora-da-theranos-volta-a-contestar-condenacao-por-fraude-1d1d6cd0","categoria":"JUSTICE","lang":"en"},{"fonte":"Valor Econômico","pais":"Brazil","titulo":"Government Projects Significant Leap in Artificial Intelligence in Brazil by 2030","resumo":"In a recent statement, the presidency of the Republic highlighted ambitious goals to boost infrastructure and talent training in Artificial Intelligence in Brazil by the end of the decade. The plan provides for government incentives and partnerships with the private sector to accelerate digital transformation. The objective is to place the country in a position of regional leadership in the development of emerging technologies.","link":"https://valor.globo.com/politica/noticia/2026/12/18/lula-diz-que-pais-dara-salto-em-inteligencia-artificial-ate-2030.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"NASA (.gov)","pais":"United States","titulo":"Small Spacecraft Technology Partnerships and Early-Stage Space Technology Innovations Launched","resumo":"New programs and partnerships focused on small satellite technologies were officially unveiled to boost space exploration. The initiative aims to accelerate early-stage innovations through collaboration between agencies and industry companies. The project promises to lower costs and expand research capabilities in orbit.","link":"https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/","categoria":"SPACE TECHNOLOGY","lang":"en"},{"fonte":"ESA","pais":"France","titulo":"Scientific Highlights from Recent Mars Express Mission Discoveries","resumo":"The Mars Express orbital mission has reached new scientific milestones by revealing unprecedented data about the surface and atmosphere of Mars. The discoveries include detailed mapping of ice deposits and seasonal variations in the Martian climate. The results enhance our understanding of the geological history of the red planet and pave the way for future explorations.","link":"https://www.esa.int/sv/articles/about-us/directorates/science/mars-express/mars-express-science-highlights","categoria":"SCIENCE","lang":"en"},{"fonte":"Science Daily","pais":"England","titulo":"Engineers Create Revolutionary New Sound Technology That Could Transform Music","resumo":"Researchers have developed an innovative system capable of redefining how audio is captured, processed, and reproduced. The technology promises an unprecedented immersive experience for listeners and music industry professionals. Experts point out that the novelty could alter consumption patterns on mobile devices and home sound systems. The economic and creative impact is expected to extend across various sectors of global entertainment.","link":"https://www.sciencedaily.com/releases/2026/12/261217005658.htm","categoria":"INNOVATION","lang":"en"},{"fonte":"El Debate","pais":"Spain","titulo":"Small Mammal Not Seen for Nearly 100 Years Rediscovered: Science Thought It Was Extinct","resumo":"Researchers have announced the surprising rediscovery of a mammal species that had not been sighted for nearly a century. The animal, considered extinct by the scientific community, was located in its natural habitat. The finding renews hopes for biodiversity conservation efforts.","link":"https://www.eldebate.com/ciencia/20261219/redescubren-pequeno-mamifero-llevaba-casi-100-anos-dejar-rastro-ciencia-creia-extinto_490323.html","categoria":"SCIENCE","lang":"en"},{"fonte":"東洋経済オンライン","pais":"Japan","titulo":"Hidden 100-Year Radio History Between Japan and Taiwan Highlighted","resumo":"A study details the centurylong trajectory of radio broadcasts connecting Japan and Taiwan, overcoming state control and technological barriers. The account highlights the creativity and resilience of broadcasting professionals in times of intense geopolitical transformation and technical restrictions. The recovery of this historical memory highlights the pioneering role of telecommunications in Asia.","link":"https://toyokeizai.net/articles/-/967845","categoria":"HISTORY","lang":"en"},{"fonte":"东方财富","pais":"China","titulo":"Microsoft Accelerates Post-Quantum Cryptography Adoption with Advanced Target for Late 2027","resumo":"The tech giant announced the advancement of its plans to implement defenses against future quantum computer threats. The new target establishes the complete transition to post-quantum cryptography by the end of 2027. The initiative aims to protect critical infrastructure and corporate data against the inevitable advance of quantum computing.","link":"https://wap.eastmoney.com/a/202612193959736759.html","categoria":"SCIENCE","lang":"en"},{"fonte":"Fortune India","pais":"India","titulo":"2027: Five Predictions for the Future of Work and Technology","resumo":"A recent study outlines the main trends that will shape the corporate environment and the adoption of new technologies by 2027. The report highlights advanced automation, generative artificial intelligence, and team decentralization as central factors. Companies will need to adapt quickly to maintain competitiveness in the face of these profound transformations.","link":"https://www.fortuneindia.com/opinion/2027-five-predictions-for-the-future-of-work-and-technology/176862","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Aquela Máquina","pais":"Portugal","titulo":"Enhanced Technology: Polestar 4 Gets New Voice Commands via Gemini","resumo":"The Polestar 4 vehicle has received a significant update by integrating voice command technology based on Google's Gemini. This implementation promises to revolutionize the interaction between the driver and the car's infotainment system. The novelty highlights the growing partnership between tech giants and the automotive industry.","link":"https://www.aquelamaquina.pt/tome-nota/AMP/tecnologia-reforcada-polestar-4-ganha-novos-comandos-vocais-pelo-gemini.html","categoria":"INNOVATION","lang":"en"},{"fonte":"G1","pais":"Brazil","titulo":"Redata Regulation Threatens $15 Billion in Data Center Investments in Brazil","resumo":"Delays in the regulation of the Redata program are generating uncertainty in the digital infrastructure sector and putting multibillion-dollar investments in the country at risk. Investors warn that the lack of legal certainty could redirect large-scale data center projects to other international markets. The swift definition of rules is seen as crucial to sustain the growth of the cloud computing and AI ecosystem.","link":"https://g1.globo.com/tecnologia/noticia/2026/12/18/demora-na-regulamentacao-do-redata-ameaca-us-15-bilhoes-em-investimentos-em-data-centers-no-brasil.ghtml","categoria":"INVESTMENTS","lang":"en"},{"fonte":"Barron's","pais":"United States","titulo":"Kodak Turns Back the Clock with Hacker-Proof Technology","resumo":"Kodak is rescuing and adapting analog and physical solutions to create storage methods immune to modern cyberattacks. At a time of digital data vulnerability, offline approaches are gaining traction as an alternative for maximum security. The strategy combines technical tradition with contemporary needs for hacker protection.","link":"https://www.barrons.com/articles/eastman-kodak-stock-ai-cybersecurity-microfilm-5f91fd40","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"TIME France","pais":"France","titulo":"French Cosmetics Turn to Science as New Weapon Amid Market Pressure","resumo":"The prestigious French cosmetics industry is stepping up investments in scientific research to maintain its global competitiveness. Faced with rising costs and international competition, brands are betting on biotechnology and advanced dermatological formulas. This transition consolidates innovation as an essential pillar to meet increasingly demanding consumers.","link":"https://www.timefrance.fr/business/cosmetique-francaise-la-science-nouvelle-arme-dune-industrie-sous-pression/","categoria":"INNOVATION","lang":"en"},{"fonte":"Industria Química","pais":"Spain","titulo":"Hydraulic Oil Deaeration Technology Receives Product of the Year 2026 Award","resumo":"An innovative air-removal system for hydraulic oils has been crowned Product of the Year 2026. The technology significantly improves the efficiency and durability of complex industrial machinery. The recognition highlights progress in mechanical engineering and operational sustainability.","link":"https://www.industriaquimica.es/noticias/20261219/una-tecnologia-desaireacion-aceites-hidraulicos-recibe-premio-product-of-the-year-2026","categoria":"INNOVATION","lang":"en"},{"fonte":"時事ドットコム","pais":"Japan","titulo":"Japan's National Security Documents Emphasize Collective Resilience and AI Sovereignty","resumo":"The revision of the three documents related to national security highlights the importance of economic resilience and cooperation with allied nations. The text emphasizes strengthening global economic security and pursuing technological sovereignty in the field of artificial intelligence. With these guidelines, the Japanese government aims to shield critical infrastructure from cyber and geopolitical vulnerabilities.","link":"https://www.jiji.com/jc/article?k=2026121801014\u0026g=pol","categoria":"SECURITY","lang":"en"},{"fonte":"雷峰网","pais":"China","titulo":"Horizon Robotics Unveils New Tech Breakthroughs and Joins Forces with Partners for the New Journey of Physical AI","resumo":"The company showcased its latest innovations aimed at the convergence between artificial intelligence and the physical world. The industrial partnership ecosystem was strengthened to accelerate the development of solutions applied to robotics and autonomous vehicles. The initiative marks an important step in consolidating China's position in the global advanced AI market.","link":"https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"The New Indian Express","pais":"India","titulo":"Osmania University Develops Chemical-Free Technology to Keep Neera Fresh for Six Months","resumo":"Indian researchers have created an innovative preservation method that eliminates the use of chemical additives in the traditional drink Neera. The technology extends the product's shelf life for up to half a year while keeping its original properties intact. This solution promises to revolutionize the supply chain and boost the local agricultural economy.","link":"https://www.newindianexpress.com/states/telangana/2026/Dec/19/osmania-university-develops-chemical-free-technology-to-keep-neera-fresh-for-six-months","categoria":"SCIENCE","lang":"en"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Post-Quantum Cryptography: First Steps Must Be Taken Now and the Option Is Not Buying Technology","resumo":"Experts warn that the transition to post-quantum cryptography requires immediate strategic changes within organizations. The challenge goes far beyond simply acquiring new technological tools on the market. It is necessary to rethink security processes to protect data against future quantum attacks.","link":"https://tek.sapo.pt/noticias/computadores/artigos/criptografia-pos-quantica-os-primeiros-passos-tem-de-ser-dados-ja-e-a-decisao-nao-e-comprar-tecnologia/","categoria":"SECURITY","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Trump Declares China Leads World Chip Manufacturing in Critique of Taiwan","resumo":"Recent statements by the former U.S. president have reignited debates over semiconductor geopolitics and the global supply chain. The remark points to China's growing industrial capacity in the high-tech sector, rivaling traditional Taiwanese dominance. The scenario highlights international tensions surrounding control of the world's most valuable electronic component production.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/18/em-alfinetada-a-taiwan-trump-aponta-china-como-lider-na-fabricacao-de-chips.ghtml","categoria":"GEOPOLITICS","lang":"en"},{"fonte":"NBC News","pais":"United States","titulo":"The Trump Administration Can't Escape Nvidia: Political Analysis","resumo":"Nvidia's economic and technological relevance places the company at the center of the U.S. government's political and strategic discussions. Regulatory and commercial decisions involving the semiconductor giant directly affect international relations. The dynamic highlights the geopolitical weight that tech companies have recently assumed.","link":"https://www.nbcnews.com/politics/politics-news/trump-administration-cant-escape-nvidia-politics-desk-rcna615403","categoria":"POLITICS AND TECH","lang":"en"},{"fonte":"L'Indépendant","pais":"France","titulo":"Political Debate at Christmas: 34% of French People Consider It a Terrible Idea","resumo":"A recent survey revealed the hesitation of the French to address political topics during the year-end festivities. About 34% of respondents believe that ideological discussions at Christmas dinner compromise family harmony. The poll reflects social polarization and the quest for moments of neutrality and peaceful coexistence.","link":"https://www.lindependant.fr/2026/12/18/vous-comptez-debattre-sur-la-politique-durant-le-repas-de-noel-34-des-francais-pensent-que-ce-nest-pas-une-bonne-idee-13710371.php","categoria":"TREND","lang":"en"},{"fonte":"Noerr","pais":"Spain","titulo":"European Commission Introduces Circular Economy Act","resumo":"The European Union has proposed comprehensive new legislation focused on boosting sustainable circular economy practices. The regulation establishes strict targets for material reuse and industrial waste reduction. The initiative is part of the bloc's strategic plan to achieve climate neutrality.","link":"https://www.noerr.com/en/insights/eu-kommission-legt-circular-economy-act-vor","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"JBpress","pais":"Japan","titulo":"Drone Workshops in Ukraine Reveal Rapid Evolution of Aerial Warfare","resumo":"A detailed analysis of military drone manufacturing workshops in Ukraine shows how aerial technology transforms radically every few months. Large-scale production relies on agile parts-procurement strategies, even utilizing Chinese e-commerce platforms. The scenario illustrates the new face of modern conflicts, where civilian innovation is rapidly adapted for tactical purposes.","link":"https://jbpress.ismedia.jp/articles/-/98624","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"中工网","pais":"China","titulo":"Guangzhou Power Supply Bureau's Advanced Smart Drone Inspection Technology Protects Power Grids in Peru","resumo":"Chinese technological expertise in power grid maintenance has been successfully applied in Peruvian mountainous regions. The use of autonomous, intelligent drones has reduced operational risks and ensured greater stability for the local energy supply. The project highlights the country's growing export of advanced technological infrastructure.","link":"https://www.workercn.cn/c/2026-12-19/8966150.shtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Press Information Bureau","pais":"India","titulo":"Opening Ceremony of the 12th India International Science Festival Held at JNCASR in Bengaluru","resumo":"The prestigious scientific event held its preview at the Jawaharlal Nehru Centre for Advanced Scientific Research. The initiative brings together brilliant minds and researchers to discuss the direction of technological innovation in the country. The festival consolidates India as an emerging global hub of prominence in scientific research and development.","link":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351482\u0026lang=1\u0026reg=48","categoria":"SCIENCE","lang":"en"},{"fonte":"RTP","pais":"Portugal","titulo":"Textile Recycling in Covilhã Featuring Innovative Technology","resumo":"The city of Covilhã has implemented a new textile recycling project utilizing advanced technological processes. The initiative aims to transform apparel waste into new yarns and sustainable materials. The project strengthens the circular economy in the region and serves as an example for the European textile industry.","link":"https://www.rtp.pt/noticias/mundo/reciclagem-textil-na-covilha-com-tecnologia-inovadora_n1786494","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"TeleSíntese","pais":"Brazil","titulo":"MCTI projects R$ 138 billion plan to boost science and technology by 2031","resumo":"The Federal Government has presented a significant budget proposal aimed at strengthening the national innovation ecosystem in the coming years. The investment aims to finance cutting-edge research, academic infrastructure, and technological autonomy projects in Brazil. The measure is expected to reverse historical budget freezes and retain scientific talent in the country.","link":"https://telesintese.com.br/mcti-propoe-carteira-de-r-138-bilhoes-para-ciencia-tecnologia-e-inovacao-ate-2031/","categoria":"SCIENCE","lang":"en"},{"fonte":"TradingView","pais":"United States","titulo":"US stocks rise with strong tech momentum","resumo":"Major US stock indexes posted significant gains driven by the excellent performance of the technology sector. Investors showed renewed optimism regarding the earnings and outlooks of major innovation companies. The sector's recovery continues to drive overall financial market growth.","link":"https://www.tradingview.com/news/reuters.com,2026:newsml_L2N47T0Y6:0/","categoria":"FINANCIAL MARKET","lang":"en"},{"fonte":"Lefebvre Dalloz Compétences","pais":"France","titulo":"Artificial intelligence demands legal redefinition of the concept of new technology","resumo":"The rapid advancement of artificial intelligence is sparking deep debates in the European academic and legal communities. Experts argue that traditional intellectual property and innovation criteria fail to cover the specificities of generative algorithms. This conceptual revision is seen as fundamental to ensuring effective and fair regulation for the digital future.","link":"https://formation.lefebvre-dalloz.fr/actualite/intelligence-artificielle-pourquoi-la-science-nous-oblige-repenser-la-notion-juridique-de-nouvelle-technologie","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Conferencia Episcopal Española","pais":"Spain","titulo":"Leaders call to \"disarm technology\" and halt the artificial intelligence military race","resumo":"In a recent statement, religious and civil authorities warned against the dangers of militarizing artificial intelligence. The appeal emphasizes the need for ethical regulation to prevent the use of algorithms in armed conflicts. The discussion is gaining momentum in the face of the unchecked advancement of autonomous weapons.","link":"https://social.conferenciaepiscopal.es/noticias/pastoral-social/leon-xiv-pide-desarmar-la-tecnologia-y-frenar-la-carrera-militar-de-la-inteligencia-artificial-en-su-mensaje-para-la-lx-jornada-mundial-de-la-paz/","categoria":"TRENDS","lang":"en"},{"fonte":"日本農業新聞","pais":"Japan","titulo":"Japan's Ministry of Agriculture selects top 10 agricultural technology news stories","resumo":"The Ministry of Agriculture released its annual ranking of the sector's ten most impactful innovations, highlighting heat-resistant rice genes. Smart agriculture technologies also dominated the list, reflecting the urgency of climate adaptation in food production. These technological solutions seek to ensure the country's food security in the face of global warming.","link":"https://www.agrinews.co.jp/news/index/426175","categoria":"AGRICULTURE","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
