@@ -23,7 +23,7 @@ flowchart LR
 | Job | Brasília schedule | Purpose |
 |---|---:|---|
 | `tap-monitoramento-media-failsafe` | 06:41 and 06:51 | Runs after the GitHub media watchdogs |
-| `tap-instagram-publisher-failsafe` | 05:41 and 05:51 | Runs after the GitHub publisher watchdogs |
+| `tap-instagram-publisher-failsafe` | 02:00–06:30, every 30 minutes | Wakes the Instagram publisher |
 
 The repeated wake-ups are intentional. The media and publisher applications use authoritative daily state and shared concurrency controls to prevent duplicate effects.
 
