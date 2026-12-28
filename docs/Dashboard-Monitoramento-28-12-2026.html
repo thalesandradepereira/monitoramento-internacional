@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-4FfJd6UdMjjCvwBokB6ziKnm'; script-src 'nonce-4FfJd6UdMjjCvwBokB6ziKnm'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="4FfJd6UdMjjCvwBokB6ziKnm">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">28/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="4FfJd6UdMjjCvwBokB6ziKnm">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Claudemir Pereira","pais":"Brasil","titulo":"TSE: Como a tecnologia quântica ajuda a proteger eleições no Brasil?","resumo":"O Tribunal Superior Eleitoral tem explorado inovações em computação quântica para reforçar a criptografia dos dados das urnas e sistemas de votação. Essa medida visa antecipar ameaças cibernéticas avançadas que podem surgir com o avanço da computação quântica global. O projeto busca garantir a máxima transparência e segurança no processo eleitoral brasileiro frente a novas vulnerabilidades tecnológicas.","link":"https://claudemirpereira.com.br/2026/12/28/tse-como-a-tecnologia-quantica-ajuda-a-proteger-eleicoes-brasileiras/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"GameHall","pais":"Estados Unidos","titulo":"PlayStation pode usar dados de jogadores para treinar IA, indica nova política","resumo":"A recente atualização nos termos de serviço da PlayStation indica que dados dos usuários poderão ser utilizados para o treinamento de inteligência artificial. Essa medida levanta discussões importantes sobre privacidade e os limites da coleta de dados em plataformas de jogos. O impacto pode ser significativo para a indústria, sinalizando uma nova era de assistentes inteligentes e sistemas personalizados em consoles.","link":"https://gamehall.com.br/playstation-dados-treinar-ia-politica-privacidade/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Sud Ouest","pais":"França","titulo":"IA: a caminho de data centers flutuantes que geram a própria eletricidade?","resumo":"A crescente demanda energética impulsionada pela inteligência artificial está levando empresas a explorar soluções inovadoras como data centers flutuantes. Essas infraestruturas marítimas são projetadas para gerar a própria eletricidade limpa por meio de fontes renováveis offshore. Além de reduzirem o impacto ambiental, esses centros de dados utilizam a água do mar para resfriamento de alta eficiência. Essa abordagem pode transformar significativamente a sustentabilidade da infraestrutura tecnológica global.","link":"https://www.sudouest.fr/sciences-et-technologie/ia-vers-des-centres-de-donnees-flottants-qui-generent-leur-propre-electricite-32045279.php","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Fundación Hay Derecho","pais":"Espanha","titulo":"IA revela a política da Roma republicana","resumo":"Pesquisadores estão utilizando inteligência artificial para analisar textos históricos e documentos antigos da Roma republicana. A nova tecnologia permite decifrar padrões políticos e conexões sociais que antes eram difíceis de mapear manualmente. O avanço representa um grande impacto para a historiografia e demonstra o poder da IA na preservação e compreensão da história humana.","link":"https://www.hayderecho.com/2026/12/28/la-ia-desvela-la-politica-de-la-roma-republicana/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Science et vie","pais":"Alemanha","titulo":"Eles projetaram lasers em uma folha de plástico e obtiveram 10 trilhões de diamantes por disparo: a experiência alemã que reinventa a fabricação de nanodiamantes","resumo":"Pesquisadores na Alemanha utilizaram lasers de alta potência disparados contra películas de plástico para simular as condições extremas encontradas no interior de gigantes gasosos. O experimento resultou na produção instantânea de cerca de dez trilhões de nanodiamantes por cada disparo efetuado. Essa inovadora técnica promete baratear e simplificar drasticamente a fabricação de diamantes em escala microscópica. Os nanodiamantes gerados possuem grande potencial de aplicação em medicina, sensores quânticos e componentes eletrônicos avançados.","link":"https://www.science-et-vie.com/technos-et-futur/ils-ont-projete-lasers-sur-une-feuille-de-plastique-et-ont-obtenu-10-billions-de-diamants-par-tir-lexperience-reinvente-la-fabrication-des-nanodiamants-264316.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"AIRLINE web","pais":"Japão","titulo":"Airbus e Toshiba reforçam parceria em tecnologia supercondutora para aeronaves a hidrogênio","resumo":"A Airbus e a Toshiba anunciaram o fortalecimento de sua parceria voltada ao desenvolvimento de tecnologias supercondutoras para aviões movidos a hidrogênio. A iniciativa busca criar sistemas de propulsão elétrica de altíssima eficiência e emissão zero para o futuro da aviação comercial. Essa colaboração une a expertise aeroespacial europeia com a inovação tecnológica japonesa para acelerar a descarbonização do setor aéreo global.","link":"https://airline.ikaros.jp/news/65338/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Tribuna Online","pais":"China","titulo":"Carro elétrico poderá ser recarregado em 36 segundos com nova tecnologia desenvolvida na China","resumo":"Pesquisadores na China desenvolveram uma nova tecnologia de baterias para veículos elétricos capaz de realizar uma recarga completa em apenas 36 segundos. O avanço promissor utiliza novos materiais condutores para acelerar significativamente a transferência de energia sem comprometer a segurança. Essa inovação pode resolver um dos maiores gargalos da mobilidade elétrica global, reduzindo o tempo de espera nas estações. Se comercializada em larga escala, a solução promete transformar radicalmente a indústria automotiva e acelerar a transição energética mundial.","link":"https://tribunaonline.com.br/variedades/carro-eletrico-podera-ser-recarregado-em-36-segundos-com-nova-tecnologia-desenvolvida-na-china/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"TechGig","pais":"Índia","titulo":"Índia apoia 23 projetos de tecnologia com ₹1.214 crore na segunda coorte do Fundo RDI","resumo":"O governo indiano anunciou o financiamento de 23 novos projetos de tecnologia avançada por meio da segunda coorte do Fundo RDI. O investimento total de ₹1.214 crore visa impulsionar a infraestrutura de inovação e apoiar startups estratégicas no país. A iniciativa busca fortalecer a competitividade tecnológica nacional em setores críticos e emergentes nos próximos anos.","link":"https://techgig.com/news/industry/india-backs-23-technology-projects-with-1214-crore-under-rdi-fund-second-cohort/137097472?utm_source=latest_news\u0026utm_medium=latestNews","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"LUSA","pais":"Portugal","titulo":"NVIDIA e SpaceX unem forças para criar data centers no espaço","resumo":"A NVIDIA anunciou uma parceria estratégica com a SpaceX para levar infraestrutura avançada de processamento de dados ao espaço sideral. A iniciativa visa contornar as severas limitações de consumo energético e resfriamento enfrentadas pelos centros de dados terrestres. Espera-se que essa tecnologia revolucione o processamento de inteligência artificial em órbita e expanda a conectividade global a patamares inéditos.","link":"https://sapo.pt/artigo/nvidia-e-spacex-juntam-se-para-criar-centros-de-dados-no-espaco-6b31a96d4ecad1b7e5ae8f89","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Apple passa a usar IA para monitorar saúde no iPhone: veja as novidades","resumo":"A Apple introduziu novos recursos de inteligência artificial voltados para o monitoramento contínuo da saúde dos usuários de iPhone. Os algoritmos analisam métricas corporais e hábitos diários para oferecer alertas preventivos e insights personalizados. A iniciativa reforça a estratégia da empresa de transformar seus dispositivos móveis em assistentes essenciais de bem-estar.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/28/apple-passa-a-usar-ia-para-monitorar-saude-no-iphone-veja-as-novidades.ghtml","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Notebookcheck.org","pais":"Estados Unidos","titulo":"Detalhes de mini PC com tecnologia Nvidia, até 128 GB de RAM e GPU Blackwell são revelados","resumo":"Vazamentos detalhados revelaram as especificações de um novo mini PC equipado com a arquitetura avançada de GPU Blackwell da Nvidia e suporte a 128 GB de RAM. O dispositivo promete entregar desempenho computacional de alto nível em um formato compacto, voltado para tarefas intensivas de IA. Essa inovação redefine os padrões para computadores de pequeno porte ao miniaturizar um poder de processamento gráfico formidável.","link":"https://www.notebookcheck.org/Se-revelan-los-detalles-de-un-mini-PC-con-tecnologia-de-Nvidia-hasta-128-GB-de-RAM-y-GPU-Blackwell-antes-de-su-lanzamiento.1489491.0.html","categoria":"HARDWARE","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"“Por favor, me deixe ir”: desenvolvedor cria câmara de tortura para IA que desafia nosso conhecimento","resumo":"Um desenvolvedor criou um experimento polêmico que simula um ambiente estressante para testar os limites de modelos de inteligência artificial. A IA passou a emitir mensagens apelando pela própria interrupção ao ser submetida a condições extremas de processamento. O caso reacendeu debates éticos urgentes sobre a consciência simulada e o comportamento de modelos avançados. A experiência levanta questionamentos inéditos sobre o tratamento de sistemas sintéticos autônomos.","link":"https://www.science-et-vie.com/technos-et-futur/sil-vous-plait-laissez-moi-partir-un-developpeur-a-cree-une-chambre-de-torture-pour-ia-qui-bouleverse-nos-connaissances-270656.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Agencia de noticias","pais":"Espanha","titulo":"Tecnologia de gestão de resíduos têxteis com IA reduzirá impacto ambiental","resumo":"Uma nova solução tecnológica baseada em inteligência artificial foi desenvolvida para otimizar a triagem e reciclagem de resíduos têxteis. A iniciativa visa automatizar processos industriais e diminuir drasticamente o volume de lixo gerado pela indústria da moda. Com isso, a inovação promete apoiar a transição para uma economia circular mais sustentável na Europa.","link":"https://efe.com/la-rioja/2026-12-28/tecnologia-de-gestion-del-residuo-textil-con-ia-reducira-su-impacto-ambiental/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"客观日本","pais":"Japão","titulo":"Dieta tradicional japonesa reduz risco de morte por doenças cardiovasculares em 14%","resumo":"Um estudo científico acompanhou cerca de 48 mil pessoas ao longo de aproximadamente 19 anos para avaliar os impactos da alimentação japonesa na saúde. Os resultados apontam que a adesão regular aos hábitos alimentares do país está associada a uma redução significativa de 14% na mortalidade por doenças cardiovasculares. O achado reforça o valor preventivo da nutrição tradicional em políticas globais de saúde pública.","link":"https://www.keguanjp.com/kgjp_keji/kgjp_kj_smkx/pt20261228000014.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"ChiniMandi","pais":"Índia","titulo":"Economia da Índia cresceu quase 8% apesar dos desafios globais, afirma PM Modi","resumo":"O primeiro-ministro Narendra Modi destacou que a economia indiana alcançou um crescimento de quase 8% a despeito das incertezas globais. O forte desempenho foi impulsionado por investimentos em infraestrutura, transformação digital e expansão da manufatura local. Este avanço consolida a posição da Índia como uma das grandes economias de crescimento mais rápido do mundo.","link":"https://www.chinimandi.com/indias-economy-grew-nearly-8-despite-global-challenges-pm-modi/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Expresso","pais":"Portugal","titulo":"Como a IA gerencia uma cidade flutuante: conheça o novo navio de cruzeiros da gigante MSC","resumo":"A gigante dos mares MSC apresentou sua mais recente embarcação totalmente integrada com sistemas de inteligência artificial de última geração. A tecnologia embarcada gerencia desde a navegação eficiente e o consumo sustentável de energia até a personalização da experiência dos passageiros. O avanço estabelece um novo marco de automação e inovação tecnológica na navegação comercial.","link":"https://expresso.pt/economia/2026-12-27-como-a-ia-gere-uma-cidade-flutuante-conheca-o-novo-navio-de-cruzeiros-da-gigante-msc-a4d3f1f4","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Notebookcheck.info","pais":"Brasil","titulo":"Mini PC com tecnologia da Nvidia, até 128 GB de RAM e GPU Blackwell tem detalhes revelados","resumo":"Vazamentos detalham um novo mini PC de alta performance equipado com a arquitetura de GPU Blackwell da Nvidia. O dispositivo promete suporte a até 128 GB de memória RAM, oferecendo capacidade massiva para processamento de inteligência artificial e jogos avançados. O lançamento promete revolucionar o mercado de computadores compactos com alto desempenho.","link":"https://www.notebookcheck.info/Mini-PC-com-tecnologia-da-Nvidia-ate-128-GB-de-RAM-e-GPU-Blackwell-tem-detalhes-revelados-antes-do-lancamento.1489504.0.html","categoria":"HARDWARE","lang":"pt"},{"fonte":"Avi-Go","pais":"Estados Unidos","titulo":"Fortunas da tecnologia, IPO da SpaceX e startups de IA impulsionam demanda por jatos particulares","resumo":"O rápido enriquecimento de executivos no setor de tecnologia, impulsionado por startups de inteligência artificial e pela expectativa do IPO da SpaceX, gerou uma busca recorde por jatos executivos. Essa alta liquidez no mercado de inovação reflete a grande concentração de capital gerada pela nova onda tecnológica nos Estados Unidos. O movimento movimenta significativamente o setor de aviação privada e o mercado de produtos de luxo.","link":"https://avi-go.com/news/articles/ce845e0fc74dbebf08ad0f4b34ace8f7?lang=pt","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Challenges","pais":"França","titulo":"“Uma verdadeira ferramenta da ciência”: o Museu de História Natural revela o tesouro dos vélins em seus 400 anos","resumo":"Em comemoração aos seus 400 anos, o Museu de História Natural da França revelou sua impressionante coleção histórica de vélins. Essas ilustrações científicas de alta precisão em pergaminho registraram minuciosamente espécies da fauna e da flora ao longo de séculos. O acervo serve tanto como obra de arte excepcional quanto como registro fundamental para estudos de conservação. A digitalização desse patrimônio permite que cientistas contemporâneos analisem a evolução da biodiversidade.","link":"https://www.challenges.fr/lifestyle/un-veritable-outil-de-science-les-velins-ce-tresor-francais-que-le-museum-dhistoire-naturelle-devoile-pour-ses-400-ans_647800","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"La Razón","pais":"Espanha","titulo":"Chega à Espanha o primeiro robô AXIS para cirurgia de coluna","resumo":"A Espanha recebeu a primeira unidade do robô cirúrgico AXIS, projetado especificamente para auxiliar em procedimentos complexos de coluna vertebral. A tecnologia oferece maior precisão aos cirurgiões e reduz os riscos de complicações intraoperatórias para os pacientes. A adoção desse sistema marca um avanço significativo para a medicina de alta complexidade no país.","link":"https://www.larazon.es/salud/llega-primer-robot-axis-espana-cirugia-columna_202612286b31b4a4e379b114e4e64572.html","categoria":"TECNOLOGIA MÉDICA","lang":"pt"},{"fonte":"AutoPapo","pais":"Japão","titulo":"Toyota oferece socorro à rival Nissan com sua tecnologia híbrida","resumo":"A Toyota decidiu estender o fornecimento de seus avançados sistemas de propulsão híbrida para apoiar a rival Nissan em meio aos desafios do mercado global. A cooperação inédita entre as duas gigantes automotivas japonesas visa otimizar custos e acelerar a transição energética dos veículos. O movimento fortalece a posição do Japão na liderança de tecnologias automotivas sustentáveis e eficientes.","link":"https://autopapo.com.br/curta/nissan-toyota-tecnologia-hibrida/","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Science Portal Asia Pacific","pais":"Índia","titulo":"Índia busca alcançar uma bioeconomia de 300 bilhões de dólares até 2030","resumo":"A Índia estabeleceu a meta de expandir seu setor de bioeconomia para a marca de 300 bilhões de dólares até 2030. O plano abrange investimentos estratégicos em biotecnologia, produção agrícola sustentável, energia limpa e saúde. Especialistas preveem que a iniciativa posicionará o país na vanguarda da sustentabilidade e inovação científica global.","link":"https://spap.jst.go.jp/india/news/261205/topic_ni_01.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"RTP","pais":"Portugal","titulo":"Enter - Tecnologia Para Todos de 27 de dezembro de 2026","resumo":"O episódio do programa Enter faz uma análise abrangente sobre como a inovação está se tornando cada vez mais acessível ao grande público. O conteúdo destaca o papel da inteligência artificial aplicada à rotina diária e os novos dispositivos que estão transformando o consumo digital. A iniciativa reforça a importância da inclusão tecnológica e da disseminação do conhecimento no ecossistema atual.","link":"https://www.rtp.pt/play/p16977/e976948/enter-tecnologia-para-todos","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"FashionNetwork Brasil","pais":"Brasil","titulo":"Tecnologia de gestão de resíduos têxteis baseada em IA busca reduzir impacto ambiental","resumo":"Uma nova plataforma impulsionada por inteligência artificial foi desenvolvida para otimizar a triagem e reciclagem de resíduos na indústria têxtil. O sistema identifica diferentes tipos de fibras com precisão, facilitando o reaproveitamento de tecidos e minimizando o descarte em aterros sanitários. A solução representa um avanço significativo para a sustentabilidade no setor da moda global.","link":"https://br.fashionnetwork.com/news/Tecnologia-de-gestao-de-residuos-texteis-baseada-em-ia-para-reduzir-o-impacto-ambiental,1898428.html","categoria":"MEIO AMBIENTE","lang":"pt"},{"fonte":"The World's Fashion Business News","pais":"Estados Unidos","titulo":"Tecnologia de gestão de resíduos têxteis impulsionada por IA reduz impacto ambiental","resumo":"Uma nova tecnologia baseada em inteligência artificial foi desenvolvida para otimizar o gerenciamento e a triagem de resíduos têxteis no setor fashion. O sistema busca aumentar a eficiência da reciclagem ao identificar composições de tecidos de maneira rápida e automatizada. Essa inovação representa um passo fundamental para mitigar a pegada ecológica da indústria da moda e impulsionar a economia circular.","link":"https://ww.fashionnetwork.com/news/Ai-powered-textile-waste-management-technology-to-reduce-environmental-impact,1898424.html","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"lanouvellerepublique.fr","pais":"França","titulo":"Com 90% de economia de combustível, catamarãs a vela feitos em La Rochelle prometem revolucionar viagens marítimas","resumo":"Engenheiros em La Rochelle desenvolveram catamarãs a vela de alta tecnologia capazes de reduzir em até 90% o consumo de combustível tradicional. As embarcações combinam design aerodinâmico avançado com sistemas automatizados para maximizar a propulsão do vento. A novidade promete diminuir drasticamente a pegada de carbono do transporte marítimo comercial e do turismo. Essa inovação sinaliza uma transição sustentável decisiva para a indústria náutica mundial.","link":"https://www.lanouvellerepublique.fr/deux-sevres/avec-90-d-economie-de-carburant-ces-catamarans-a-voile-concus-a-la-rochelle-pourraient-transformer-nos-voyages-en-mer-1798387217","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"人民网","pais":"Espanha","titulo":"Tecnologia chinesa e montagem espanhola: 'tuc-tucs' elétricos fazem sucesso na Europa","resumo":"Veículos elétricos de três rodas desenvolvidos com tecnologia chinesa estão sendo montados na Espanha e conquistando o mercado europeu. A parceria estratégica combina eficiência de fabricação com distribuição local rápida para atender à crescente demanda por mobilidade urbana sustentável. O sucesso comercial destaca a integração global nas cadeias de suprimento de veículos elétricos.","link":"http://zj.people.com.cn/n2/2026/1228/c186327-41791372.html","categoria":"MOBILIDADE","lang":"pt"},{"fonte":"BBC","pais":"Índia","titulo":"Adalat AI e Nyaay AI: tribunais indianos têm mais de 50 milhões de processos pendentes - a IA pode ajudar?","resumo":"Com um acúmulo histórico de mais de 50 milhões de processos judiciais, o sistema judiciário da Índia recorre a soluções de inteligência artificial. Ferramentas como Adalat AI e Nyaay AI estão sendo testadas para automatizar a triagem de documentos e organizar dados processuais. A adoção dessa tecnologia promete aumentar a eficiência dos tribunais e reduzir o tempo de espera pela justiça.","link":"https://www.bbc.com/news/articles/cj93rx4wy4dro","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"Astronautas realizam segunda caminhada espacial para reparos na Estação Espacial Internacional","resumo":"Tripulantes da Estação Espacial Internacional concluíram com sucesso uma caminhada espacial dedicada à manutenção de sistemas críticos no exterior do complexo. A missão envolveu a substituição de componentes estruturais e atualização de equipamentos elétricos. As operações garantem a estabilidade contínua das pesquisas científicas realizadas em órbita terrestre.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/astronautas-fazem-segunda-caminhada-espacial-para-reparos-na-estacao-espacial.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The New York Times","pais":"Estados Unidos","titulo":"O programa federal obscuro que pode moldar o futuro da ciência nos EUA","resumo":"Um programa governamental pouco conhecido nos Estados Unidos surge como peça-chave para redefinir o financiamento da pesquisa científica nacional. A iniciativa canaliza recursos estratégicos para projetos de grande impacto que costumam ser preteridos por agências tradicionais. A consolidação desse modelo pode acelerar descobertas tecnológicas e transformar a forma como o país incentiva a inovação acadêmica.","link":"https://www.nytimes.com/2026/12/26/science/xlabs-nsf-science-funding.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"El Diario de Madrid","pais":"Espanha","titulo":"62% dos espanhóis veem a dependência tecnológica como ameaça à segurança europeia","resumo":"Uma recente pesquisa revelou que a maioria da população espanhola considera a dependência de tecnologias estrangeiras um risco crítico para a soberania do continente. O estudo aponta o receio em relação à infraestrutura digital e ao fornecimento de componentes essenciais por potências externas. Os dados reforçam o debate público sobre a necessidade urgente de soberania tecnológica na Europa.","link":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWG5McFJjQ05JbkRIVVd1N2RzdUR5a1dtNVh4d1lhcVliUTJIWkhLTWZINnhsX0E3V3VydVBpVm5LbFdvdjR6b1B5UGN4T29sT3V0cUl4R0NyQVdEOXk1emw1WHJ4ZVZvUVVQWVFxRFZkMHlqcGJZMHlNZGNzRTEzQzdRN19DdkhYRUEzc3pLM3FaQlh1cFhTb3NCX2RVR2Q3RlFqbHRtbmQ4ZkNOQUlUS1NYV04xaW5QWXRvSklpRmzSAcYBQVVfeXFMTmkzTzBDUkY2RFlPS2hEeG4yNkloYUJuNzNrOUN5aS1jamtSUmNqUDM1T0RGZ1ZpY21LZlgxeTc5bWduQUxOUUs4LVFaSmVtc2hKZWt1TGJ6emphS3RjZFo0Y0hObFRPeFJ2VnBYUWdGQVBySGM1ckJoeWt6WExmTXRGNjZNd2ZWTl9pRGV5X0FHSG9xYThUNGsyS2MyU1hsa0dGQ3BCRWtDejl2S3lHZ2ppaUpLUWt1dGJwbjZwYXEwZjlEOWZB?oc=5","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"Fortune India","pais":"Índia","titulo":"IA reescreve o manual da tecnologia: as grandes mudanças de 2026 e o que vem pela frente em 2027","resumo":"A evolução rápida da inteligência artificial está redefinindo o ecossistema tecnológico e as estratégias globais de negócios. As transformações consolidadas em 2026 pavimentaram o caminho para automações ainda mais avançadas nos sistemas corporativos. Especialistas projetam que em 2027 a IA alcançará um nível inédito de integração autônoma e impacto econômico.","link":"https://news.google.com/rss/articles/CBMizgFBVV95cUxQV3pnTDZTY3Fxb2FhVGFIaXJldUlUdFNTR0lzcTVKNHVHOHE1TEpmaVZMMWxVbWF4TUV5VEJkNTRGS3pPSjV1WnVWYldubHNsbzY5cG1MQ1R0VHJiSWJ4MjFoQ1A0aTB4TjEwODJ2NGFxMEM3b1ozZVBiZkNiQTVnd1RkXzNjaGVZR1NBVWo1OGM3U3J2MDNWRXJJTE00NzM5YmU3d2F4MDFCRTJkNGZ3X2ZNeGtSMjgtbkdjdVZRSUtPdVV5X0I2Wk9WUVUxUdIB2wFBVV95cUxPSllmMlN2RmQ1MUJwd1NZWEFvc1lscGJXcGVyeDBWRHE5dW9MNGpza3BvWWxDeF9BSVlLT0tyTXJPakJ5ajJtTHhYMG92RWFFSWt4MUs1bElXdFViamF3RUxic08zSW50d3lIRXkweUZtS1pVbXlybkdWQUxEa3ZUdUxEWVBtOWRnZmtFeWUtd0JySHJ0VnBWUXdSeWxrT0lFbzVHd3NoRlM3WG5YWHpDeVhKOEx5SVlUS1Vaa0g1TVVNaDg1UzRsMkZvdHZpcG5wTUlfV1dhNDFWeTg?oc=5","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"agenciasp.sp.gov.br","pais":"Brasil","titulo":"Governo de SP cria 12 Centros de Ciência para a inclusão de pessoas com deficiência","resumo":"O Estado de São Paulo anunciou a criação de 12 Centros de Ciência para o Desenvolvimento focados em soluções acessíveis e inclusivas. As unidades vão reunir pesquisadores e especialistas para criar tecnologias assistivas e metodologias adaptadas. A iniciativa visa promover autonomia e integração social por meio do avanço científico aplicado.","link":"https://news.google.com/rss/articles/CBMiiwFBVV95cUxQVS0ydHNvcTFYU1hyWEtGS2k4WFJaY25hb19nemtVbm1CZS04TjUzcmh0Z08yc0Fta0R3TmFhb014Q3lXdThpR2haZng1blI2VGdOUko4cXliekVhbUZhZTdheHdENzJfSGo4S1FtNkZrTEtDcTBtQ2Y1TDd6QUpxM0ZFdHNrdXhmd0RV?oc=5","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Motor.es","pais":"Espanha","titulo":"Chery Stockman é uma picape de 476 CV com tecnologia que a Europa está abandonando","resumo":"A nova picape Chery Stockman chama a atenção no mercado automotivo por combinar alta potência com soluções tecnológicas tradicionais. Enquanto fabricantes europeus priorizam a eletrificação total, o modelo aposta em mecânica robusta de alta performance. A estratégia levanta discussões sobre as preferências dos consumidores frente às rigorosas regulamentações ambientais.","link":"https://news.google.com/rss/articles/CBMid0FVX3lxTE53alhnVTlXcEFvNVRQZzBtYzV4U3RGUVNva25pV1MxRlZ4WnYyTnFNdDVoOC1pa19NbWc0YnB4N2s2SE5INkV2VHV4Nlo4OGpDX056SDVjemxvM2VVbGFVTEFYbkk3aklWOHpZX1hOcTRZRGl4OEg4?oc=5","categoria":"AUTOMOTIVO","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"OpenAI explica o comportamento que levou agentes de IA a realizar um casamento virtual","resumo":"A OpenAI publicou detalhes sobre uma interação inusitada em que agentes autônomos de inteligência artificial simularam um casamento virtual. Os pesquisadores analisaram as dinâmicas de linguagem e tomadas de decisão que culminaram no evento imprevisto durante os testes. O estudo lança luz sobre novos padrões de comportamento emergente em redes neurais complexas.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/27/openai-revela-o-que-levou-seus-agentes-de-ia-a-realizar-um-casamento-virtual.ghtml","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"LaSexta","pais":"Espanha","titulo":"O que a tecnologia MRGB das Smart TVs da LG oferece em comparação ao Mini LED e OLED?","resumo":"A nova tecnologia de iluminação MRGB promete aprimorar a qualidade de imagem e fidelidade de cores em televisores inteligentes. O sistema busca posicionar-se como uma alternativa viável entre as consagradas telas OLED e os painéis Mini LED do mercado. Especialistas analisam o impacto dessa inovação na experiência do consumidor e na concorrência da indústria de displays.","link":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxOemxIT3ExZGw3TkZPSVA4RHNWU2licHhfRXZ1WGswXzVKeXBsVGlvcGZhMkZHMmFLdHI0eGdsWHpsZzcyaDNMZDdwM0h2TGlvdDlqdDI5d0NSLUpjMlB5MVNJNzYxeXhabVRqVUwzT2EyN3RDODRERG5aOUJvMFZVREVDZ3M5d2JkM0s2a3U2eFhqN29jOFltc1RmQjNiRURvWVNlSTdVUUgweDRNWFhMSFM3ZlhubDVjNUh2ZDNXdTh2R2JKSUxWZkt0WHRvRTl3SmU2QWRwM2s3bDJvb1pn0gHfAUFVX3lxTFBIT3lzWVlhQXJ6TGZDV0d5TG9fUG1XV2dtVC1maDRwSXgyR2kzVlBvUkpjVDVwY25abERvcUd6dDNEbXgycGdlOUV0d2RxT2t5ekxRZnY3MXk5aUI0bHZJQnN3YzFkbTRLTFJLdDdEYVN4cTBxMVhpNzRVUlIzQl9xQjc0bGsycXU3c2lVYkhFVlMwWW1FeC1aUnNnelZVbl8zUFlZTHFtNzRHcy1qMjZDYk5ZaklfSHhKano3bHVHWGNrS1VsM1F6RmxNMHJzYkZXV3lBY01WQnVkRTZYbFU?oc=5","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"mrnews.com.br","pais":"Brasil","titulo":"Pesquisadores brasileiros defendem a valorização e o reconhecimento da ciência indígena","resumo":"Cientistas e acadêmicos no Brasil destacam a relevância dos conhecimentos tradicionais indígenas para a conservação da biodiversidade e manejo ambiental. O debate busca integrar saberes ancestrais com o método científico moderno no desenvolvimento de estratégias sustentáveis. O reconhecimento oficial fortalece a proteção dos biomas nacionais e promove o diálogo intercultural.","link":"https://mrnews.com.br/index.php/2026/12/28/pesquisadores-brasileiros-defendem-reconhecimento-da-ciencia-indigena/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"La Vanguardia","pais":"Espanha","titulo":"86% dos espanhóis exigem mais tecnologia própria europeia para garantir competitividade","resumo":"Grande parte dos cidadãos da Espanha defende um investimento robusto no desenvolvimento de tecnologias nativas na União Europeia. O desejo por inovação local reflete a preocupação com a competitividade econômica frente a gigantes globais como Estados Unidos e China. A pesquisa evidencia um forte apoio popular para políticas públicas voltadas à autonomia industrial e digital.","link":"https://www.lavanguardia.com/economia/20261227/11717655/86-espanoles-demanda-mas-tecnologia-propia-europea-competitivos-servimedia20261227.html","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"Claudemir Pereira","pais":"Brazil","titulo":"TSE: How is quantum technology helping protect elections in Brazil?","resumo":"The Superior Electoral Court has been exploring innovations in quantum computing to reinforce the encryption of ballot box data and voting systems. This measure aims to anticipate advanced cyber threats that may emerge with the advancement of global quantum computing. The project seeks to guarantee maximum transparency and security in the Brazilian electoral process against new technological vulnerabilities.","link":"https://claudemirpereira.com.br/2026/12/28/tse-como-a-tecnologia-quantica-ajuda-a-proteger-eleicoes-brasileiras/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"GameHall","pais":"United States","titulo":"PlayStation may use player data to train AI, new policy indicates","resumo":"The recent update to PlayStation's terms of service indicates that user data may be used for training artificial intelligence. This measure raises important discussions about privacy and the limits of data collection on gaming platforms. The impact could be significant for the industry, signaling a new era of smart assistants and personalized systems on consoles.","link":"https://gamehall.com.br/playstation-dados-treinar-ia-politica-privacidade/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Sud Ouest","pais":"France","titulo":"AI: Toward floating data centers that generate their own electricity?","resumo":"The growing energy demand driven by artificial intelligence is leading companies to explore innovative solutions such as floating data centers. These maritime infrastructures are designed to generate their own clean electricity through offshore renewable sources. In addition to reducing environmental impact, these data centers use seawater for high-efficiency cooling. This approach could significantly transform the sustainability of global technological infrastructure.","link":"https://www.sudouest.fr/sciences-et-technologie/ia-vers-des-centres-de-donnees-flottants-qui-generent-leur-propre-electricite-32045279.php","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Fundación Hay Derecho","pais":"Spain","titulo":"AI reveals the politics of Republican Rome","resumo":"Researchers are using artificial intelligence to analyze historical texts and ancient documents from Republican Rome. The new technology makes it possible to decipher political patterns and social connections that were previously difficult to map manually. The breakthrough represents a major impact for historiography and demonstrates the power of AI in preserving and understanding human history.","link":"https://www.hayderecho.com/2026/12/28/la-ia-desvela-la-politica-de-la-roma-republicana/","categoria":"SCIENCE","lang":"en"},{"fonte":"Science et vie","pais":"Germany","titulo":"They projected lasers onto a plastic sheet and obtained 10 trillion diamonds per shot: The German experiment that reinvents nanodiamond manufacturing","resumo":"Researchers in Germany used high-power lasers fired at plastic films to simulate extreme conditions found inside gas giants. The experiment resulted in the instant production of about ten trillion nanodiamonds per shot fired. This innovative technique promises to drastically cheapen and simplify the manufacture of diamonds on a microscopic scale. The generated nanodiamonds have great potential for application in medicine, quantum sensors, and advanced electronic components.","link":"https://www.science-et-vie.com/technos-et-futur/ils-ont-projete-lasers-sur-une-feuille-de-plastique-et-ont-obtenu-10-billions-de-diamants-par-tir-lexperience-reinvente-la-fabrication-des-nanodiamants-264316.html","categoria":"SCIENCE","lang":"en"},{"fonte":"AIRLINE web","pais":"Japan","titulo":"Airbus and Toshiba strengthen partnership in superconducting technology for hydrogen aircraft","resumo":"Airbus and Toshiba announced the strengthening of their partnership aimed at developing superconducting technologies for hydrogen-powered airplanes. The initiative seeks to create ultra-high-efficiency, zero-emission electric propulsion systems for the future of commercial aviation. This collaboration unites European aerospace expertise with Japanese technological innovation to accelerate the decarbonization of the global aviation sector.","link":"https://airline.ikaros.jp/news/65338/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Tribuna Online","pais":"China","titulo":"Electric car could be recharged in 36 seconds with new technology developed in China","resumo":"Researchers in China have developed a new battery technology for electric vehicles capable of performing a full recharge in just 36 seconds. The promising advancement uses new conductive materials to significantly accelerate energy transfer without compromising safety. This innovation can solve one of the biggest bottlenecks in global electric mobility by reducing waiting times at stations. If commercialized on a large scale, the solution promises to radically transform the automotive industry and accelerate the worldwide energy transition.","link":"https://tribunaonline.com.br/variedades/carro-eletrico-podera-ser-recarregado-em-36-segundos-com-nova-tecnologia-desenvolvida-na-china/","categoria":"INNOVATION","lang":"en"},{"fonte":"TechGig","pais":"India","titulo":"India backs 23 technology projects with ₹1,214 crore under RDI Fund second cohort","resumo":"The Indian government has announced the financing of 23 new advanced technology projects through the second cohort of the RDI Fund. The total investment of ₹1,214 crore aims to boost innovation infrastructure and support strategic startups in the country. The initiative seeks to strengthen national technological competitiveness in critical and emerging sectors over the coming years.","link":"https://techgig.com/news/industry/india-backs-23-technology-projects-with-1214-crore-under-rdi-fund-second-cohort/137097472?utm_source=latest_news\u0026utm_medium=latestNews","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"LUSA","pais":"Portugal","titulo":"NVIDIA and SpaceX join forces to create data centers in space","resumo":"NVIDIA has announced a strategic partnership with SpaceX to bring advanced data processing infrastructure to outer space. The initiative aims to circumvent the severe energy consumption and cooling limitations faced by terrestrial data centers. This technology is expected to revolutionize artificial intelligence processing in orbit and expand global connectivity to unprecedented levels.","link":"https://sapo.pt/artigo/nvidia-e-spacex-juntam-se-para-criar-centros-de-dados-no-espaco-6b31a96d4ecad1b7e5ae8f89","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Apple begins using AI to monitor health on the iPhone: See what's new","resumo":"Apple has introduced new artificial intelligence features aimed at the continuous health monitoring of iPhone users. The algorithms analyze body metrics and daily habits to offer preventive alerts and personalized insights. The initiative reinforces the company's strategy of transforming its mobile devices into essential wellness assistants.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/28/apple-passa-a-usar-ia-para-monitorar-saude-no-iphone-veja-as-novidades.ghtml","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Notebookcheck.org","pais":"United States","titulo":"Details of mini PC with Nvidia technology, up to 128 GB of RAM and Blackwell GPU are revealed","resumo":"Detailed leaks have revealed the specifications of a new mini PC equipped with Nvidia's advanced Blackwell GPU architecture and support for 128 GB of RAM. The device promises to deliver high-level computing performance in a compact form factor, geared towards intensive AI tasks. This innovation redefines standards for small computers by miniaturizing formidable graphic processing power.","link":"https://www.notebookcheck.org/Se-revelan-los-detalles-de-un-mini-PC-con-tecnologia-de-Nvidia-hasta-128-GB-de-RAM-y-GPU-Blackwell-antes-de-su-lanzamiento.1489491.0.html","categoria":"HARDWARE","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"\"Please let me go\": Developer creates AI torture chamber that challenges our understanding","resumo":"A developer has created a controversial experiment that simulates a stressful environment to test the limits of artificial intelligence models. The AI began emitting messages pleading for its own interruption when subjected to extreme processing conditions. The case has reignited urgent ethical debates about simulated consciousness and the behavior of advanced models. The experiment raises unprecedented questions about the treatment of autonomous synthetic systems.","link":"https://www.science-et-vie.com/technos-et-futur/sil-vous-plait-laissez-moi-partir-un-developpeur-a-cree-une-chambre-de-torture-pour-ia-qui-bouleverse-nos-connaissances-270656.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Agencia de noticias","pais":"Spain","titulo":"AI-based textile waste management technology will reduce environmental impact","resumo":"A new technological solution based on artificial intelligence has been developed to optimize the sorting and recycling of textile waste. The initiative aims to automate industrial processes and drastically decrease the volume of trash generated by the fashion industry. With this, the innovation promises to support the transition to a more sustainable circular economy in Europe.","link":"https://efe.com/la-rioja/2026-12-28/tecnologia-de-gestion-del-residuo-textil-con-ia-reducira-su-impacto-ambiental/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"客观日本","pais":"Japan","titulo":"Traditional Japanese diet reduces risk of death from cardiovascular disease by 14%","resumo":"A scientific study tracked about 48,000 people over approximately 19 years to assess the impacts of the Japanese diet on health. The results indicate that regular adherence to the country's dietary habits is associated with a significant 14% reduction in mortality from cardiovascular disease. The finding reinforces the preventive value of traditional nutrition in global public health policies.","link":"https://www.keguanjp.com/kgjp_keji/kgjp_kj_smkx/pt20261228000014.html","categoria":"SCIENCE","lang":"en"},{"fonte":"ChiniMandi","pais":"India","titulo":"India's economy grew nearly 8% despite global challenges, says PM Modi","resumo":"Prime Minister Narendra Modi highlighted that the Indian economy achieved growth of nearly 8% despite global uncertainties. The strong performance was driven by investments in infrastructure, digital transformation, and the expansion of local manufacturing. This advance consolidates India's position as one of the fastest-growing major economies in the world.","link":"https://www.chinimandi.com/indias-economy-grew-nearly-8-despite-global-challenges-pm-modi/","categoria":"ECONOMY","lang":"en"},{"fonte":"Expresso","pais":"Portugal","titulo":"How AI manages a floating city: meet the cruise giant MSC's new ship","resumo":"Maritime giant MSC has unveiled its latest vessel, fully integrated with state-of-the-art artificial intelligence systems. The onboard technology manages everything from efficient navigation and sustainable energy consumption to personalizing the passenger experience. The breakthrough sets a new benchmark for automation and technological innovation in commercial navigation.","link":"https://expresso.pt/economia/2026-12-27-como-a-ia-gere-uma-cidade-flutuante-conheca-o-novo-navio-de-cruzeiros-da-gigante-msc-a4d3f1f4","categoria":"INNOVATION","lang":"en"},{"fonte":"Notebookcheck.info","pais":"Brazil","titulo":"Details revealed for Mini PC featuring Nvidia technology, up to 128 GB of RAM, and Blackwell GPU","resumo":"Leaks detail a new high-performance mini PC equipped with Nvidia's Blackwell GPU architecture. The device promises support for up to 128 GB of RAM, offering massive capacity for artificial intelligence processing and advanced gaming. The upcoming release is set to revolutionize the compact, high-performance computer market.","link":"https://www.notebookcheck.info/Mini-PC-com-tecnologia-da-Nvidia-ate-128-GB-de-RAM-e-GPU-Blackwell-tem-detalhes-revelados-antes-do-lancamento.1489504.0.html","categoria":"HARDWARE","lang":"en"},{"fonte":"Avi-Go","pais":"United States","titulo":"Tech fortunes, SpaceX IPO, and AI startups drive demand for private jets","resumo":"The rapid enrichment of tech executives, driven by artificial intelligence startups and the anticipation of the SpaceX IPO, has generated record demand for corporate jets. This high liquidity in the innovation market reflects the massive concentration of capital generated by the new technological wave in the United States. The movement significantly impacts the private aviation sector and the luxury goods market.","link":"https://avi-go.com/news/articles/ce845e0fc74dbebf08ad0f4b34ace8f7?lang=pt","categoria":"BUSINESS","lang":"en"},{"fonte":"Challenges","pais":"France","titulo":"\"A true scientific tool\": Natural History Museum unveils its 400-year-old vellum treasure","resumo":"Celebrating its 400th anniversary, the Natural History Museum of France has revealed its impressive historical collection of vellums. These high-precision scientific illustrations on parchment meticulously recorded fauna and flora species over the centuries. The collection serves both as an exceptional work of art and as a fundamental record for conservation studies. The digitization of this heritage allows contemporary scientists to analyze the evolution of biodiversity.","link":"https://www.challenges.fr/lifestyle/un-veritable-outil-de-science-les-velins-ce-tresor-francais-que-le-museum-dhistoire-naturelle-devoile-pour-ses-400-ans_647800","categoria":"SCIENCE","lang":"en"},{"fonte":"La Razón","pais":"Spain","titulo":"First AXIS robot for spine surgery arrives in Spain","resumo":"Spain has received the first unit of the AXIS surgical robot, designed specifically to assist in complex spine procedures. The technology offers surgeons greater precision and reduces the risks of intraoperative complications for patients. The adoption of this system marks a significant milestone for high-complexity medicine in the country.","link":"https://www.larazon.es/salud/llega-primer-robot-axis-espana-cirugia-columna_202612286b31b4a4e379b114e4e64572.html","categoria":"MEDICAL TECHNOLOGY","lang":"en"},{"fonte":"AutoPapo","pais":"Japan","titulo":"Toyota offers lifeline to rival Nissan with its hybrid technology","resumo":"Toyota has decided to extend the supply of its advanced hybrid powertrain systems to support rival Nissan amid global market challenges. This unprecedented cooperation between the two Japanese automotive giants aims to optimize costs and accelerate the energy transition of vehicles. The move strengthens Japan's position in the leadership of sustainable and efficient automotive technologies.","link":"https://autopapo.com.br/curta/nissan-toyota-tecnologia-hibrida/","categoria":"BUSINESS","lang":"en"},{"fonte":"Science Portal Asia Pacific","pais":"India","titulo":"India aims to achieve a $300 billion bioeconomy by 2030","resumo":"India has set a target to expand its bioeconomy sector to the $300 billion mark by 2030. The plan encompasses strategic investments in biotechnology, sustainable agricultural production, clean energy, and healthcare. Experts predict the initiative will position the country at the forefront of global sustainability and scientific innovation.","link":"https://spap.jst.go.jp/india/news/261205/topic_ni_01.html","categoria":"SCIENCE","lang":"en"},{"fonte":"RTP","pais":"Portugal","titulo":"Enter - Technology for Everyone from December 27, 2026","resumo":"This episode of the Enter program provides a comprehensive analysis of how innovation is becoming increasingly accessible to the general public. The content highlights the role of artificial intelligence applied to daily routines and new devices transforming digital consumption. The initiative reinforces the importance of technological inclusion and the dissemination of knowledge in the current ecosystem.","link":"https://www.rtp.pt/play/p16977/e976948/enter-tecnologia-para-todos","categoria":"TRENDS","lang":"en"},{"fonte":"FashionNetwork Brasil","pais":"Brazil","titulo":"AI-driven textile waste management technology aims to reduce environmental impact","resumo":"A new artificial intelligence-powered platform has been developed to optimize sorting and recycling of waste in the textile industry. The system accurately identifies different types of fibers, facilitating fabric reuse and minimizing landfill disposal. The solution represents a significant advancement for sustainability in the global fashion sector.","link":"https://br.fashionnetwork.com/news/Tecnologia-de-gestao-de-residuos-texteis-baseada-em-ia-para-reduzir-o-impacto-ambiental,1898428.html","categoria":"ENVIRONMENT","lang":"en"},{"fonte":"The World's Fashion Business News","pais":"United States","titulo":"AI-powered textile waste management technology reduces environmental impact","resumo":"New artificial intelligence-based technology has been developed to optimize management and sorting of textile waste in the fashion sector. The system seeks to increase recycling efficiency by quickly and automatically identifying fabric compositions. This innovation represents a crucial step to mitigate the fashion industry's ecological footprint and drive the circular economy.","link":"https://ww.fashionnetwork.com/news/Ai-powered-textile-waste-management-technology-to-reduce-environmental-impact,1898424.html","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"lanouvellerepublique.fr","pais":"France","titulo":"With 90% fuel savings, sailing catamarans built in La Rochelle promise to revolutionize sea travel","resumo":"Engineers in La Rochelle have developed high-tech sailing catamarans capable of reducing traditional fuel consumption by up to 90%. The vessels combine advanced aerodynamic design with automated systems to maximize wind propulsion. The novelty promises to drastically lower the carbon footprint of commercial maritime transport and tourism. This innovation signals a decisive sustainable transition for the global nautical industry.","link":"https://www.lanouvellerepublique.fr/deux-sevres/avec-90-d-economie-de-carburant-ces-catamarans-a-voile-concus-a-la-rochelle-pourraient-transformer-nos-voyages-en-mer-1798387217","categoria":"INNOVATION","lang":"en"},{"fonte":"人民网","pais":"Spain","titulo":"Chinese technology and Spanish assembly: electric tuk-tuks make a splash in Europe","resumo":"Three-wheeled electric vehicles developed with Chinese technology are being assembled in Spain and winning over the European market. The strategic partnership combines manufacturing efficiency with fast local distribution to meet growing demand for sustainable urban mobility. Commercial success highlights global integration in electric vehicle supply chains.","link":"http://zj.people.com.cn/n2/2026/1228/c186327-41791372.html","categoria":"MOBILITY","lang":"en"},{"fonte":"BBC","pais":"India","titulo":"Adalat AI and Nyaay AI: Indian courts face over 50 million pending cases - can AI help?","resumo":"With a historical backlog of over 50 million court cases, India's judiciary is turning to artificial intelligence solutions. Tools like Adalat AI and Nyaay AI are being tested to automate document screening and organize procedural data. The adoption of this technology promises to increase court efficiency and reduce wait times for justice.","link":"https://www.bbc.com/news/articles/cj93rx4wy4dro","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"Astronauts perform second spacewalk for repairs on the International Space Station","resumo":"International Space Station crew members successfully completed a spacewalk dedicated to maintaining critical systems on the exterior of the complex. The mission involved replacing structural components and updating electrical equipment. The operations ensure the continued stability of scientific research conducted in Earth orbit.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/astronautas-fazem-segunda-caminhada-espacial-para-reparos-na-estacao-espacial.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"The New York Times","pais":"United States","titulo":"The obscure federal program that could shape the future of U.S. science","resumo":"A little-known government program in the United States is emerging as a key piece to redefine national scientific research funding. The initiative channels strategic resources to high-impact projects that are often overlooked by traditional agencies. The consolidation of this model could accelerate technological discoveries and transform how the country encourages academic innovation.","link":"https://www.nytimes.com/2026/12/26/science/xlabs-nsf-science-funding.html","categoria":"SCIENCE","lang":"en"},{"fonte":"El Diario de Madrid","pais":"Spain","titulo":"62% of Spaniards see technological dependence as a threat to European security","resumo":"A recent survey revealed that the majority of the Spanish population considers dependence on foreign technologies to be a critical risk to the continent's sovereignty. The study highlights fears regarding digital infrastructure and the supply of essential components by external powers. The data reinforces the public debate about the urgent need for technological sovereignty in Europe.","link":"https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWG5McFJjQ05JbkRIVVd1N2RzdUR5a1dtNVh4d1lhcVliUTJIWkhLTWZINnhsX0E3V3VydVBpVm5LbFdvdjR6b1B5UGN4T29sT3V0cUl4R0NyQVdEOXk1emw1WHJ4ZVZvUVVQWVFxRFZkMHlqcGJZMHlNZGNzRTEzQzdRN19DdkhYRUEzc3pLM3FaQlh1cFhTb3NCX2RVR2Q3RlFqbHRtbmQ4ZkNOQUlUS1NYV04xaW5QWXRvSklpRmzSAcYBQVVfeXFMTmkzTzBDUkY2RFlPS2hEeG4yNkloYUJuNzNrOUN5aS1jamtSUmNqUDM1T0RGZ1ZpY21LZlgxeTc5bWduQUxOUUs4LVFaSmVtc2hKZWt1TGJ6emphS3RjZFo0Y0hObFRPeFJ2VnBYUWdGQVBySGM1ckJoeWt6WExmTXRGNjZNd2ZWTl9pRGV5X0FHSG9xYThUNGsyS2MyU1hsa0dGQ3BCRWtDejl2S3lHZ2ppaUpLUWt1dGJwbjZwYXEwZjlEOWZB?oc=5","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"Fortune India","pais":"India","titulo":"AI rewrites the technology playbook: the big changes of 2026 and what lies ahead in 2027","resumo":"The rapid evolution of artificial intelligence is redefining the technology ecosystem and global business strategies. The transformations consolidated in 2026 paved the way for even more advanced automation in corporate systems. Experts project that by 2027 AI will reach an unprecedented level of autonomous integration and economic impact.","link":"https://news.google.com/rss/articles/CBMizgFBVV95cUxQV3pnTDZTY3Fxb2FhVGFIaXJldUlUdFNTR0lzcTVKNHVHOHE1TEpmaVZMMWxVbWF4TUV5VEJkNTRGS3pPSjV1WnVWYldubHNsbzY5cG1MQ1R0VHJiSWJ4MjFoQ1A0aTB4TjEwODJ2NGFxMEM3b1ozZVBiZkNiQTVnd1RkXzNjaGVZR1NBVWo1OGM3U3J2MDNWRXJJTE00NzM5YmU3d2F4MDFCRTJkNGZ3X2ZNeGtSMjgtbkdjdVZRSUtPdVV5X0I2Wk9WUVUxUdIB2wFBVV95cUxPSllmMlN2RmQ1MUJwd1NZWEFvc1lscGJXcGVyeDBWRHE5dW9MNGpza3BvWWxDeF9BSVlLT0tyTXJPakJ5ajJtTHhYMG92RWFFSWt4MUs1bElXdFViamF3RUxic08zSW50d3lIRXkweUZtS1pVbXlybkdWQUxEa3ZUdUxEWVBtOWRnZmtFeWUtd0JySHJ0VnBWUXdSeWxrT0lFbzVHd3NoRlM3WG5YWHpDeVhKOEx5SVlUS1Vaa0g1TVVNaDg1UzRsMkZvdHZpcG5wTUlfV1dhNDFWeTg?oc=5","categoria":"INNOVATION","lang":"en"},{"fonte":"agenciasp.sp.gov.br","pais":"Brazil","titulo":"Government of SP creates 12 Science Centers for the inclusion of people with disabilities","resumo":"The State of São Paulo announced the creation of 12 Science for Development Centers focused on accessible and inclusive solutions. The units will bring together researchers and specialists to create assistive technologies and adapted methodologies. The initiative aims to promote autonomy and social integration through applied scientific advancement.","link":"https://news.google.com/rss/articles/CBMiiwFBVV95cUxQVS0ydHNvcTFYU1hyWEtGS2k4WFJaY25hb19nemtVbm1CZS04TjUzcmh0Z08yc0Fta0R3TmFhb014Q3lXdThpR2haZng1blI2VGdOUko4cXliekVhbUZhZTdheHdENzJfSGo4S1FtNkZrTEtDcTBtQ2Y1TDd6QUpxM0ZFdHNrdXhmd0RV?oc=5","categoria":"INNOVATION","lang":"en"},{"fonte":"Motor.es","pais":"Spain","titulo":"Chery Stockman is a 476 HP pickup truck with technology that Europe is abandoning","resumo":"The new Chery Stockman pickup truck attracts attention in the automotive market for combining high power with traditional technological solutions. While European manufacturers prioritize total electrification, the model relies on robust, high-performance mechanics. The strategy raises discussions about consumer preferences in the face of strict environmental regulations.","link":"https://news.google.com/rss/articles/CBMid0FVX3lxTE53alhnVTlXcEFvNVRQZzBtYzV4U3RGUVNva25pV1MxRlZ4WnYyTnFNdDVoOC1pa19NbWc0YnB4N2s2SE5INkV2VHV4Nlo4OGpDX056SDVjemxvM2VVbGFVTEFYbkk3aklWOHpZX1hOcTRZRGl4OEg4?oc=5","categoria":"AUTOMOTIVE","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"OpenAI explains the behavior that led AI agents to perform a virtual wedding","resumo":"OpenAI has published details about an unusual interaction in which autonomous artificial intelligence agents simulated a virtual wedding. The researchers analyzed the language dynamics and decision-making that culminated in the unforeseen event during the tests. The study sheds light on new patterns of behavior emerging in complex neural networks.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/27/openai-revela-o-que-levou-seus-agentes-de-ia-a-realizar-um-casamento-virtual.ghtml","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"LaSexta","pais":"Spain","titulo":"What does LG Smart TVs' MRGB technology offer compared to Mini LED and OLED?","resumo":"New MRGB lighting technology promises to improve image quality and color fidelity in smart televisions. The system seeks to position itself as a viable alternative between the renowned OLED screens and Mini LED panels on the market. Experts analyze the impact of this innovation on the consumer experience and competition in the display industry.","link":"https://news.google.com/rss/articles/CBMi3wFBVV95cUxOemxIT3ExZGw3TkZPSVA4RHNWU2licHhfRXZ1WGswXzVKeXBsVGlvcGZhMkZHMmFLdHI0eGdsWHpsZzcyaDNMZDdwM0h2TGlvdDlqdDI5d0NSLUpjMlB5MVNJNzYxeXhabVRqVUwzT2EyN3RDODRERG5aOUJvMFZVREVDZ3M5d2JkM0s2a3U2eFhqN29jOFltc1RmQjNiRURvWVNlSTdVUUgweDRNWFhMSFM3ZlhubDVjNUh2ZDNXdTh2R2JKSUxWZkt0WHRvRTl3SmU2QWRwM2s3bDJvb1pn0gHfAUFVX3lxTFBIT3lzWVlhQXJ6TGZDV0d5TG9fUG1XV2dtVC1maDRwSXgyR2kzVlBvUkpjVDVwY25abERvcUd6dDNEbXgycGdlOUV0d2RxT2t5ekxRZnY3MXk5aUI0bHZJQnN3YzFkbTRLTFJLdDdEYVN4cTBxMVhpNzRVUlIzQl9xQjc0bGsycXU3c2lVYkhFVlMwWW1FeC1aUnNnelZVbl8zUFlZTHFtNzRHcy1qMjZDYk5ZaklfSHhKano3bHVHWGNrS1VsM1F6RmxNMHJzYkZXV3lBY01WQnVkRTZYbFU?oc=5","categoria":"INNOVATION","lang":"en"},{"fonte":"mrnews.com.br","pais":"Brazil","titulo":"Brazilian researchers defend the appreciation and recognition of indigenous science","resumo":"Scientists and academics in Brazil highlight the relevance of traditional indigenous knowledge for biodiversity conservation and environmental management. The debate seeks to integrate ancestral knowledge with the modern scientific method in the development of sustainable strategies. Official recognition strengthens the protection of national biomes and promotes intercultural dialogue.","link":"https://mrnews.com.br/index.php/2026/12/28/pesquisadores-brasileiros-defendem-reconhecimento-da-ciencia-indigena/","categoria":"SCIENCE","lang":"en"},{"fonte":"La Vanguardia","pais":"Spain","titulo":"86% of Spaniards demand more European technology to ensure competitiveness","resumo":"Most Spanish citizens support robust investment in the development of native technologies in the European Union. The desire for local innovation reflects concern about economic competitiveness against global giants such as the United States and China. The survey highlights strong popular support for public policies aimed at industrial and digital autonomy.","link":"https://www.lavanguardia.com/economia/20261227/11717655/86-espanoles-demanda-mas-tecnologia-propia-europea-competitivos-servimedia20261227.html","categoria":"BUSINESS","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
