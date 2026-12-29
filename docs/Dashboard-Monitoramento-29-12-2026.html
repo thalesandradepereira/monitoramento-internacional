@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-kAz1tWpG6AlwYtFcqz7Ihw0E'; script-src 'nonce-kAz1tWpG6AlwYtFcqz7Ihw0E'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="kAz1tWpG6AlwYtFcqz7Ihw0E">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">29/12/2026</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="kAz1tWpG6AlwYtFcqz7Ihw0E">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"CNN Brasil","pais":"Brasil","titulo":"Jovens temem que IA esteja roubando seus empregos - e estudos mostram que eles têm razão","resumo":"Um novo estudo revela o impacto crescente da inteligência artificial no mercado de trabalho para a juventude. Pesquisas confirmam que vagas de nível inicial estão sendo diretamente automatizadas por novas ferramentas tecnológicas. Especialistas alertam para a necessidade urgente de requalificação profissional e adaptação dos currículos educacionais. O cenário traz incertezas sobre o futuro do emprego e exige novas políticas públicas de inclusão digital.","link":"https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/jovens-temem-que-ia-esta-roubando-seus-empregos-e-estudos-mostram-que-eles-tem-razao/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Greenville Business Magazine","pais":"Estados Unidos","titulo":"Como os avanços na tecnologia médica estão mudando o cenário do tratamento do câncer de cérebro","resumo":"Avanços recentes na tecnologia médica estão transformando profundamente o tratamento do câncer cerebral. Novas ferramentas de diagnóstico de precisão e terapias direcionadas oferecem maior eficácia e segurança aos pacientes. A integração de inteligência artificial e robótica permite cirurgias menos invasivas e personalizadas. Essas inovações prometem aumentar significativamente as taxas de sobrevivência e a qualidade de vida dos afetados.","link":"http://www.greenvillebusinessmag.com/premium/stacker/stories/how-advances-in-medical-technology-are-changing-the-brain-cancer-treatment-landscape,68278","categoria":"MEDICINA","lang":"pt"},{"fonte":"Novethic","pais":"França","titulo":"Em 2026, os dez maiores desastres climáticos custaram 136 bilhões de dólares","resumo":"As mudanças climáticas extremas causaram impactos financeiros devastadores ao redor do globo ao longo de 2026. Eventos severos como tempestades, secas e inundações resultaram em perdas bilionárias e afetaram milhões de pessoas. O relatório acende o alerta para a necessidade urgente de investimentos em mitigação ambiental e infraestrutura sustentável para conter danos futuros.","link":"https://www.novethic.fr/environnement/climat/2026-dix-grandes-catastrophes-climatiques-coute-136-milliardsdollars","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"BBC","pais":"Inglaterra","titulo":"Trump disse que os drones e armas de Cuba eram uma ameaça - o que dizem os analistas?","resumo":"O ex-presidente Donald Trump alegou que os drones e o arsenal militar de Cuba representam uma ameaça direta à segurança. Analistas e especialistas em defesa avaliam o real poder bélico cubano e o alcance dessas tecnologias na região. A discussão destaca a relevância crescente de aeronaves não tripuladas em disputas estratégicas e geopolíticas. O cenário gera debates sobre inteligência militar e dinâmicas de poder nas Américas.","link":"https://www.bbc.com/news/articles/c6d99q3lgje4o","categoria":"TECNOLOGIA MILITAR","lang":"pt"},{"fonte":"EL PAÍS","pais":"Espanha","titulo":"A NASA começa a testar o foguete da missão Artemis 3","resumo":"A agência espacial americana iniciou os testes fundamentais do foguete encarregado de levar a humanidade de volta à Lua na missão Artemis 3. Os ensaios visam garantir a segurança e a eficiência de todos os sistemas de propulsão e navegação do veículo. Essa etapa representa um marco decisivo para a exploração espacial profunda e para o futuro das missões habitadas.","link":"https://elpais.com/ciencia/2026-12-29/la-nasa-empieza-a-probar-el-cohete-de-artemis-3.html","categoria":"ASTRONOMIA","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"Conflito no Caribe: O jogo arriscado de Trump em relação a Cuba","resumo":"O cenário político no Caribe enfrenta novas tensões com as recentes estratégias e declarações atribuídas a Donald Trump envolvendo Cuba. Especialistas apontam que as medidas propostas podem desestabilizar as relações diplomáticas regionais e impactar alianças históricas. A abordagem é vista como um movimento de alto risco geopolítico com desdobramentos imprevisíveis para a estabilidade da região.","link":"https://www.sueddeutsche.de/politik/konflikt-in-der-karibik-trumps-riskantes-spiel-um-kuba-dpa.urn-newsml-dpa-com-20090101-261229-930-212113","categoria":"GEOPOLÍTICA","lang":"pt"},{"fonte":"Ledge.ai","pais":"Japão","titulo":"Governo do Japão acelera transição para criptografia pós-quântica após IA revelar vulnerabilidades","resumo":"Após empresas de inteligência artificial identificarem pontos fracos na criptografia tradicional, o governo japonês decidiu acelerar a transição para sistemas resistentes a computadores quânticos. Uma força-tarefa especial foi criada para implementar essas novas medidas de proteção nos cartões My Number do cidadão. A iniciativa visa garantir a soberania de dados do país e reforçar a infraestrutura nacional de segurança da informação diante de novas ameaças cibernéticas.","link":"https://ledge.ai/articles/digital_agency_mynumber_pqc","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"La Razón","pais":"China","titulo":"Um trilhão de vezes mais brilhante que o Sol: China acende seu 'supermicroscópio' de raios X","resumo":"A China inaugurou um avanço científico monumental com um equipamento de raios X extremamente potente. Essa máquina inovadora permite observar a matéria com um nível de detalhes sem precedentes na história. O impacto tecnológico promete revolucionar pesquisas fundamentais em diversas áreas da ciência avançada.","link":"https://www.larazon.es/tecnologia-consumo/ciencia/billon-veces-brillante-sol-china-enciende-su-supermicroscopio-rayos-x-maquina-quiere-ver-materia-como-nadie-habia-hecho-ahora_202612296b32c0a5e379b114e4e723f1.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"News On AIR","pais":"Índia","titulo":"Tripura assina acordos com o Google e o IIT Madras para introduzir aprendizado orientado por tecnologia nas escolas","resumo":"O governo de Tripura firmou parcerias estratégicas com o Google e o renomado IIT Madras. A iniciativa visa modernizar a educação pública com ferramentas digitais avançadas. O impacto esperado é a melhoria significativa na qualidade do ensino escolar e na preparação dos alunos para o futuro tecnológico.","link":"https://newsonair.gov.in/tripura-signs-mous-with-google-and-iit-madras-to-introduce-technology-driven-learning-in-schools/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Correio da Manhã","pais":"Portugal","titulo":"Inteligência Artificial gera dúvidas a líder da Microsoft","resumo":"A liderança da Microsoft expressa preocupações e questionamentos sobre o avanço acelerado da Inteligência Artificial no mercado atual. Esse debate traz à tona questões éticas, de segurança e de regulação que afetam diretamente o setor tecnológico global. A discussão busca equilibrar a inovação disruptiva com a necessidade de controle humano e responsabilidade corporativa.","link":"https://www.cmjornal.pt/tecnologia/detalhe/ia-gera-duvidas-a-lider-da-microsoft","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"R7","pais":"Brasil","titulo":"Escândalo de traição abala cofundador da Nvidia e afeta mercado de tecnologia","resumo":"Uma polêmica envolvendo o cofundador da Nvidia gerou fortes repercussões no setor tecnológico global. A controvérsia pessoal afetou a imagem da gigante dos semicondutores em um momento crucial de expansão. Investidores e analistas acompanham de perto os possíveis impactos na liderança e nas ações da empresa. O caso destaca como questões de governança e conduta executiva podem desestabilizar grandes corporações de tecnologia.","link":"https://record.r7.com/retrospectiva-2026/video/escandalo-de-traicao-abala-cofundador-da-nvidia-e-afeta-mercado-de-tecnologia-29122026/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Information Today, Inc.","pais":"Estados Unidos","titulo":"Clarivate introduz recursos de IA DeepR no Web of Science","resumo":"A Clarivate anunciou a integração de novos recursos de inteligência artificial baseados em DeepR na plataforma Web of Science. A ferramenta visa otimizar a pesquisa acadêmica acelerando a descoberta de literatura relevante e a análise de dados científicos. Pesquisadores de todo o mundo terão acesso a insights mais profundos e conexões automáticas entre artigos. A iniciativa representa um salto significativo na modernização da busca por conhecimento científico.","link":"https://newsbreaks.infotoday.com/Digest/Clarivate-Introduces-DeepR-AI-Capabilities-to-Web-of-Science-177943.asp","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"SWI swissinfo.ch","pais":"França","titulo":"Hollywood avança gradualmente rumo à aceitação da IA","resumo":"A indústria do entretenimento em Hollywood está integrando cada vez mais ferramentas de inteligência artificial em suas produções. Apesar das polêmicas iniciais sobre direitos autorais e empregos, os estúdios veem a tecnologia como um recurso para otimizar processos criativos e efeitos visuais. O movimento marca uma transformação cultural e tecnológica sem precedentes no cinema mundial.","link":"https://www.swissinfo.ch/por/hollywood-avan%C3%A7a-gradualmente-rumo-%C3%A0-aceita%C3%A7%C3%A3o-da-ia/92608038","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Rediff.com","pais":"Inglaterra","titulo":"Ex-fisioterapeuta da Inglaterra, Ben Langley é nomeado chefe de ciência do esporte no COE do BCCI","resumo":"O especialista Ben Langley foi anunciado como novo chefe do departamento de ciência do esporte no Centro de Excelência do BCCI em Bengaluru. Com passagens marcantes pela seleção da Inglaterra e pelo Mumbai Indians, ele liderará novas estratégias de alto rendimento. A iniciativa busca integrar tecnologia avançada e análise de dados para otimizar o desempenho e a recuperação de atletas. A nomeação reforça a tendência global de aplicação da ciência na prevenção de lesões esportivas.","link":"https://www.rediff.com/cricket/report/bcci-appoints-ben-langley-as-head-of-sports-science-and-medicine-at-centre-of-excellence-in-bengaluru/20261228.htm","categoria":"CIÊNCIA DO ESPORTE","lang":"pt"},{"fonte":"El Confidencial","pais":"Espanha","titulo":"A IA é um presente envenenado para os novos cientistas","resumo":"O avanço acelerado da inteligência artificial está transformando a rotina de jovens pesquisadores e mudando os métodos científicos tradicionais. Embora a ferramenta traga agilidade, especialistas alertam para o risco de dependência e perda de pensamento crítico nas investigações. O cenário gera intensos debates sobre o equilíbrio ideal entre automação tecnológica e rigor metodológico acadêmico.","link":"https://www.elconfidencial.com/tecnologia/ciencia/2026-12-29/inteligencia-artificial-regalo-envenenado-cientificos-investigacion-cbtr_4487175/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"Tecnologia: Gigante chinesa de chips CXMT obtém sucesso parcial nos EUA","resumo":"A fabricante chinesa de semicondutores CXMT alcançou uma vitória parcial no mercado norte-americano em meio a rígidas sanções comerciais. O avanço representa um marco significativo para a indústria tecnológica da China na tentativa de contornar restrições de exportação impostas por Washington. O caso reflete a intensa disputa global pelo domínio do setor de microchips e semicondutores de alta tecnologia.","link":"https://www.sueddeutsche.de/wirtschaft/technologie-chinas-chipriese-cxmt-erzielt-teilerfolg-in-den-usa-dpa.urn-newsml-dpa-com-20090101-261229-930-211682","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"NHKニュース","pais":"Japão","titulo":"Pesquisa revela ampla adesão à inteligência artificial nas empresas do nordeste do Japão","resumo":"Uma pesquisa conduzida por entidades econômicas das regiões de Tohoku e Niigata mostrou a rápida integração da IA no ambiente corporativo. Apenas cerca de 10% das empresas entrevistadas declararam não utilizar inteligência artificial em suas operações diárias. O levantamento destaca como a adoção massiva de tecnologias automatizadas está se tornando indispensável para enfrentar os desafios de produtividade e escassez de mão de obra regional.","link":"https://news.web.nhk/newsweb/na/nd-20261229de99223","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"中国科技网","pais":"China","titulo":"Universidade de Mineração da China estabelece três grandes instituições de inovação, incluindo o Instituto de Pesquisa de Mineração Espacial","resumo":"A instituição chinesa deu um passo ousado rumo ao futuro ao fundar centros voltados para a inovação de ponta. Entre os novos departamentos, destaca-se o instituto dedicado à exploração e mineração no espaço. A iniciativa visa posicionar o país na vanguarda das tecnologias extraterrestres e industriais.","link":"https://www.stdaily.com/web/gdxw/2026-12/29/content_637810.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"News On AIR","pais":"Índia","titulo":"Rajya Sabha aprova Projeto de Lei Ferroviária de 2026 para facilitar sistemas de transporte com novas tecnologias","resumo":"A câmara alta do parlamento indiano aprovou uma nova emenda legislativa voltada para o setor ferroviário. O objetivo principal é viabilizar a implementação de tecnologias modernas de transporte e garantir maior segurança aos passageiros. Essa medida representa um avanço crucial na infraestrutura de mobilidade do país.","link":"https://newsonair.gov.in/rs-passes-railways-amendment-bill-creating-transportation-systems-for-first-high-speed-railway-corridor/","categoria":"INFRAESTRUTURA","lang":"pt"},{"fonte":"LUSA","pais":"Portugal","titulo":"AnterVid desenvolve plataformas de IA que monitorizam infraestruturas","resumo":"A empresa AnterVid destaca-se no desenvolvimento de soluções avançadas baseadas em inteligência artificial voltadas para a monitorização de infraestruturas críticas. A tecnologia permite prever falhas estruturais, otimizar a manutenção preventiva e garantir maior segurança operacional. Esse avanço reforça a aplicação prática da IA na engenharia e na gestão de ativos físicos.","link":"https://sapo.pt/artigo/antervid-desenvolve-plataformas-de-ai-que-monitorizam-infraestruturas-6b32fb644ecad1b7e5cdea9f","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Banco Standard Chartered tem serviços digitais paralisados, mas nega ataque cibernético","resumo":"O banco Standard Chartered enfrentou uma grave indisponibilidade em seus canais de atendimento digital. A instituição financeira esclareceu publicamente que o incidente não foi provocado por um ataque hacker, mas por falhas internas de sistema. A interrupção causou transtornos para milhares de clientes corporativos e individuais ao redor do mundo. O episódio reforça os desafios da infraestrutura de TI no setor bancário internacional.","link":"https://oglobo.globo.com/economia/noticia/2026/12/28/banco-standard-chartered-tem-servicos-digitais-paralisados-mas-nega-ataque-cibernetico.ghtml","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"PZ-news.de","pais":"Estados Unidos","titulo":"Boom da IA consolida a dominância dos EUA entre as empresas mais valiosas","resumo":"O rápido avanço da inteligência artificial está fortalecendo a hegemonia das corporações norte-americanas no mercado global. Gigantes de tecnologia dos Estados Unidos registram valorizações recordes impulsionadas por investimentos massivos na área. Analistas destacam que essa liderança amplia a distância em relação às empresas de outras regiões. O cenário reforça a influência econômica e tecnológica do país em escala mundial.","link":"https://www.pz-news.de/wirtschaft/wirtschaft-weltweit_artikel,-KI-Boom-festigt-US-Dominanz-bei-den-wertvollsten-Konzernen-_arid,2383994.html","categoria":"MERCADO","lang":"pt"},{"fonte":"Ouest-France","pais":"França","titulo":"Serviço de consulta do plano cadastral é vítima de ciberataque e furto de dados, anuncia Ministério da Economia","resumo":"O Ministério da Economia da França confirmou um grave incidente de segurança cibernética que afetou o sistema de consulta cadastral do país. Invasores conseguiram acesso não autorizado e comprometeram dados sensíveis da plataforma governamental. As autoridades já iniciaram investigações rigorosas e reforçaram os protocolos de proteção digital para conter novos vazamentos.","link":"https://www.ouest-france.fr/societe/cyberattaque/le-service-de-consultation-du-plan-cadastral-victime-dune-cyberattaque-et-dun-vol-de-donnees-annonce-le-ministere-de-leconomie-8947b81c-02fa-11f2-8655-5e6c9321deed","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"La Razón","pais":"Espanha","titulo":"Sony altera política de privacidade do PlayStation para treinar IA com dados pessoais","resumo":"A Sony atualizou os termos de uso dos serviços PlayStation para permitir o uso de dados de usuários no treinamento de inteligência artificial. A mudança gerou forte repercussão entre os jogadores preocupados com a gestão de sua privacidade e o uso de suas interações na plataforma. A decisão reflete uma tendência crescente das grandes corporações de tecnologia na busca por dados para aprimorar algoritmos.","link":"https://www.larazon.es/tecnologia/sony-cambia-politica-privacidad-playstation-poder-entrenar-tus-datos-personales_202612286b32be03a7447d0a78cd02fc.html","categoria":"PRIVACIDADE","lang":"pt"},{"fonte":"Berliner Morgenpost","pais":"Alemanha","titulo":"Confiança na inteligência artificial diminui no mundo todo – inclusive na Alemanha","resumo":"Pesquisas recentes indicam uma queda global na confiança da população em relação ao desenvolvimento e uso da inteligência artificial. Na Alemanha, o ceticismo cresce impulsionado por preocupações sobre privacidade de dados, substituição de empregos e falta de regulamentação clara. O cenário desafia empresas e governos a implementar diretrizes éticas mais transparentes para reverter a percepção pública negativa.","link":"https://www.morgenpost.de/wirtschaft/article414042071/vertrauen-in-kuenstliche-intelligenz-schrumpft-weltweit-auch-in-deutschland.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"Empresa dos EUA planeja criar cães militares usando edição genética e clonagem","resumo":"Um projeto inovador de uma empresa norte-americana prevê o uso de engenharia genética e clonagem para desenvolver cães de uso militar. A iniciativa promete otimizar características físicas e comportamentais dos animais para missões de alta complexidade. Contudo, o anúncio reacendeu debates éticos globais sobre os limites da manipulação genética e o uso defensivo de animais em cenários de combate moderno.","link":"https://news.yahoo.co.jp/articles/e92d40a1a8ef6f61c0458707b46c4e812bc9cd14","categoria":"BIOTECNOLOGIA","lang":"pt"},{"fonte":"东方财富","pais":"China","titulo":"Suihong Huachuang e outras três partes promovem conjuntamente a inovação em tecnologia de IA espacial","resumo":"Uma parceria estratégica foi firmada para acelerar o desenvolvimento de inteligência artificial aplicada ao setor espacial. A união de forças entre empresas busca integrar algoritmos inteligentes em missões e infraestruturas orbitais. Essa colaboração representa um marco para a expansão da economia espacial impulsionada por IA.","link":"https://finance.eastmoney.com/a/202612293966675897.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Mongabay India","pais":"Índia","titulo":"Conservação do leopardo-das-neves em Sikkim prospera com o uso de ciência e governança local","resumo":"Esforços de conservação ambiental em Sikkim mostraram resultados expressivos através da integração científica e apoio comunitário. O projeto protege espécies ameaçadas e fortalece a gestão sustentável dos habitats naturais. A iniciativa serve como modelo de preservação para outras regiões montanhosas da Índia.","link":"https://india.mongabay.com/2026/12/snow-leopard-conservation-in-sikkim-thrives-on-science-and-local-governance/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Público","pais":"Portugal","titulo":"Caminho para mulheres na tecnologia começa antes da universidade, dizem especialistas","resumo":"Especialistas apontam que a inclusão feminina no setor tecnológico deve ser estimulada ainda na infância e na educação básica. Incentivar o interesse por áreas de exatas antes da fase universitária é crucial para reduzir a disparidade de gênero na indústria. A iniciativa promove diversidade e amplia o leque de talentos disponíveis para o futuro digital.","link":"https://www.publico.pt/2026/12/28/publico-brasil/noticia/caminho-mulheres-tecnologia-comeca-universidade-especialistas-2199639","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"G1","pais":"Brasil","titulo":"Projeto UEPB desenvolve tecnologia para produção de tomates sem agrotóxicos em Lagoa Seca","resumo":"Pesquisadores da Universidade Estadual da Paraíba criaram um método inovador para o cultivo sustentável de hortaliças. A tecnologia desenvolvida em Lagoa Seca permite a produção de tomates totalmente livres de defensivos químicos sintéticos. A novidade promete beneficiar pequenos agricultores locais e oferecer alimentos mais saudáveis aos consumidores. O avanço científico fortalece o agronegócio sustentável e a agricultura familiar na região.","link":"https://g1.globo.com/pb/paraiba/videos-jpb2/video/projeto-uepb-desenvolve-tecnologia-producao-de-tomates-sem-agrotoxicos-em-lagoa-seca-15368767.ghtml","categoria":"AGRONEGÓCIO","lang":"pt"},{"fonte":"Amazon Web Services","pais":"Estados Unidos","titulo":"DP World Tour moderniza a tecnologia de torneios globais com a AWS","resumo":"O DP World Tour firmou uma parceria estratégica com a Amazon Web Services para revolucionar a experiência do golfe profissional. A tecnologia em nuvem será utilizada para processar estatísticas em tempo real e aprimorar as transmissões globais. Fãs e atletas terão acesso a dados analíticos profundos sobre o desempenho durante as competições. A modernização marca uma nova era digital para a gestão de eventos esportivos de grande porte.","link":"https://aws.amazon.com/pt/solutions/case-studies/dp-world-tour-case-study/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Contrepoints","pais":"França","titulo":"Neutralidade tecnológica: o grande mal-entendido da política automobilística europeia","resumo":"O debate sobre a transição energética na indústria automotiva europeia enfrenta entraves devido a divergências sobre a neutralidade tecnológica. Críticos argumentam que as regulamentações atuais favorecem exclusivamente os veículos elétricos, deixando de lado outras soluções sustentáveis. A discussão ganha força entre fabricantes e legisladores que buscam equilibrar metas ambientais e viabilidade econômica.","link":"https://contrepoints.org/neutralite-technologique-le-grand-malentendu-de-la-politique-automobile-europeenne/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Novaciencia","pais":"Espanha","titulo":"Tecnologia desenvolvida com IA melhora a qualidade de ressonâncias cerebrais clínicas","resumo":"Um novo sistema baseado em inteligência artificial consegue aprimorar significativamente a clareza e o detalhamento de imagens de ressonância magnética do cérebro. A inovação permite diagnósticos médicos mais precisos e rápidos para diversas patologias neurológicas complexas. O avanço demonstra o impacto prático e transformador da tecnologia aplicada à saúde e à medicina de precisão.","link":"https://novaciencia.es/una-tecnologia-desarrollada-con-ia-mejora-la-calidad-de-las-resonancias-cerebrales-clinicas/","categoria":"SAÚDE","lang":"pt"},{"fonte":"FAZ","pais":"Alemanha","titulo":"Economia alemã em 2027: Investimentos podem cair ainda mais","resumo":"Projeções econômicas apontam para uma potencial redução contínua nos investimentos na Alemanha até o ano de 2027. O pessimismo é alimentado por incertezas regulatórias, altos custos de energia e concorrência internacional acirrada. Analistas alertam que a falta de aportes em inovação e infraestrutura pode comprometer a competitividade do país no longo prazo.","link":"https://www.faz.net/aktuell/wirtschaft/mehr-wirtschaft/deutsche-wirtschaft-2027-investitionen-koennten-noch-weiter-sinken-201809432.html","categoria":"ECONOMIA","lang":"pt"},{"fonte":"Sustainable Japan","pais":"Japão","titulo":"Tóquio e grupo Toyota preparam projeto de agricultura urbana descarbonizada para 2027","resumo":"O Governo Metropolitano de Tóquio firmou parceria com a SaTi e empresas do grupo Toyota para desenvolver um projeto de agricultura urbana de baixo carbono. A iniciativa será instalada na área da Orla Suburbana e utilizará tecnologias avançadas de descarbonização e cultivo sustentável. Com inauguração prevista para o ano fiscal de 2027, o empreendimento visa transformar a infraestrutura verde da capital e servir de modelo global para metrópoles.","link":"https://sustainablejapan.jp/2026/12/29/sati-tokyo/134336","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"智慧城市行业分析","pais":"China","titulo":"Plano de Implementação de Xangai para promover profundamente a 'Moulding Shanghai' e acelerar o desenvolvimento da economia inteligente","resumo":"A metrópole chinesa lançou diretrizes robustas focadas na evolução de sua economia inteligente com a versão 'Moulding 2.0'. O projeto abrange 16 tarefas prioritárias divididas em infraestrutura, novos formatos nativos e aplicações de IA. O objetivo é consolidar um ecossistema de inovação urbana altamente competitivo.","link":"https://www.smartcity.team/policies/digitaleconomy/shanghai_mosushengcheng_v2/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"India Education Diary","pais":"Índia","titulo":"Aluna líder do colégio feminino AMU conquista o 37º lugar nacional no Desafio de Ciência de 2026","resumo":"Uma estudante do AMU Girls' School obteve uma posição de destaque nacional na competição científica. O feito demonstra o alto nível de dedicação acadêmica e o incentivo às ciências exatas entre jovens estudantes. A conquista inspira novas gerações a buscarem excelência na educação científica.","link":"https://indiaeducationdiary.in/amu-girls-school-head-girl-secures-all-india-rank-37-in-national-science-challenge-2026-2/","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Ecossistema espacial português fecha 2026 com mais de 100 empresas, 13 satélites em órbita e novos investimentos","resumo":"O setor espacial em Portugal encerra o ano de 2026 consolidado com mais de cem empresas ativas e treze satélites em órbita terrestre. O crescimento expressivo é impulsionado por novos aportes financeiros e pelo fortalecimento da inovação tecnológica nacional. Essa evolução posiciona o país como um player relevante na economia espacial europeia.","link":"https://tek.sapo.pt/noticias/ciencia/artigos/ecossistema-espacial-portugues-fecha-2026-com-mais-de-100-empresas-13-satelites-em-orbita-e-novos-investimentos/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Prefeitura de Marabá","pais":"Brasil","titulo":"Saúde: Hospital Municipal de Marabá realiza primeira cirurgia com nova tecnologia minimamente invasiva","resumo":"A rede pública de saúde de Marabá alcançou um marco histórico ao realizar seu primeiro procedimento cirúrgico com técnica minimamente invasiva. O uso de novos equipamentos tecnológicos permitiu uma operação mais precisa e com menor tempo de recuperação para o paciente. A iniciativa demonstra o avanço da modernização hospitalar no interior do país. O sucesso da cirurgia abre caminho para a expansão desses procedimentos na região.","link":"https://maraba.pa.gov.br/saude-hmm-primeira-cirurgia-videolaparoscopia/","categoria":"SAÚDE","lang":"pt"},{"fonte":"Cryptopolitan","pais":"Estados Unidos","titulo":"Ações de tecnologia caem junto com BTC e ouro após tensões geopolíticas","resumo":"O mercado financeiro internacional reagiu com forte volatilidade diante dos desdobramentos geopolíticos recentes envolvendo os Estados Unidos. Ações de grandes empresas de tecnologia registraram perdas ao lado do Bitcoin e de metais preciosos como o ouro. Investidores demonstram cautela e migram para ativos de menor risco enquanto avaliam os impactos econômicos. O movimento evidencia a sensibilidade do setor tecnológico a eventos globais imprevisíveis.","link":"https://www.cryptopolitan.com/pt/tech-stocks-btc-gold-red-us-strikes-cuba/","categoria":"NEGÓCIOS","lang":"pt"},{"fonte":"magazine GEO","pais":"França","titulo":"As 5 descobertas que revolucionaram a ciência em 2026","resumo":"O ano de 2026 foi marcado por avanços científicos extraordinários que promovem transformações profundas no conhecimento humano. Desde novas fronteiras na medicina até marcos na física quântica e exploração espacial, os cientistas alcançaram feitos históricos. Essas descobertas abrem caminho para inovações tecnológicas que solucionarão desafios globais nas próximas décadas.","link":"https://www.geo.fr/sciences/les-5-decouvertes-qui-ont-bouleverse-la-science-en-2026-234928","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Xataka","pais":"Espanha","titulo":"Após 10 anos e 470 milhões de reproduções, 'The Happy Song' é a grande contribuição da ciência para acalmar bebês","resumo":"Criada há uma década com respaldo de testes científicos e psicológicos, a música se tornou um fenômeno global para acalmar bebês chorando. A composição utiliza frequências sonoras e ritmos cuidadosamente projetados para gerar sensação de conforto e bem-estar nas crianças. Com números impressionantes de reproduções, a iniciativa comprova o poder do design sonoro guiado pela ciência comportamental.","link":"https://www.xataka.com/magnet/10-anos-470-millones-reproducciones-despues-the-happy-song-gran-aportacion-ciencia-a-meta-tranquilizar-bebes","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"ニュースイッチ by 日刊工業新聞社","pais":"Japão","titulo":"Gabinete do Japão cria novo think tank para integrar inteligência artificial, ciência e segurança","resumo":"O Gabinete do Governo do Japão anunciou a criação de um think tank especializado para unir avanços científicos, inteligência artificial e estratégias de segurança nacional. A nova instituição terá a missão de analisar tendências tecnológicas globais e assessorar políticas públicas em cenários estratégicos. O movimento reflete o esforço do país para manter a competitividade tecnológica e fortalecer a proteção de infraestruturas críticas.","link":"https://newswitch.jp/p/51226","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"西藏自治区科学技术厅","pais":"China","titulo":"Qinghai Huangzhong constrói base de demonstração e promoção de treinamento prático de economia de baixa altitude","resumo":"A região de Qinghai iniciou a construção de uma base dedicada ao fomento da economia de baixa altitude. O local servirá para treinamentos práticos e testes de tecnologias relacionadas à aviação civil e drones. A medida estimula o crescimento de novos mercados logísticos e industriais no país.","link":"https://sti.xizang.gov.cn/xwdt/kjdt/202612/t20261229_575598.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"The Times of India","pais":"Índia","titulo":"BCCI nomeia Ben Langley como Chefe de Ciência do Esporte e Medicina em seu Centro de Excelência","resumo":"O Conselho de Controle de Críquete da Índia oficializou a contratação de Ben Langley para liderar a área médica e científica. A chegada do especialista busca otimizar o desempenho físico, a recuperação e a prevenção de lesões dos atletas de elite. O movimento reforça o investimento em tecnologia e ciência aplicadas ao esporte nacional.","link":"https://timesofindia.indiatimes.com/sports/cricket/news/bcci-appoints-ben-langley-as-head-of-sports-science-and-medicine-at-its-centre-of-excellence/articleshow/137115729.cms","categoria":"ESPORTES","lang":"pt"},{"fonte":"PCGuia","pais":"Portugal","titulo":"Nova política de privacidade da PlayStation prevê a recolha de dados dos utilizadores para treino de IA","resumo":"A atualização nos termos de privacidade da PlayStation gerou debates ao introduzir a recolha de dados de jogo para treinar algoritmos de inteligência artificial. A medida levanta discussões importantes sobre a privacidade dos jogadores e o uso ético de informações pessoais por grandes corporações. Jogadores e especialistas acompanham de perto os desdobramentos dessa diretriz.","link":"https://www.pcguia.pt/2026/12/nova-politica-de-privacidade-da-playstation-preve-a-recolha-de-dados-dos-utilizadores-para-treino-de-ia/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"IT Forum","pais":"Brasil","titulo":"CEOs e CIOs: as principais movimentações do mercado de tecnologia em 2026","resumo":"O setor de tecnologia passa por intensas reformulações na alta liderança de grandes empresas globais e nacionais. Mudanças no comando executivo refletem a transição acelerada para novas dinâmicas de mercado e adoção de IA. Estrategistas e analistas apontam que a busca por inovação contínua dita as novas contratações do setor. O movimento sinaliza prioridades focadas em eficiência operacional e transformação digital.","link":"https://itforum.com.br/noticias/principais-movimentacoes-ceos-cios-2026/","categoria":"MERCADO DIGITAL","lang":"pt"},{"fonte":"elDiario.es","pais":"Estados Unidos","titulo":"Como está a guerra econômica e tecnológica entre Estados Unidos e China","resumo":"A disputa econômica entre os Estados Unidos e a China continua a moldar o cenário tecnológico e comercial global. Sanções, restrições à exportação de semicondutores e tarifas moldam as estratégias das multinacionais envolvidas. Ambas as potências buscam a autossuficiência em áreas cruciais como inteligência artificial e telecomunicações. A tensão afeta diretamente as cadeias de suprimentos e redefine alianças internacionais.","link":"https://www.eldiario.es/economia/guerra-economica-estados-unidos-china_129_13761530.html","categoria":"GEOPOLÍTICA","lang":"pt"},{"fonte":"lecourrier.vn","pais":"França","titulo":"Aeroporto de Long Thành aposta na alta tecnologia para sua operação","resumo":"O novo aeroporto internacional de Long Thành está implementando soluções tecnológicas de ponta para otimizar sua infraestrutura operacional. O projeto inclui sistemas automatizados de atendimento, inteligência artificial para gestão de tráfego aéreo e alta segurança biométrica. A iniciativa visa posicionar o terminal como um dos hubs mais modernos e eficientes da região.","link":"https://lecourrier.vn/laeroport-de-long-thanh-mise-sur-la-haute-technologie-pour-son-exploitation/1362168.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Ajuntament de Barcelona","pais":"Espanha","titulo":"Barcelona impulsiona talento pesquisador com 23 projetos de investigação emergente","resumo":"A cidade de Barcelona anunciou o financiamento e suporte a 23 iniciativas científicas lideradas por pesquisadores emergentes de diversas áreas. O objetivo do programa é reter talentos locais, fomentar a inovação científica e promover soluções para desafios urbanos e globais. A medida fortalece a posição do município como um importante polo de desenvolvimento científico e tecnológico no continente europeu.","link":"https://www.barcelona.cat/barcelonaciencia/es/actualidad/noticias/barcelona-impulsa-el-talento-investigador-con-23-proyectos-de-investigacion-emergente-44204","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"CNN Brasil","pais":"Brazil","titulo":"Youth fear AI is stealing their jobs - and studies show they are right","resumo":"A new study reveals the growing impact of artificial intelligence on the job market for youth. Research confirms that entry-level positions are being directly automated by new technological tools. Experts warn of the urgent need for professional retraining and the adaptation of educational curricula. The scenario brings uncertainties about the future of employment and demands new public policies for digital inclusion.","link":"https://www.cnnbrasil.com.br/economia/money/inteligencia-artificial/jovens-temem-que-ia-esta-roubando-seus-empregos-e-estudos-mostram-que-eles-tem-razao/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Greenville Business Magazine","pais":"United States","titulo":"How advances in medical technology are changing the brain cancer treatment landscape","resumo":"Recent breakthroughs in medical technology are profoundly transforming brain cancer treatment. New precision diagnostic tools and targeted therapies offer greater efficacy and safety to patients. The integration of artificial intelligence and robotics allows for less invasive and personalized surgeries. These innovations promise to significantly increase survival rates and the quality of life for those affected.","link":"http://www.greenvillebusinessmag.com/premium/stacker/stories/how-advances-in-medical-technology-are-changing-the-brain-cancer-treatment-landscape,68278","categoria":"MEDICINE","lang":"en"},{"fonte":"Novethic","pais":"France","titulo":"In 2026, the ten major climate disasters cost 136 billion dollars","resumo":"Extreme climate change caused devastating financial impacts around the globe throughout 2026. Severe events such as storms, droughts, and floods resulted in billion-dollar losses and affected millions of people. The report sounds the alarm on the urgent need for investments in environmental mitigation and sustainable infrastructure to curb future damages.","link":"https://www.novethic.fr/environnement/climat/2026-dix-grandes-catastrophes-climatiques-coute-136-milliardsdollars","categoria":"SCIENCE","lang":"en"},{"fonte":"BBC","pais":"United Kingdom","titulo":"Trump said Cuba's drones and weapons were a threat - what do analysts say?","resumo":"Former President Donald Trump claimed that Cuba's drones and military arsenal represent a direct threat to security. Analysts and defense experts evaluate Cuba's actual military power and the range of these technologies in the region. The discussion highlights the growing relevance of unmanned aerial vehicles in strategic and geopolitical disputes. The scenario generates debates on military intelligence and power dynamics in the Americas.","link":"https://www.bbc.com/news/articles/c6d99q3lgje4o","categoria":"MILITARY TECHNOLOGY","lang":"en"},{"fonte":"EL PAÍS","pais":"Spain","titulo":"NASA begins testing the rocket for the Artemis 3 mission","resumo":"The US space agency has initiated foundational tests on the rocket tasked with returning humanity to the Moon on the Artemis 3 mission. The tests aim to ensure the safety and efficiency of all propulsion and navigation systems of the vehicle. This step represents a decisive milestone for deep space exploration and the future of crewed missions.","link":"https://elpais.com/ciencia/2026-12-29/la-nasa-empieza-a-probar-el-cohete-de-artemis-3.html","categoria":"ASTRONOMY","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"Conflict in the Caribbean: Trump's risky game regarding Cuba","resumo":"The political landscape in the Caribbean faces new tensions with recent strategies and statements attributed to Donald Trump involving Cuba. Experts point out that the proposed measures could destabilize regional diplomatic relations and impact historical alliances. The approach is seen as a high-risk geopolitical move with unpredictable consequences for regional stability.","link":"https://www.sueddeutsche.de/politik/konflikt-in-der-karibik-trumps-riskantes-spiel-um-kuba-dpa.urn-newsml-dpa-com-20090101-261229-930-212113","categoria":"GEOPOLITICS","lang":"en"},{"fonte":"Ledge.ai","pais":"Japan","titulo":"Japanese government accelerates transition to post-quantum cryptography after AI reveals vulnerabilities","resumo":"After artificial intelligence companies identified weak points in traditional cryptography, the Japanese government decided to accelerate the transition to quantum-computer-resistant systems. A special task force was created to implement these new protection measures on citizens' My Number cards. The initiative aims to guarantee the country's data sovereignty and strengthen national information security infrastructure in the face of new cyber threats.","link":"https://ledge.ai/articles/digital_agency_mynumber_pqc","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"La Razón","pais":"China","titulo":"A trillion times brighter than the Sun: China turns on its X-ray 'supermicroscope'","resumo":"China has inaugurated a monumental scientific breakthrough with an extremely powerful X-ray equipment. This innovative machine allows the observation of matter with an unprecedented level of detail in history. The technological impact promises to revolutionize fundamental research in various areas of advanced science.","link":"https://www.larazon.es/tecnologia-consumo/ciencia/billon-veces-brillante-sol-china-enciende-su-supermicroscopio-rayos-x-maquina-quiere-ver-materia-como-nadie-habia-hecho-ahora_202612296b32c0a5e379b114e4e723f1.html","categoria":"SCIENCE","lang":"en"},{"fonte":"News On AIR","pais":"India","titulo":"Tripura signs agreements with Google and IIT Madras to introduce technology-driven learning in schools","resumo":"The government of Tripura has established strategic partnerships with Google and the renowned IIT Madras. The initiative aims to modernize public education with advanced digital tools. The expected impact is a significant improvement in the quality of school education and in preparing students for the technological future.","link":"https://newsonair.gov.in/tripura-signs-mous-with-google-and-iit-madras-to-introduce-technology-driven-learning-in-schools/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Correio da Manhã","pais":"Portugal","titulo":"Artificial Intelligence raises doubts for Microsoft leader","resumo":"Microsoft's leadership expresses concerns and questions regarding the accelerated advancement of Artificial Intelligence in the current market. This debate brings to light ethical, security, and regulatory issues that directly affect the global technological sector. The discussion seeks to balance disruptive innovation with the need for human control and corporate responsibility.","link":"https://www.cmjornal.pt/tecnologia/detalhe/ia-gera-duvidas-a-lider-da-microsoft","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"R7","pais":"Brazil","titulo":"Betrayal scandal rocks Nvidia co-founder and impacts tech market","resumo":"A controversy involving the co-founder of Nvidia generated strong repercussions in the global tech sector. The personal controversy affected the image of the semiconductor giant at a crucial moment of expansion. Investors and analysts closely monitor the potential impacts on the company's leadership and shares. The case highlights how governance issues and executive conduct can destabilize major technology corporations.","link":"https://record.r7.com/retrospectiva-2026/video/escandalo-de-traicao-abala-cofundador-da-nvidia-e-afeta-mercado-de-tecnologia-29122026/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Information Today, Inc.","pais":"United States","titulo":"Clarivate introduces DeepR AI capabilities to Web of Science","resumo":"Clarivate announced the integration of new artificial intelligence features based on DeepR into the Web of Science platform. The tool aims to optimize academic research by accelerating the discovery of relevant literature and the analysis of scientific data. Researchers worldwide will have access to deeper insights and automated connections between articles. The initiative represents a significant leap in the modernization of scientific knowledge search.","link":"https://newsbreaks.infotoday.com/Digest/Clarivate-Introduces-DeepR-AI-Capabilities-to-Web-of-Science-177943.asp","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"SWI swissinfo.ch","pais":"France","titulo":"Hollywood gradually moves towards AI acceptance","resumo":"The entertainment industry in Hollywood is increasingly integrating artificial intelligence tools into its productions. Despite initial controversies over copyright and jobs, studios view the technology as a resource to optimize creative processes and visual effects. The movement marks an unprecedented cultural and technological transformation in world cinema.","link":"https://www.swissinfo.ch/por/hollywood-avan%C3%A7a-gradualmente-rumo-%C3%A0-aceita%C3%A7%C3%A3o-da-ia/92608038","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Rediff.com","pais":"United Kingdom","titulo":"Former England physiotherapist Ben Langley appointed head of sports science at BCCI COE","resumo":"Specialist Ben Langley has been announced as the new head of the sports science department at the BCCI Centre of Excellence in Bengaluru. With notable stints with the England national team and the Mumbai Indians, he will lead new high-performance strategies. The initiative seeks to integrate advanced technology and data analysis to optimize athletes' performance and recovery. The appointment reinforces the global trend of applying science in sports injury prevention.","link":"https://www.rediff.com/cricket/report/bcci-appoints-ben-langley-as-head-of-sports-science-and-medicine-at-centre-of-excellence-in-bengaluru/20261228.htm","categoria":"SPORTS SCIENCE","lang":"en"},{"fonte":"El Confidencial","pais":"Spain","titulo":"AI is a poisoned gift for new scientists","resumo":"The accelerated advancement of artificial intelligence is transforming the routine of young researchers and changing traditional scientific methods. Although the tool brings agility, experts warn of the risk of dependence and loss of critical thinking in investigations. The scenario generates intense debates on the ideal balance between technological automation and academic methodological rigor.","link":"https://www.elconfidencial.com/tecnologia/ciencia/2026-12-29/inteligencia-artificial-regalo-envenenado-cientificos-investigacion-cbtr_4487175/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"Technology: Chinese chip giant CXMT achieves partial success in the US","resumo":"Chinese semiconductor manufacturer CXMT has achieved a partial victory in the North American market amid strict trade sanctions. The breakthrough represents a significant milestone for China's tech industry as it attempts to bypass export restrictions imposed by Washington. The case reflects the intense global dispute for dominance in the high-tech microchip and semiconductor sector.","link":"https://www.sueddeutsche.de/wirtschaft/technologie-chinas-chipriese-cxmt-erzielt-teilerfolg-in-den-usa-dpa.urn-newsml-dpa-com-20090101-261229-930-211682","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"NHKニュース","pais":"Japan","titulo":"Survey reveals widespread adoption of artificial intelligence in northeastern Japan companies","resumo":"A survey conducted by economic entities in the Tohoku and Niigata regions showed the rapid integration of AI into the corporate environment. Only about 10% of surveyed companies stated they do not use artificial intelligence in their daily operations. The survey highlights how the massive adoption of automated technologies is becoming indispensable to face regional productivity challenges and labor shortages.","link":"https://news.web.nhk/newsweb/na/nd-20261229de99223","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"中国科技网","pais":"China","titulo":"China University of Mining and Technology establishes three major innovation institutions, including the Space Mining Research Institute","resumo":"The Chinese institution has taken a bold step toward the future by founding centers focused on cutting-edge innovation. Among the new departments, the institute dedicated to space exploration and mining stands out. The initiative aims to position the country at the forefront of extraterrestrial and industrial technologies.","link":"https://www.stdaily.com/web/gdxw/2026-12/29/content_637810.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"News On AIR","pais":"India","titulo":"Rajya Sabha passes Railways Amendment Bill 2026 to facilitate transportation systems with new technologies","resumo":"The upper house of the Indian parliament has passed a new legislative amendment aimed at the railway sector. The main objective is to enable the implementation of modern transportation technologies and ensure greater passenger safety. This measure represents a crucial advancement in the country's mobility infrastructure.","link":"https://newsonair.gov.in/rs-passes-railways-amendment-bill-creating-transportation-systems-for-first-high-speed-railway-corridor/","categoria":"INFRASTRUCTURE","lang":"en"},{"fonte":"LUSA","pais":"Portugal","titulo":"AnterVid develops AI platforms that monitor infrastructure","resumo":"The company AnterVid stands out in the development of advanced artificial intelligence-based solutions aimed at monitoring critical infrastructure. The technology makes it possible to predict structural failures, optimize preventive maintenance, and ensure greater operational safety. This advancement reinforces the practical application of AI in engineering and physical asset management.","link":"https://sapo.pt/artigo/antervid-desenvolve-plataformas-de-ai-que-monitorizam-infraestruturas-6b32fb644ecad1b7e5cdea9f","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"Standard Chartered Bank suffers digital service outage, but denies cyberattack","resumo":"Standard Chartered Bank faced a severe outage in its digital customer service channels. The financial institution publicly clarified that the incident was not caused by a hacker attack, but by internal system failures. The interruption caused disruptions for thousands of corporate and individual clients around the world. The episode reinforces the challenges of IT infrastructure in the international banking sector.","link":"https://oglobo.globo.com/economia/noticia/2026/12/28/banco-standard-chartered-tem-servicos-digitais-paralisados-mas-nega-ataque-cibernetico.ghtml","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"PZ-news.de","pais":"United States","titulo":"AI boom solidifies US dominance among the most valuable companies","resumo":"The rapid advancement of artificial intelligence is strengthening the hegemony of North American corporations in the global market. US tech giants are recording record valuations driven by massive investments in the area. Analysts point out that this leadership widens the gap compared to companies from other regions. The scenario reinforces the country's economic and technological influence on a global scale.","link":"https://www.pz-news.de/wirtschaft/wirtschaft-weltweit_artikel,-KI-Boom-festigt-US-Dominanz-bei-den-wertvollsten-Konzernen-_arid,2383994.html","categoria":"MARKET","lang":"en"},{"fonte":"Ouest-France","pais":"France","titulo":"Cadastral plan query service falls victim to cyberattack and data theft, announces Ministry of Economy","resumo":"The French Ministry of Economy has confirmed a severe cybersecurity incident that affected the country's cadastral query system. Intruders gained unauthorized access and compromised sensitive data from the government platform. Authorities have already launched rigorous investigations and reinforced digital protection protocols to contain further leaks.","link":"https://www.ouest-france.fr/societe/cyberattaque/le-service-de-consultation-du-plan-cadastral-victime-dune-cyberattaque-et-dun-vol-de-donnees-annonce-le-ministere-de-leconomie-8947b81c-02fa-11f2-8655-5e6c9321deed","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"La Razón","pais":"Spain","titulo":"Sony alters PlayStation privacy policy to train AI with personal data","resumo":"Sony has updated the terms of use for PlayStation services to allow the use of user data in training artificial intelligence. The change sparked widespread reaction among gamers concerned about the management of their privacy and the use of their interactions on the platform. The decision reflects a growing trend among major tech corporations in the pursuit of data to enhance algorithms.","link":"https://www.larazon.es/tecnologia/sony-cambia-politica-privacidad-playstation-poder-entrenar-tus-datos-personales_202612286b32be03a7447d0a78cd02fc.html","categoria":"PRIVACY","lang":"en"},{"fonte":"Berliner Morgenpost","pais":"Germany","titulo":"Trust in artificial intelligence declines worldwide – including in Germany","resumo":"Recent surveys indicate a global drop in public trust regarding the development and use of artificial intelligence. In Germany, skepticism is growing driven by concerns over data privacy, job displacement, and the lack of clear regulation. The scenario challenges companies and governments to implement more transparent ethical guidelines to reverse the negative public perception.","link":"https://www.morgenpost.de/wirtschaft/article414042071/vertrauen-in-kuenstliche-intelligenz-schrumpft-weltweit-auch-in-deutschland.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"US company plans to create military dogs using gene editing and cloning","resumo":"An innovative project by a US company plans to use genetic engineering and cloning to develop military-use dogs. The initiative promises to optimize the physical and behavioral characteristics of the animals for high-complexity missions. However, the announcement has rekindled global ethical debates about the limits of genetic manipulation and the defensive use of animals in modern combat scenarios.","link":"https://news.yahoo.co.jp/articles/e92d40a1a8ef6f61c0458707b46c4e812bc9cd14","categoria":"BIOTECHNOLOGY","lang":"en"},{"fonte":"东方财富","pais":"China","titulo":"Suihong Huachuang and three other parties jointly promote innovation in space AI technology","resumo":"A strategic partnership has been formed to accelerate the development of artificial intelligence applied to the space sector. The joining of forces between companies seeks to integrate intelligent algorithms into orbital missions and infrastructure. This collaboration represents a milestone for the expansion of the AI-driven space economy.","link":"https://finance.eastmoney.com/a/202612293966675897.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Mongabay India","pais":"India","titulo":"Snow leopard conservation in Sikkim thrives on science and local governance","resumo":"Environmental conservation efforts in Sikkim have shown expressive results through scientific integration and community support. The project protects endangered species and strengthens the sustainable management of natural habitats. The initiative serves as a preservation model for other mountainous regions in India.","link":"https://india.mongabay.com/2026/12/snow-leopard-conservation-in-sikkim-thrives-on-science-and-local-governance/","categoria":"SCIENCE","lang":"en"},{"fonte":"Público","pais":"Portugal","titulo":"Path for women in technology starts before university, experts say","resumo":"Experts point out that female inclusion in the tech sector should be encouraged as early as childhood and basic education. Fostering interest in STEM fields before the university stage is crucial to reducing the gender gap in the industry. The initiative promotes diversity and expands the range of talent available for the digital future.","link":"https://www.publico.pt/2026/12/28/publico-brasil/noticia/caminho-mulheres-tecnologia-comeca-universidade-especialistas-2199639","categoria":"EDUCATION","lang":"en"},{"fonte":"G1","pais":"Brazil","titulo":"UEPB project develops technology for pesticide-free tomato production in Lagoa Seca","resumo":"Researchers from the State University of Paraíba have created an innovative method for the sustainable cultivation of vegetables. The technology developed in Lagoa Seca allows the production of tomatoes completely free of synthetic chemical pesticides. The novelty promises to benefit local small farmers and offer healthier food to consumers. The scientific breakthrough strengthens sustainable agribusiness and family farming in the region.","link":"https://g1.globo.com/pb/paraiba/videos-jpb2/video/projeto-uepb-desenvolve-tecnologia-producao-de-tomates-sem-agrotoxicos-em-lagoa-seca-15368767.ghtml","categoria":"AGRIBUSINESS","lang":"en"},{"fonte":"Amazon Web Services","pais":"United States","titulo":"DP World Tour modernizes global tournament technology with AWS","resumo":"The DP World Tour has entered into a strategic partnership with Amazon Web Services to revolutionize the professional golf experience. Cloud technology will be used to process real-time statistics and enhance global broadcasts. Fans and athletes will have access to deep analytical data on performance during competitions. The modernization marks a new digital era for large-scale sporting event management.","link":"https://aws.amazon.com/pt/solutions/case-studies/dp-world-tour-case-study/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Contrepoints","pais":"France","titulo":"Technological neutrality: the major misunderstanding of European automotive policy","resumo":"The debate over the energy transition in the European automotive industry faces hurdles due to disagreements over technological neutrality. Critics argue that current regulations exclusively favor electric vehicles, leaving aside other sustainable solutions. The discussion is gaining momentum among manufacturers and lawmakers seeking to balance environmental goals with economic viability.","link":"https://contrepoints.org/neutralite-technologique-le-grand-malentendu-de-la-politique-automobile-europeenne/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Novaciencia","pais":"Spain","titulo":"AI-developed technology improves the quality of clinical brain scans","resumo":"A new artificial intelligence-based system significantly enhances the clarity and detail of magnetic resonance brain imaging. The innovation enables more accurate and rapid medical diagnoses for various complex neurological conditions. The breakthrough demonstrates the practical and transformative impact of technology applied to healthcare and precision medicine.","link":"https://novaciencia.es/una-tecnologia-desarrollada-con-ia-mejora-la-calidad-de-las-resonancias-cerebrales-clinicas/","categoria":"HEALTH","lang":"en"},{"fonte":"FAZ","pais":"Germany","titulo":"German economy in 2027: Investments may fall even further","resumo":"Economic projections point to a potential continuous decline in investments in Germany through the year 2027. Pessimism is fueled by regulatory uncertainties, high energy costs, and fierce international competition. Analysts warn that a lack of contributions to innovation and infrastructure could compromise the country's long-term competitiveness.","link":"https://www.faz.net/aktuell/wirtschaft/mehr-wirtschaft/deutsche-wirtschaft-2027-investitionen-koennten-noch-weiter-sinken-201809432.html","categoria":"ECONOMY","lang":"en"},{"fonte":"Sustainable Japan","pais":"Japan","titulo":"Tokyo and Toyota group prepare decarbonized urban agriculture project for 2027","resumo":"The Tokyo Metropolitan Government has partnered with SaTi and companies within the Toyota group to develop a low-carbon urban agriculture project. The initiative will be established in the Waterfront Sub-center area and will use advanced decarbonization and sustainable farming technologies. Scheduled to open in fiscal year 2027, the venture aims to transform the capital's green infrastructure and serve as a global model for metropolises.","link":"https://sustainablejapan.jp/2026/12/29/sati-tokyo/134336","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"智慧城市行业分析","pais":"China","titulo":"Shanghai Implementation Plan to deeply promote 'Moulding Shanghai' and accelerate the development of the smart economy","resumo":"The Chinese metropolis has launched robust guidelines focused on the evolution of its smart economy with the 'Moulding 2.0' version. The project covers 16 priority tasks divided into infrastructure, new native formats, and AI applications. The objective is to consolidate a highly competitive urban innovation ecosystem.","link":"https://www.smartcity.team/policies/digitaleconomy/shanghai_mosushengcheng_v2/","categoria":"ECONOMY","lang":"en"},{"fonte":"India Education Diary","pais":"India","titulo":"AMU girls' school head girl secures national rank 37 in the 2026 Science Challenge","resumo":"A student from the AMU Girls' School achieved a prominent national position in the science competition. The feat demonstrates the high level of academic dedication and encouragement of the exact sciences among young students. The achievement inspires new generations to pursue excellence in scientific education.","link":"https://indiaeducationdiary.in/amu-girls-school-head-girl-secures-all-india-rank-37-in-national-science-challenge-2026-2/","categoria":"EDUCATION","lang":"en"},{"fonte":"Tek Notícias","pais":"Portugal","titulo":"Portuguese space ecosystem closes 2026 with over 100 companies, 13 satellites in orbit, and new investments","resumo":"The space sector in Portugal concludes the year 2026 consolidated with over a hundred active companies and thirteen satellites in Earth orbit. Expressive growth is driven by new financial contributions and the strengthening of national technological innovation. This evolution positions the country as a relevant player in the European space economy.","link":"https://tek.sapo.pt/noticias/ciencia/artigos/ecossistema-espacial-portugues-fecha-2026-com-mais-de-100-empresas-13-satelites-em-orbita-e-novos-investimentos/","categoria":"SCIENCE","lang":"en"},{"fonte":"Prefeitura de Marabá","pais":"Brazil","titulo":"Health: Marabá Municipal Hospital performs first surgery with new minimally invasive technology","resumo":"Marabá's public health network reached a historical milestone by performing its first surgical procedure using a minimally invasive technique. The use of new technological equipment allowed for a more precise operation with a shorter recovery time for the patient. The initiative demonstrates the advancement of hospital modernization in the country's interior. The success of the surgery paves the way for the expansion of these procedures in the region.","link":"https://maraba.pa.gov.br/saude-hmm-primeira-cirurgia-videolaparoscopia/","categoria":"HEALTH","lang":"en"},{"fonte":"Cryptopolitan","pais":"United States","titulo":"Tech stocks tumble alongside BTC and gold following geopolitical tensions","resumo":"The international financial market reacted with strong volatility in light of recent geopolitical developments involving the United States. Shares of major technology companies recorded losses alongside Bitcoin and precious metals such as gold. Investors are showing caution and migrating to lower-risk assets while assessing the economic impacts. The movement highlights the technology sector's sensitivity to unpredictable global events.","link":"https://www.cryptopolitan.com/pt/tech-stocks-btc-gold-red-us-strikes-cuba/","categoria":"BUSINESS","lang":"en"},{"fonte":"magazine GEO","pais":"France","titulo":"The 5 discoveries that revolutionized science in 2026","resumo":"The year 2026 was marked by extraordinary scientific advancements that drive profound transformations in human knowledge. From new frontiers in medicine to milestones in quantum physics and space exploration, scientists achieved historic feats. These discoveries pave the way for technological innovations that will solve global challenges in the coming decades.","link":"https://www.geo.fr/sciences/les-5-decouvertes-qui-ont-bouleverse-la-science-en-2026-234928","categoria":"SCIENCE","lang":"en"},{"fonte":"Xataka","pais":"Spain","titulo":"After 10 years and 470 million plays, 'The Happy Song' is science's major contribution to calming babies","resumo":"Created a decade ago with the backing of scientific and psychological testing, the song has become a global phenomenon for calming crying babies. The composition uses sound frequencies and rhythms carefully designed to generate a feeling of comfort and well-being in children. With impressive playback figures, the initiative proves the power of sound design guided by behavioral science.","link":"https://www.xataka.com/magnet/10-anos-470-millones-reproducciones-despues-the-happy-song-gran-aportacion-ciencia-a-meta-tranquilizar-bebes","categoria":"SCIENCE","lang":"en"},{"fonte":"ニュースイッチ by 日刊工業新聞社","pais":"Japan","titulo":"Japan's Cabinet creates new think tank to integrate artificial intelligence, science, and security","resumo":"The Government of Japan's Cabinet has announced the creation of a specialized think tank to unite scientific advancements, artificial intelligence, and national security strategies. The new institution will have the mission of analyzing global technological trends and advising public policies in strategic scenarios. The move reflects the country's effort to maintain technological competitiveness and strengthen the protection of critical infrastructures.","link":"https://newswitch.jp/p/51226","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"西藏自治区科学技术厅","pais":"China","titulo":"Qinghai Huangzhong builds low-altitude economy practical training demonstration and promotion base","resumo":"The Qinghai region has begun construction on a base dedicated to fostering the low-altitude economy. The site will serve for practical training and testing of technologies related to civil aviation and drones. The measure stimulates the growth of new logistical and industrial markets in the country.","link":"https://sti.xizang.gov.cn/xwdt/kjdt/202612/t20261229_575598.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"The Times of India","pais":"India","titulo":"BCCI appoints Ben Langley as Head of Sports Science and Medicine at its Centre of Excellence","resumo":"The Board of Control for Cricket in India has formalized the hiring of Ben Langley to lead the medical and scientific area. The arrival of the specialist seeks to optimize the physical performance, recovery, and injury prevention of elite athletes. The move reinforces investment in technology and science applied to national sports.","link":"https://timesofindia.indiatimes.com/sports/cricket/news/bcci-appoints-ben-langley-as-head-of-sports-science-and-medicine-at-its-centre-of-excellence/articleshow/137115729.cms","categoria":"SPORTS","lang":"en"},{"fonte":"PCGuia","pais":"Portugal","titulo":"PlayStation's new privacy policy provides for user data collection for AI training","resumo":"The update to PlayStation's privacy terms has sparked debate by introducing the collection of gameplay data to train artificial intelligence algorithms. The measure raises important discussions regarding player privacy and the ethical use of personal information by major corporations. Gamers and experts are closely monitoring the developments of this directive.","link":"https://www.pcguia.pt/2026/12/nova-politica-de-privacidade-da-playstation-preve-a-recolha-de-dados-dos-utilizadores-para-treino-de-ia/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"IT Forum","pais":"Brazil","titulo":"CEOs and CIOs: key technology market leadership moves in 2026","resumo":"The technology sector is undergoing intense reshaping in the executive leadership of major global and national companies. Changes at the top executive level reflect the accelerated transition to new market dynamics and AI adoption. Strategists and analysts point out that the pursuit of continuous innovation is dictating the sector's new hires. The move signals priorities focused on operational efficiency and digital transformation.","link":"https://itforum.com.br/noticias/principais-movimentacoes-ceos-cios-2026/","categoria":"DIGITAL MARKET","lang":"en"},{"fonte":"elDiario.es","pais":"United States","titulo":"The current state of the economic and technological war between the United States and China","resumo":"The economic dispute between the United States and China continues to shape the global technological and commercial landscape. Sanctions, semiconductor export restrictions, and tariffs are shaping the strategies of the multinational corporations involved. Both powers are seeking self-sufficiency in crucial areas such as artificial intelligence and telecommunications. The tension directly affects supply chains and is redefining international alliances.","link":"https://www.eldiario.es/economia/guerra-economica-estados-unidos-china_129_13761530.html","categoria":"GEOPOLITICS","lang":"en"},{"fonte":"lecourrier.vn","pais":"France","titulo":"Long Thành Airport banks on high technology for its operations","resumo":"The new Long Thành International Airport is implementing cutting-edge technological solutions to optimize its operational infrastructure. The project includes automated service systems, artificial intelligence for air traffic management, and advanced biometric security. The initiative aims to position the terminal as one of the most modern and efficient hubs in the region.","link":"https://lecourrier.vn/laeroport-de-long-thanh-mise-sur-la-haute-technologie-pour-son-exploitation/1362168.html","categoria":"INNOVATION","lang":"en"},{"fonte":"Ajuntament de Barcelona","pais":"Spain","titulo":"Barcelona boosts research talent with 23 emerging investigation projects","resumo":"The city of Barcelona has announced funding and support for 23 scientific initiatives led by emerging researchers across various fields. The goal of the program is to retain local talent, foster scientific innovation, and promote solutions for urban and global challenges. The measure strengthens the municipality's position as a major hub for scientific and technological development on the European continent.","link":"https://www.barcelona.cat/barcelonaciencia/es/actualidad/noticias/barcelona-impulsa-el-talento-investigador-con-23-proyectos-de-investigacion-emergente-44204","categoria":"INNOVATION","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
