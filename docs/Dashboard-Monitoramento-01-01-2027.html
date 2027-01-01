@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-PTfyBUKgMgmIpP1CuRYyUO1Q'; script-src 'nonce-PTfyBUKgMgmIpP1CuRYyUO1Q'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="PTfyBUKgMgmIpP1CuRYyUO1Q">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">01/01/2027</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="PTfyBUKgMgmIpP1CuRYyUO1Q">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Unite.AI","pais":"Brasil","titulo":"Diretor de tecnologia da Anthropic pede desculpas por falhas de privacidade do Claude e anuncia auditorias","resumo":"O diretor de tecnologia da Anthropic veio a público pedir desculpas formais devido a falhas recentes de privacidade detectadas no modelo de inteligência artificial Claude. A empresa informou que implementará uma série de auditorias externas e independentes para verificar a segurança dos dados dos usuários. O incidente reforça as preocupações globais em torno do manuseio de dados sensíveis por grandes startups de IA. Com essas medidas, a companhia busca restaurar a confiança de clientes corporativos e individuais.","link":"https://www.unite.ai/pt/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"20 Minutos","pais":"Estados Unidos","titulo":"Os chefes da IA comparecerão ao Congresso dos EUA para prestar esclarecimentos sobre riscos","resumo":"Líderes do setor de inteligência artificial foram chamados para depor perante o Congresso americano. O objetivo é discutir os crescentes riscos associados ao desenvolvimento e à rápida expansão dessa tecnologia. Parlamentares buscam entender como mitigar impactos negativos na sociedade e na segurança nacional.","link":"https://www.20minutos.es/tecnologia/inteligencia-artificial/musk-zuckerberg-altman-congreso-eeuu-riesgos-ia_7079302_0.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"Em 2005, a NASA perdeu contato com um satélite militar: treze anos depois, um amador rastreou o aparelho de sua própria casa","resumo":"Um entusiasta de astronomia conseguiu localizar um satélite militar perdido pela NASA há mais de uma década utilizando apenas equipamentos caseiros. O feito impressionante demonstra o avanço e a precisão do rastreamento amador de satélites na órbita terrestre. A descoberta gerou grande repercussão na comunidade científica internacional.","link":"https://www.science-et-vie.com/ciel-et-espace/2005-nasa-perdu-contact-avec-un-satellite-militaire-treize-ans-plus-tard-un-amateur-a-retrouve-trace-de-lappareil-chez-lui-263907.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Northern Echo","pais":"Inglaterra","titulo":"Aprovado grande centro de ciência e tecnologia em Darlington para até 600 estudantes","resumo":"Um novo e importante centro educacional voltado para ciência e tecnologia foi formalmente aprovado na região de Darlington. A instituição terá capacidade para receber até 600 estudantes e promete impulsionar a formação técnica local. O projeto representa um avanço significativo na infraestrutura educacional e no desenvolvimento de talentos especializados.","link":"https://www.thenorthernecho.co.uk/news/26854171.major-new-science-education-centre-approved-darlington/","categoria":"EDUCAÇÃO","lang":"pt"},{"fonte":"Cinco Días","pais":"Espanha","titulo":"O Governo encerra após 20 anos o fundo para empresas de tecnologia que ajudou a financiar Cabify e BlaBlaCar","resumo":"O governo espanhol decidiu encerrar o fundo estatal de apoio tecnológico que funcionou por duas décadas. Essa iniciativa foi crucial no passado para impulsionar startups de destaque como Cabify e BlaBlaCar. A medida marca o fim de uma era no financiamento público de inovação no país, gerando debates no setor. Especialistas avaliam como o ecossistema local se financiará a partir de agora sem esse importante suporte.","link":"https://cincodias.elpais.com/companias/2027-01-01/el-gobierno-cierra-tras-20-anos-el-fondo-para-tecnologicas-que-ayudo-a-financiar-cabify.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"Segurança de Software - Um em cada cinco PCs com Windows roda versão desatualizada","resumo":"Um levantamento recente sobre segurança digital na Alemanha revelou que uma parcela significativa dos computadores ainda utiliza versões desatualizadas do sistema operacional Windows. Essa situação expõe milhões de usuários a graves vulnerabilidades de segurança e potenciais ataques cibernéticos. Especialistas reforçam a necessidade urgente de atualizações regulares para mitigar riscos na infraestrutura tecnológica corporativa e doméstica.","link":"https://www.sueddeutsche.de/wirtschaft/software-sicherheit-jeder-fuenfte-windows-pc-laeuft-mit-veralteter-version-dpa.urn-newsml-dpa-com-20090101-270101-930-225841","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"アラブニュース","pais":"Japão","titulo":"Resumo de 2026: Como a corrida global de IA transformou a economia e questionou o futuro da humanidade","resumo":"O ano de 2026 marcou uma revolução profunda impulsionada pela inteligência artificial em escala global. A corrida tecnológica transformou a estrutura econômica de diversos países e redefiniu paradigmas produtivos. Especialistas e líderes debatem agora os impactos éticos e práticos dessa transformação acelerada. O avanço contínuo levanta questões cruciais sobre o papel da humanidade frente à automação avançada.","link":"https://www.arabnews.jp/middle-east/2026%E5%B9%B4%E7%B7%8F%E6%8B%AC%E4%B8%96%E7%95%8C%E7%9A%84%E3%81%AAai%E7%AB%B6%E4%BA%89%E3%81%AF%E3%81%84%E3%81%8B%E3%81%AB%E7%B5%8C%E6%B8%88%E3%82%92%E5%A4%89%E9%9D%A9%E3%81%97%E4%BA%BA%E9%A1%9E%E3%81%AE%E6%9C%AA%E6%9D%A5%E3%81%AB%E7%96%91%E5%95%8F%E3%82%92%E6%8A%95%E3%81%92%E3%81%8B%E3%81%91%E3%81%9F%E3%81%8B-3002169","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"北航新闻网","pais":"China","titulo":"Faculdade de Ciência e Engenharia de Circuitos Integrados apresenta resultados expressivos","resumo":"A instituição chinesa destaca avanços significativos na área de semicondutores e microeletrônica. O relatório aponta inovações tecnológicas de grande impacto para a indústria nacional de chips. Essa iniciativa fortalece a autonomia tecnológica do país frente aos desafios globais do setor.","link":"https://news.buaa.edu.cn/info/1002/70784.htm","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Sahi","pais":"Índia","titulo":"L\u0026T Technology Services Assina Acordo Industrial de OT de 68,62 Milhões de Dólares por Cinco Anos","resumo":"A L\u0026T Technology Services garantiu um contrato expressivo de tecnologia operacional com duração de cinco anos e valor de 68,62 milhões de dólares. Este acordo consolida a posição da empresa como líder em inovação industrial e digital no mercado. O impacto esperado envolve a modernização de infraestruturas e o aumento da eficiência operacional em larga escala.","link":"https://www.sahi.com/news/l-t-technology-services-signs-68-62-million-five-year-industrial-ot-deal","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Arquidiocese de Braga","pais":"Portugal","titulo":"Desarmar a tecnologia, servir a paz: A política como responsabilidade preventiva","resumo":"Este artigo aborda a importância crítica de alinhar o avanço tecnológico com preceitos humanitários e de paz global. A discussão propõe que líderes globais adotem uma postura preventiva na regulação e no desenvolvimento de novas ferramentas. O impacto dessa abordagem visa mitigar conflitos futuros impulsionados pelo uso inadequado de inovações científicas.","link":"https://diocese-braga.pt/noticia/2027-01-01-desarmar-a-tecnologia-servir-a-paz-a-politica-como-responsabilidade-preventiva-6b34d52a2b8c1","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"O GLOBO","pais":"Brasil","titulo":"Aplicativo usa inteligência artificial para simular encontros antes de usuários se conhecerem","resumo":"Uma nova plataforma de relacionamentos começou a utilizar algoritmos avançados de inteligência artificial para simular encontros virtuais entre usuários antes de um contato presencial. O objetivo é ajudar as pessoas a avaliarem a compatibilidade comportamental e a dinâmica de conversa de forma segura. A ferramenta analisa respostas emocionais e padrões de linguagem para gerar cenários realistas de interação. Especialistas apontam que a novidade reflete a crescente integração da IA nas conexões interpessoais modernas.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/31/argentinas-criam-aplicativo-de-ia-que-simula-dates-antes-de-os-usuarios-se-conhecerem-pessoalmente.ghtml","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Universe Today","pais":"Estados Unidos","titulo":"Voyager 1 envia dados científicos novamente após blecaute de 33 dias","resumo":"A icônica sonda espacial Voyager 1 conseguiu restabelecer a transmissão de dados científicos para a Terra. O feito ocorreu após um período crítico de 33 dias sem comunicação adequada devido a falhas técnicas. A recuperação demonstra a impressionante resiliência desta missão histórica de exploração espacial.","link":"https://www.universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Euronews.com","pais":"França","titulo":"IA em 2027: tecnologia imprevisível redefine ciência e robótica","resumo":"O avanço acelerado da inteligência artificial está transformando drasticamente os campos da robótica e da pesquisa científica global. Especialistas apontam que as novas capacidades imprevisíveis dos algoritmos exigem adaptações regulatórias urgentes. O impacto dessa revolução tecnológica moldará o futuro da automação nas próximas décadas.","link":"https://pt.euronews.com/2027/01/01/ia-em-2027-tecnologia-imprevisivel-redefine-ciencia-e-robotica","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Engineering and Technology Magazine","pais":"Inglaterra","titulo":"Previsões de tecnologia e engenharia para 2027","resumo":"Especialistas divulgaram previsões estratégicas para o setor de tecnologia e engenharia com vistas ao ano de 2027. O estudo aponta tendências emergentes que devem moldar o mercado global e transformar a forma como a sociedade interage com a inovação. A análise serve como guia para empresas e profissionais que buscam se antecipar às futuras demandas.","link":"https://eandt.theiet.org/2026/12/22/tech-and-engineering-predictions-2027","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Unite.AI","pais":"Espanha","titulo":"O diretor de tecnologia da Anthropic pede desculpas pelas falhas de privacidade do Claude e anuncia auditorias","resumo":"O diretor de tecnologia da Anthropic veio a público para se desculpar por falhas críticas relacionadas à privacidade na ferramenta de inteligência artificial Claude. Como resposta imediata, a empresa anunciou auditorias externas rigorosas para garantir a segurança dos dados dos usuários. O incidente levanta preocupações globais sobre a governança de dados em plataformas de IA generativa. A medida busca recuperar a confiança do público e reguladores no ecossistema tecnológico.","link":"https://www.unite.ai/es/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"PZ-news.de","pais":"Alemanha","titulo":"Fim do subsídio aos combustíveis - Salto nos preços é esperado nos postos","resumo":"Com o encerramento oficial do programa de subsídios aos combustíveis na Alemanha, motoristas devem enfrentar um aumento expressivo nos preços dos postos de gasolina. A medida impacta diretamente o orçamento das famílias e o setor de transportes em todo o país. Analistas econômicos alertam que a alta na energia pode influenciar a inflação geral e gerar novos desafios para a economia alemã.","link":"https://www.pz-news.de/wirtschaft/wirtschaft-weltweit_artikel,-Tankrabatt-vorbei-Preissprung-an-den-Zapfsaeulen-erwartet-_arid,2384317.html","categoria":"ECONOMIA","lang":"pt"},{"fonte":"The Japan Times","pais":"Japão","titulo":"Demanda por IA e chips continuará apoiando a economia japonesa em 2027","resumo":"A economia do Japão deve encontrar forte sustentação no setor tecnológico ao longo de 2027. O mercado global aquecido por semicondutores e inteligência artificial impulsiona a cadeia produtiva local. Empresas e analistas preveem investimentos contínuos para manter a competitividade internacional. Essa forte aliança entre inovação e indústria é vista como pilar central para o crescimento sustentável.","link":"https://www.japantimes.co.jp/business/2027/01/01/economy/ai-chips-demand-japanese-economy/","categoria":"ECONOMIA","lang":"pt"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Prêmio máximo de ciência e tecnologia da China inspira novas gerações no Ano Novo","resumo":"Três laureados com a mais alta condecoração científica do país enviaram mensagens motivacionais no primeiro dia do ano. A ação visa incentivar jovens pesquisadores a buscarem a excelência na inovação. O momento reforça o compromisso nacional com o desenvolvimento científico.","link":"https://www.thepaper.cn/newsDetail_forward_34832648","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"SAPO Mag","pais":"Índia","titulo":"Hyundai constrói novo centro de I\u0026D na Índia com 14 pistas de testes e tecnologia de IA","resumo":"A montadora Hyundai inaugurou um avançado centro de pesquisa e desenvolvimento na Índia, equipado com catorze pistas de testes especializadas. O complexo integra tecnologias de inteligência artificial para acelerar o desenvolvimento de novos veículos e soluções de mobilidade. A iniciativa reforça o compromisso da empresa com a inovação tecnológica no setor automobilístico nacional.","link":"https://sapo.pt/artigo/hyundai-constroi-novo-centro-de-i-d-na-india-com-14-pistas-de-testes-e-tecnologia-de-ia-6b368a57425707e5ab5de5b4","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"Jornal de Negócios","pais":"Portugal","titulo":"Morreu o médico e neurocientista António Damásio","resumo":"O renomado médico e neurocientista António Damásio faleceu, deixando um legado inestimável para a ciência mundial e portuguesa. Suas pesquisas revolucionaram a compreensão da mente humana, das emoções e da consciência. A perda é sentida profundamente na comunidade científica internacional, marcando o fim de uma era de grandes descobertas.","link":"https://www.jornaldenegocios.pt/economia/detalhe/morreu-o-medico-e-neurologista-antonio-damasio","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"Sonda da Nasa registra formação geológica em Marte semelhante ao formato de um urso","resumo":"Imagens capturadas pela sonda espacial da Nasa revelaram uma impressionante estrutura na superfície de Marte que se assemelha à face de um urso. A formação é composta por fraturas circulares no solo que delimitam a cabeça, além de crateras que formam os olhos e o focinho. Cientistas explicam que o fenômeno é resultado da atividade vulcânica e do acúmulo de depósitos sedimentares ao longo de eras. O registro rapidamente viralizou e despertou o interesse do público sobre a geologia planetária.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/sonda-da-nasa-registra-formacao-em-marte-com-formato-de-urso-veja-imagem.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Denver7","pais":"Estados Unidos","titulo":"Departamento de Polícia do Condado de Douglas lança nova tecnologia de drones","resumo":"Uma nova frota de drones de primeira resposta foi oficialmente integrada às operações policiais no Condado de Douglas. A tecnologia visa acelerar o tempo de atendimento a ocorrências e garantir maior segurança aos agentes em campo. A iniciativa marca um avanço importante no uso de ferramentas autônomas na segurança pública.","link":"https://www.denver7.com/news/local-news/in-your-community/dougco/douglas-county-sheriffs-office-launches-new-drone-first-responder-technology","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"Quatro estudantes suíços cobrem geleira com 200 m² de lã de ovelha e reduzem derretimento em mais de 50% em 3 meses","resumo":"Estudantes na Suíça desenvolveram um método inovador e sustentável para combater o recuo das geleiras alpinas durante os meses mais quentes. Ao cobrir uma área significativa de gelo com mantas de lã de ovelha, eles conseguiram diminuir o derretimento pela metade. A iniciativa ecológica ganhou destaque mundial como solução viável para a preservação ambiental.","link":"https://www.science-et-vie.com/nature-et-environnement/quatre-suisses-recouvrent-glacier-de-200-mc2b2-de-laine-de-mouton-et-decouvrent-quils-ont-ralenti-sa-fonte-de-plus-de-cinquante-en-trois-mois-262145.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"AFP.com","pais":"Inglaterra","titulo":"Rei Charles III afirma que novas tecnologias não devem 'eclipsar' nossa humanidade","resumo":"Em um discurso recente, o Rei Charles III alertou sobre os perigos do avanço tecnológico desmedido sobre as relações humanas. Ele enfatizou que as inovações devem servir à sociedade sem comprometer os valores essenciais e a empatia. A declaração gerou debates importantes sobre ética e o papel regulatório da tecnologia no futuro.","link":"https://www.afp.com/de/node/3859575","categoria":"SOCIEDADE","lang":"pt"},{"fonte":"Alfa y Omega","pais":"Espanha","titulo":"Especialista em defesa, na Jornada Mundial da Paz: «A disponibilidade da IA pode aumentar os conflitos»","resumo":"Durante a Jornada Mundial da Paz, um especialista em defesa alertou sobre os perigos associados à proliferação de sistemas de inteligência artificial. Segundo o especialista, o acesso facilitado a essas tecnologias avançadas pode exacerbar tensões geopolíticas e aumentar os conflitos globais. A discussão enfatiza a urgência de regulamentações internacionais rigorosas para o uso militar da IA. O apelo destaca a necessidade de equilibrar inovação tecnológica com a segurança e a paz mundial.","link":"https://alfayomega.es/experto-en-defensa-la-disponibilidad-de-la-ia-puede-aumentar-los-conflictos/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"PZ-news.de","pais":"Alemanha","titulo":"Preços dos combustíveis disparam à meia-noite","resumo":"Os valores cobrados nos postos de combustíveis alemães registraram uma alta repentina exatamente à meia-noite, refletindo mudanças nas políticas fiscais e de subsídios. A mudança pegou muitos motoristas de surpresa nas estradas e gerou longas filas em várias regiões do país. O impacto financeiro imediato eleva a preocupação com o custo de vida no início deste período.","link":"https://www.pz-news.de/wirtschaft/wirtschaft-weltweit_artikel,-Spritpreise-springen-um-Mitternacht-_arid,2384317.html","categoria":"ECONOMIA","lang":"pt"},{"fonte":"CNET Japan","pais":"Japão","titulo":"Governo dos EUA proíbe o uso da tecnologia de criptografia P-256 a partir de 28, antecipando prazo em 8 anos","resumo":"O governo americano anunciou a proibição do uso de padrões criptográficos tradicionais, como o P-256, a partir de 2028. A medida foi antecipada em oito anos devido aos avanços rápidos na computação quântica. A decisão obriga agências e parceiros tecnológicos a migrarem para sistemas mais seguros. A mudança redefine os padrões globais de segurança da informação e ciberespaço.","link":"https://japan.cnet.com/article/35257184/","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"新京报","pais":"China","titulo":"Olhando para 2027: capacidade de inovação integrada é chave na era da IA","resumo":"Especialistas discutem os rumos do setor médico e tecnológico diante das transformações trazidas pela inteligência artificial. A competência para integrar novas tecnologias tornou-se o principal diferencial competitivo no mercado atual. O cenário exige adaptação rápida das empresas para manter a liderança.","link":"https://www.bjnews.com.cn/detail/1798779220168475.html","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"The Hindu","pais":"Índia","titulo":"Novas regras do RBI a partir de 1 de janeiro: Principais mudanças para clientes bancários e mutuários","resumo":"O Banco Central da Índia anunciou novas diretrizes regulatórias que entram em vigor no início do ano, impactando diretamente clientes e tomadores de empréstimos. As medidas visam aumentar a transparência nas transações financeiras e proteger os direitos dos consumidores no sistema bancário. Essas alterações exigirão que as instituições adaptem seus processos e sistemas de atendimento.","link":"https://www.thehindu.com/business/Economy/new-rbi-rules-from-january-1-key-changes-for-bank-customers-and-borrowers/article71877827.ece","categoria":"FINANÇAS","lang":"pt"},{"fonte":"LUSA","pais":"Portugal","titulo":"Whoop passa a detectar exercícios de força","resumo":"A popular pulseira inteligente Whoop anunciou uma atualização significativa voltada para o monitoramento de atividades físicas intensas. A nova funcionalidade permite detectar e quantificar exercícios de força com maior precisão para os usuários. Com isso, a tecnologia vestível fortalece seu papel no acompanhamento detalhado de performance e saúde.","link":"https://sapo.pt/artigo/whoop-passa-a-detetar-exercicios-de-forca-6b36ef2f8a37cc8e25ecdfde","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Portal Amazônia","pais":"Brasil","titulo":"Brasil e China estabelecem parceria em ciência e tecnologia para a proteção da Amazônia","resumo":"Brasil e China firmaram um acordo de cooperação focado no desenvolvimento de tecnologias aplicadas à preservação do ecossistema amazônico. A iniciativa prevê o uso conjunto de satélites de monitoramento, sensores remotos e inteligência artificial para combater o desmatamento ilegal. Além disso, pesquisadores de ambos os países trabalharão na coleta de dados climáticos para prever eventos extremos na região. O projeto fortalece as relações bilaterais com um compromisso direto voltado à sustentabilidade global.","link":"https://portalamazonia.com/economia/brasil-china-ciencia-amazonia/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Mashable","pais":"Estados Unidos","titulo":"Previsões do chefe de IA da Microsoft para 2027 parecem ficção científica","resumo":"O principal executivo de inteligência artificial da Microsoft divulgou previsões ousadas sobre o futuro tecnológico até 2027. As projeções abordam transformações profundas que lembram cenários clássicos de obras de ficção científica. Especialistas debatem a viabilidade e o impacto dessas inovações no cotidiano global.","link":"https://mashable.com/tech/microsoft-ceo-mustafa-suleyman-ai-predictions-2027","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Actu.fr","pais":"França","titulo":"Sim, os vikings foram para a América, e a ciência revelou exatamente quando","resumo":"Pesquisadores utilizaram técnicas avançadas de datação científica para confirmar o período exato da presença viking no continente americano. A análise de anéis de árvores permitiu determinar o ano preciso das construções nórdicas no território. Essa descoberta encerra debates históricos de longa data sobre as primeiras viagens transatlânticas.","link":"https://actu.fr/histoire-patrimoine/personnages-historiques/oui-les-vikings-sont-alles-en-amerique-et-on-sait-exactement-quand-grace-a-la-science_65191995.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Legal 500","pais":"Inglaterra","titulo":"Blog de Direito de Mídia Avançada e Tecnologia","resumo":"Uma nova plataforma de conteúdo jurídico focado em direito de mídia e tecnologia foi lançada para debater regulamentações modernas. O espaço analisa o impacto das inovações digitais nas leis existentes e discute os desafios legais enfrentados por empresas do setor. A iniciativa é crucial para profissionais que navegam na interseção entre inovação e conformidade legal.","link":"https://www.legal500.com/intelligence/united-states/media-telecoms-it-entertainment/advanced-media-and-technology-law-blog","categoria":"DIREITO","lang":"pt"},{"fonte":"Revista Semana","pais":"Espanha","titulo":"Quer cumprir suas resoluções de Ano Novo? A tecnologia tem ferramentas que poderiam ajudá-lo a alcançar isso","resumo":"Com a chegada do Ano Novo, muitas pessoas buscam cumprir metas pessoais e profissionais desafiadoras. A tecnologia atual oferece uma ampla gama de aplicativos e dispositivos projetados para otimizar hábitos e monitorar o progresso diário. Ferramentas de inteligência artificial e produtividade tornaram-se aliadas fundamentais para manter o foco e a disciplina. O artigo explora como integrar essas inovações digitais no cotidiano para garantir o sucesso nas resoluções.","link":"https://www.semana.com/tecnologia/articulo/quiere-cumplir-sus-propositos-de-ano-nuevo-la-tecnologia-tiene-herramientas-que-podrian-ayudarle-a-lograrlo/202633/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"PZ-news.de","pais":"Alemanha","titulo":"CSU exige compensação automática para a progressão fria","resumo":"O partido CSU na Alemanha apresentou novas demandas políticas voltadas para a proteção da renda dos cidadãos contra os efeitos da inflação. A proposta de compensação automática visa evitar que aumentos salariais nominais sejam anulados por faixas de impostos mais altas. A discussão promete movimentar os debates econômicos e legislativos no cenário político alemão nos próximos meses.","link":"https://www.pz-news.de/politik_artikel,-CSU-fordert-automatischen-Ausgleich-der-kalten-Progression-_arid,2384318.html","categoria":"POLÍTICA","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"Tecnologia de software de venture da Universidade de Kyushu apoia operações de satélites artificiais... 'Quero expandir negócios com olhar internacional'","resumo":"Uma startup inovadora originada na Universidade de Kyushu desenvolveu softwares fundamentais para o controle de satélites. A tecnologia otimiza a precisão operacional e o monitoramento de engenharia espacial. Com o sucesso no mercado doméstico, a empresa agora planeja expandir sua atuação para o cenário internacional. O marco reforça o potencial do Japão no setor aeroespacial comercial.","link":"https://news.yahoo.co.jp/articles/208f3b32260eac3b0f63fb79076551edb5721369","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"东方财富","pais":"China","titulo":"CTO da Anthropic anuncia revisão completa das parcerias com fornecedores","resumo":"A liderança da empresa de inteligência artificial confirmou uma auditoria abrangente em sua cadeia de fornecimento. A medida busca otimizar a segurança e a eficiência das operações tecnológicas globais. O impacto dessa decisão deve repercutir em todo o ecossistema de IA.","link":"https://finance.eastmoney.com/a/202701013969817426.html","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Whispers in the Corridors","pais":"Índia","titulo":"Virendra Kumar Yadav é nomeado Diretor do Centro de Tecnologia de Manutenção Avançada","resumo":"Virendra Kumar Yadav assumiu oficialmente o cargo de Diretor no Centro de Tecnologia de Manutenção Avançada na Índia. Sua liderança será fundamental para impulsionar projetos de engenharia, manutenção preditiva e modernização técnica. A nomeação promete trazer novas diretrizes estratégicas para otimizar os processos industriais do setor público.","link":"https://whispersinthecorridors.com/news/virendra-kumar-yadav-posted-as-director-centre-for-advanced-maintenance-technology","categoria":"NOMEAÇÃO","lang":"pt"},{"fonte":"Portugal no Mundo","pais":"Portugal","titulo":"Universidade de Coimbra desenvolve tecnologia para reduzir sofrimento de adultos com autismo","resumo":"Pesquisadores da Universidade de Coimbra criaram uma nova solução tecnológica voltada para melhorar a qualidade de vida de adultos autistas. A ferramenta foca na redução de estímulos estressantes e no suporte ao bem-estar diário dos pacientes. O projeto destaca o papel de destaque de Portugal na inovação aplicada à saúde e inclusão social.","link":"https://bomdia.eu/universidade-de-coimbra-desenvolve-tecnologia-para-reduzir-sofrimento-de-adultos-com-autismo/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Times Brasil | CNBC","pais":"Brasil","titulo":"Sony altera política de privacidade do PlayStation em relação ao uso de inteligência artificial","resumo":"A Sony anunciou uma atualização importante nos termos e políticas de privacidade da rede PlayStation sobre a utilização de IA. A mudança esclarece como os dados de voz, texto e interação dos jogadores poderão ser processados por sistemas inteligentes de segurança e moderação. A medida visa combater comportamentos tóxicos e otimizar a assistência em tempo real durante as partidas online. A transparência na atualização busca tranquilizar a comunidade quanto à proteção de suas informações pessoais.","link":"https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/sony-altera-a-politica-de-privacidade-do-playstation/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"El Planeta","pais":"Estados Unidos","titulo":"CES 2027: datas, palestrantes e quais gadgets esperar em Las Vegas","resumo":"A edição de 2027 da CES, maior feira de tecnologia do mundo, já tem datas definidas e promete grandes novidades em Las Vegas. O evento reunirá líderes globais para apresentar os gadgets mais inovadores do mercado. A expectativa gira em torno de avanços em IA, mobilidade e eletrônicos de consumo.","link":"https://elplaneta.com/2026/12/31/tecnologia/ces-2027-que-esperar-feria-tecnologia-las-vegas-6-enero-precios-memoria/","categoria":"EVENTOS","lang":"pt"},{"fonte":"RTL","pais":"França","titulo":"Motivação financeira em vez de política: cofundador da FrenchBreaches revela objetivo de hacker em ataques cibernéticos","resumo":"Especialistas em segurança digital apontam que recentes ataques cibernéticos contra instituições francesas foram motivados primariamente por lucros financeiros. Declarações de fontes ligadas ao setor esclarecem que os invasores priorizaram o ganho monetário em detrimento de ideologias políticas. O caso reforça a vulnerabilidade de órgãos estratégicos frente ao cibercrime organizado.","link":"https://www.rtl.fr/actu/sciences-tech/une-motivation-plus-financiere-que-politique-ou-ideologique-sur-rtl-sebastien-latombe-cofondateur-de-frenchbreaches-revele-l-objectif-du-hacker-derriere-les-cyberattaques-d-instituts-francais-7900712224","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Información","pais":"Espanha","titulo":"O segredo alicantino do vestido de Cristina Pedroche: tecnologia de Alcoy para iluminar as Campanadas","resumo":"O tradicional e aguardado vestido de Cristina Pedroche para a virada do ano contou com inovação tecnológica de ponta desenvolvida em Alcoy. A peça incorporou sistemas avançados de iluminação que impressionaram os telespectadores durante a contagem regressiva. Essa fusão entre alta costura e engenharia espanhola destaca o potencial criativo da região. O projeto demonstra como a tecnologia pode transformar vestimentas tradicionais em verdadeiros espetáculos visuais.","link":"https://www.informacion.es/alcoy/2027/01/01/secreto-alicantino-vestido-cristina-pedroche-137966711.html","categoria":"TRENDING","lang":"pt"},{"fonte":"SZ.de","pais":"Alemanha","titulo":"Jogos de azar - Loteria de Ano Novo: Primeiro milionário de 2027 é confirmado","resumo":"A tradicional loteria de Ano Novo na Alemanha já coroou seu primeiro grande milionário para o ano de 2027, gerando grande entusiasmo popular. O sorteio, que atrai milhões de apostadores esperançosos em todo o país, marca o início festivo do calendário de prêmios. Historicamente, eventos dessa magnitude movimentam o mercado de apostas e criam expectativas de prosperidade.","link":"https://www.sueddeutsche.de/wirtschaft/gluecksspiel-silvesterlotterie-erster-millionaer-2027-steht-fest-dpa.urn-newsml-dpa-com-20090101-261231-930-225018","categoria":"SOCIEDADE","lang":"pt"},{"fonte":"朝日新聞","pais":"Japão","titulo":"'O que é feito quebra': Jovens engenheiros exploram infraestrutura hídrica sustentável em Noto","resumo":"Engenheiros jovens iniciaram um projeto inovador de infraestrutura hídrica na península de Noto após abalos sísmicos. O foco do trabalho é desenvolver soluções duráveis e sustentáveis para comunidades vulneráveis. A iniciativa combina testes de campo práticos com novos materiais de alta resistência. O esforço busca prevenir falhas catastróficas em futuras crises climáticas ou geológicas.","link":"https://www.asahi.com/articles/ASVDX2CT2VDXUTFL02XM.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"21财经","pais":"China","titulo":"Protegendo artefatos da Rota da Seda com IA e tecnologia 3D","resumo":"Uma equipe acadêmica da província de Guangdong conquistou prêmio nacional ao aplicar tecnologias avançadas na preservação cultural. O projeto utiliza inteligência artificial e escaneamento tridimensional para digitalizar o patrimônio histórico. A iniciativa demonstra o potencial da tecnologia na salvaguarda da história.","link":"https://m.21jingji.com/article/20270101/herald/3f7a5efde5620e27c8ec1b0b31c8e82e.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"ANI News","pais":"Índia","titulo":"Porta-voz chinês presta homenagem ao almirante Zheng He e destaca rede de pesca chinesa em Kochi","resumo":"Um porta-voz do governo chinês destacou a importância histórica de uma tecnologia tradicional enraizada na Índia, especificamente as redes de pesca chinesas em Fort Kochi. A declaração ressalta os laços culturais duradouros e a troca de conhecimentos marítimos históricos entre as duas nações asiáticas. O evento gerou grande repercussão em trending topics locais sobre patrimônio.","link":"https://www.aninews.in/news/world/asia/8220one-humble-technology-took-lasting-root8221-chinese-spokesperson-pays-tribute-to-ming-admiral-zheng-he-highlights-the-chinese-fishing-net-in-fort-kochi20270101105252/","categoria":"CULTURA","lang":"pt"},{"fonte":"welectric.pt","pais":"Portugal","titulo":"CIIMAR disponibiliza tecnologia para prevenir a perda de redes de pesca","resumo":"O CIIMAR apresentou uma inovação tecnológica destinada a combater o descarte e a perda de redes de pesca nos oceanos. A ferramenta ajuda a localizar e recuperar equipamentos perdidos, mitigando os impactos negativos na vida marinha. A iniciativa reforça a importância da tecnologia na preservação ambiental e na sustentabilidade dos mares.","link":"https://welectric.pt/2026/12/31/ciimar-disponibiliza-tecnologia-para-prevenir-a-perda-de-redes-de-pesca/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Folha de S.Paulo","pais":"Brasil","titulo":"Morre António Damásio, neurocientista português de renome internacional","resumo":"Faleceu o renomado neurocientista português António Damásio, considerado uma das maiores autoridades mundiais no estudo da mente e do cérebro. Suas pesquisas revolucionaram a compreensão sobre o papel das emoções no processo de tomada de decisão e na consciência humana. Autor de obras consagradas como O Erro de Descartes, ele influenciou gerações de cientistas, filósofos e psicólogos ao redor do globo. O legado deixado por Damásio permanece como pilar fundamental para as neurociências contemporâneas.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/morre-o-portugues-antonio-damasio-referencia-mundial-da-neurociencia.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Unite.AI","pais":"Brazil","titulo":"Anthropic CTO apologizes for Claude privacy lapses and announces audits","resumo":"The Chief Technology Officer of Anthropic has issued a formal apology due to recent privacy flaws detected in the Claude artificial intelligence model. The company announced it will implement a series of external and independent audits to verify user data security. The incident reinforces global concerns surrounding the handling of sensitive data by major AI startups. With these measures, the company aims to restore trust among corporate and individual clients.","link":"https://www.unite.ai/pt/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"20 Minutos","pais":"United States","titulo":"AI chiefs to appear before US Congress to testify on risks","resumo":"Leaders in the artificial intelligence sector have been called to testify before the US Congress. The goal is to discuss the growing risks associated with the development and rapid expansion of this technology. Lawmakers seek to understand how to mitigate negative impacts on society and national security.","link":"https://www.20minutos.es/tecnologia/inteligencia-artificial/musk-zuckerberg-altman-congreso-eeuu-riesgos-ia_7079302_0.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"In 2005, NASA lost contact with a military satellite: thirteen years later, an amateur tracked the device from home","resumo":"An astronomy enthusiast managed to locate a military satellite lost by NASA for over a decade using only homemade equipment. The impressive feat demonstrates the advancement and precision of amateur satellite tracking in Earth orbit. The discovery generated significant repercussions in the international scientific community.","link":"https://www.science-et-vie.com/ciel-et-espace/2005-nasa-perdu-contact-avec-un-satellite-militaire-treize-ans-plus-tard-un-amateur-a-retrouve-trace-de-lappareil-chez-lui-263907.html","categoria":"SCIENCE","lang":"en"},{"fonte":"The Northern Echo","pais":"England","titulo":"Major science and technology center approved in Darlington for up to 600 students","resumo":"A major new educational center focused on science and technology has been formally approved in the Darlington region. The institution will have a capacity to welcome up to 600 students and promises to boost local technical training. The project represents a significant advancement in educational infrastructure and the development of specialized talent.","link":"https://www.thenorthernecho.co.uk/news/26854171.major-new-science-education-centre-approved-darlington/","categoria":"EDUCATION","lang":"en"},{"fonte":"Cinco Días","pais":"Spain","titulo":"Government shuts down 20-year-old tech startup fund that helped finance Cabify and BlaBlaCar","resumo":"The Spanish government has decided to shut down the state tech support fund that operated for two decades. This initiative was crucial in the past for boosting prominent startups like Cabify and BlaBlaCar. The measure marks the end of an era in public innovation funding in the country, sparking debates in the sector. Experts are evaluating how the local ecosystem will finance itself moving forward without this important support.","link":"https://cincodias.elpais.com/companias/2027-01-01/el-gobierno-cierra-tras-20-anos-el-fondo-para-tecnologicas-que-ayudo-a-financiar-cabify.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"Software Security - One in five Windows PCs runs an outdated version","resumo":"A recent survey on digital security in Germany revealed that a significant portion of computers still use outdated versions of the Windows operating system. This situation exposes millions of users to severe security vulnerabilities and potential cyberattacks. Experts stress the urgent need for regular updates to mitigate risks in corporate and domestic technological infrastructure.","link":"https://www.sueddeutsche.de/wirtschaft/software-sicherheit-jeder-fuenfte-windows-pc-laeuft-mit-veralteter-version-dpa.urn-newsml-dpa-com-20090101-270101-930-225841","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"アラブニュース","pais":"Japan","titulo":"2026 Recap: How the global AI race transformed the economy and questioned the future of humanity","resumo":"The year 2026 marked a profound revolution driven by artificial intelligence on a global scale. The technological race transformed the economic structure of various countries and redefined productive paradigms. Experts and leaders are now debating the ethical and practical impacts of this accelerated transformation. Continuous advancement raises crucial questions about humanity's role in the face of advanced automation.","link":"https://www.arabnews.jp/middle-east/2026%E5%B9%B4%E7%B7%8F%E6%8B%AC%E4%B8%96%E7%95%8C%E7%9A%84%E3%81%AAai%E7%AB%B6%E4%BA%89%E3%81%AF%E3%81%84%E3%81%8B%E3%81%AB%E7%B5%8C%E6%B8%88%E3%82%92%E5%A4%89%E9%9D%A9%E3%81%97%E4%BA%BA%E9%A1%9E%E3%81%AE%E6%9C%AA%E6%9D%A5%E3%81%AB%E7%96%91%E5%95%8F%E3%82%92%E6%8A%95%E3%81%92%E3%81%8B%E3%81%91%E3%81%9F%E3%81%8B-3002169","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"北航新闻网","pais":"China","titulo":"School of Integrated Circuit Science and Engineering showcases impressive results","resumo":"The Chinese institution highlights significant advancements in the field of semiconductors and microelectronics. The report points to high-impact technological innovations for the national chip industry. This initiative strengthens the country's technological autonomy in the face of global challenges in the sector.","link":"https://news.buaa.edu.cn/info/1002/70784.htm","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Sahi","pais":"India","titulo":"L\u0026T Technology Services Signs $68.62 Million Five-Year Industrial OT Deal","resumo":"L\u0026T Technology Services secured a major five-year operational technology contract valued at $68.62 million. This agreement solidifies the company's position as a leader in industrial and digital innovation in the market. The expected impact involves infrastructure modernization and large-scale operational efficiency increases.","link":"https://www.sahi.com/news/l-t-technology-services-signs-68-62-million-five-year-industrial-ot-deal","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Arquidiocese de Braga","pais":"Portugal","titulo":"Disarming technology, serving peace: Politics as a preventive responsibility","resumo":"This article addresses the critical importance of aligning technological advancement with humanitarian precepts and global peace. The discussion proposes that global leaders adopt a preventive stance in the regulation and development of new tools. The impact of this approach aims to mitigate future conflicts driven by the improper use of scientific innovations.","link":"https://diocese-braga.pt/noticia/2027-01-01-desarmar-a-tecnologia-servir-a-paz-a-politica-como-responsabilidade-preventiva-6b34d52a2b8c1","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"O GLOBO","pais":"Brazil","titulo":"App uses artificial intelligence to simulate dates before users meet","resumo":"A new dating platform has started using advanced artificial intelligence algorithms to simulate virtual dates between users before in-person contact. The goal is to help people evaluate behavioral compatibility and conversation dynamics safely. The tool analyzes emotional responses and language patterns to generate realistic interaction scenarios. Experts point out that the novelty reflects the growing integration of AI in modern interpersonal connections.","link":"https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/31/argentinas-criam-aplicativo-de-ia-que-simula-dates-antes-de-os-usuarios-se-conhecerem-pessoalmente.ghtml","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Universe Today","pais":"United States","titulo":"Voyager 1 sends science data again after 33-day blackout","resumo":"The iconic space probe Voyager 1 has managed to reestablish the transmission of scientific data back to Earth. The feat occurred after a critical 33-day period without proper communication due to technical failures. The recovery demonstrates the impressive resilience of this historic space exploration mission.","link":"https://www.universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout","categoria":"SCIENCE","lang":"en"},{"fonte":"Euronews.com","pais":"France","titulo":"AI in 2027: unpredictable technology redefines science and robotics","resumo":"The accelerated advancement of artificial intelligence is drastically transforming the fields of robotics and global scientific research. Experts point out that the new unpredictable capabilities of algorithms require urgent regulatory adaptations. The impact of this technological revolution will shape the future of automation in the coming decades.","link":"https://pt.euronews.com/2027/01/01/ia-em-2027-tecnologia-imprevisivel-redefine-ciencia-e-robotica","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Engineering and Technology Magazine","pais":"England","titulo":"Tech and engineering predictions for 2027","resumo":"Experts have released strategic predictions for the technology and engineering sector looking ahead to 2027. The study highlights emerging trends expected to shape the global market and transform how society interacts with innovation. The analysis serves as a guide for companies and professionals looking to anticipate future demands.","link":"https://eandt.theiet.org/2026/12/22/tech-and-engineering-predictions-2027","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Unite.AI","pais":"Spain","titulo":"Anthropic CTO apologizes for Claude privacy lapses and announces audits","resumo":"The Chief Technology Officer of Anthropic has come forward to apologize for critical privacy-related flaws in the Claude artificial intelligence tool. As an immediate response, the company announced rigorous external audits to ensure user data security. The incident raises global concerns regarding data governance in generative AI platforms. The measure seeks to recover public and regulatory trust in the technological ecosystem.","link":"https://www.unite.ai/es/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"PZ-news.de","pais":"Germany","titulo":"End of Fuel Subsidies - Price Surge Expected at Gas Stations","resumo":"With the official end of the fuel subsidy program in Germany, drivers are facing a significant increase in gas prices. The measure directly impacts household budgets and the transportation sector across the country. Economic analysts warn that the rise in energy costs could influence overall inflation and create new challenges for the German economy.","link":"https://www.pz-news.de/wirtschaft/wirtschaft-weltweit_artikel,-Tankrabatt-vorbei-Preissprung-an-den-Zapfsaeulen-erwartet-_arid,2384317.html","categoria":"ECONOMY","lang":"en"},{"fonte":"The Japan Times","pais":"Japan","titulo":"Demand for AI and Chips to Continue Supporting the Japanese Economy in 2027","resumo":"Japan's economy is expected to find strong support in the technology sector throughout 2027. The heated global market for semiconductors and artificial intelligence is driving the local production chain. Companies and analysts anticipate continuous investments to maintain international competitiveness. This strong alliance between innovation and industry is seen as a central pillar for sustainable growth.","link":"https://www.japantimes.co.jp/business/2027/01/01/economy/ai-chips-demand-japanese-economy/","categoria":"ECONOMY","lang":"en"},{"fonte":"ThePaper.cn","pais":"China","titulo":"China's Top Science and Technology Award Inspires New Generations in the New Year","resumo":"Three laureates of the country's highest scientific decoration sent motivational messages on the first day of the year. The initiative aims to encourage young researchers to pursue excellence in innovation. The moment reinforces the national commitment to scientific development.","link":"https://www.thepaper.cn/newsDetail_forward_34832648","categoria":"SCIENCE","lang":"en"},{"fonte":"SAPO Mag","pais":"India","titulo":"Hyundai Builds New R\u0026D Center in India with 14 Test Tracks and AI Technology","resumo":"Automaker Hyundai has inaugurated an advanced research and development center in India, equipped with fourteen specialized test tracks. The complex integrates artificial intelligence technologies to accelerate the development of new vehicles and mobility solutions. The initiative reinforces the company's commitment to technological innovation in the domestic automotive sector.","link":"https://sapo.pt/artigo/hyundai-constroi-novo-centro-de-i-d-na-india-com-14-pistas-de-testes-e-tecnologia-de-ia-6b368a57425707e5ab5de5b4","categoria":"INNOVATION","lang":"en"},{"fonte":"Jornal de Negócios","pais":"Portugal","titulo":"Physician and Neuroscientist António Damásio Passes Away","resumo":"Renowned physician and neuroscientist António Damásio has passed away, leaving an invaluable legacy for world and Portuguese science. His research revolutionized the understanding of the human mind, emotions, and consciousness. The loss is deeply felt in the international scientific community, marking the end of an era of major discoveries.","link":"https://www.jornaldenegocios.pt/economia/detalhe/morreu-o-medico-e-neurologista-antonio-damasio","categoria":"SCIENCE","lang":"en"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"NASA Spacecraft Captures Bear-Shaped Geological Formation on Mars","resumo":"Images captured by NASA's space probe revealed an impressive structure on the surface of Mars that resembles the face of a bear. The formation is composed of circular fractures in the ground outlining the head, along with craters that form the eyes and snout. Scientists explain that the phenomenon is the result of volcanic activity and the accumulation of sedimentary deposits over eras. The record quickly went viral and sparked public interest in planetary geology.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/sonda-da-nasa-registra-formacao-em-marte-com-formato-de-urso-veja-imagem.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"Denver7","pais":"United States","titulo":"Douglas County Sheriff's Office Launches New Drone Technology","resumo":"A new fleet of first-responder drones has been officially integrated into police operations in Douglas County. The technology aims to accelerate response times to incidents and ensure greater safety for officers in the field. The initiative marks a major advancement in the use of autonomous tools in public safety.","link":"https://www.denver7.com/news/local-news/in-your-community/dougco/douglas-county-sheriffs-office-launches-new-drone-first-responder-technology","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"Four Swiss Students Cover Glacier with 200 m² of Sheep's Wool, Reducing Melting by Over 50% in 3 Months","resumo":"Students in Switzerland developed an innovative and sustainable method to combat the retreat of alpine glaciers during the warmer months. By covering a significant area of ice with sheep's wool blankets, they managed to cut melting by half. The ecological initiative gained global attention as a viable solution for environmental preservation.","link":"https://www.science-et-vie.com/nature-et-environnement/quatre-suisses-recouvrent-glacier-de-200-mc2b2-de-laine-de-mouton-et-decouvrent-quils-ont-ralenti-sa-fonte-de-plus-de-cinquante-en-trois-mois-262145.html","categoria":"SCIENCE","lang":"en"},{"fonte":"AFP.com","pais":"England","titulo":"King Charles III States That New Technologies Must Not 'Eclipse' Our Humanity","resumo":"In a recent speech, King Charles III warned about the dangers of unchecked technological advancement over human relations. He emphasized that innovations must serve society without compromising essential values and empathy. The statement sparked important debates on ethics and the regulatory role of technology in the future.","link":"https://www.afp.com/de/node/3859575","categoria":"SOCIETY","lang":"en"},{"fonte":"Alfa y Omega","pais":"Spain","titulo":"Defense Expert at World Day of Peace: 'The Availability of AI Can Increase Conflicts'","resumo":"During the World Day of Peace, a defense expert warned about the dangers associated with the proliferation of artificial intelligence systems. According to the expert, easy access to these advanced technologies can exacerbate geopolitical tensions and increase global conflicts. The discussion emphasizes the urgency of rigorous international regulations for the military use of AI. The appeal highlights the need to balance technological innovation with global security and peace.","link":"https://alfayomega.es/experto-en-defensa-la-disponibilidad-de-la-ia-puede-aumentar-los-conflictos/","categoria":"SCIENCE","lang":"en"},{"fonte":"PZ-news.de","pais":"Germany","titulo":"Fuel Prices Skyrocket at Midnight","resumo":"Prices at German gas stations registered a sudden surge right at midnight, reflecting changes in tax and subsidy policies. The shift caught many drivers by surprise on the roads and generated long lines in various regions of the country. The immediate financial impact raises concerns over the cost of living at the start of this period.","link":"https://www.pz-news.de/wirtschaft/wirtschaft-weltweit_artikel,-Spritpreise-springen-um-Mitternacht-_arid,2384317.html","categoria":"ECONOMY","lang":"en"},{"fonte":"CNET Japan","pais":"Japan","titulo":"US Government Bans Use of P-256 Encryption Technology Starting on the 28th, Bringing Deadline Forward by 8 Years","resumo":"The U.S. government announced a ban on the use of traditional cryptographic standards, such as P-256, starting in 2028. The measure was brought forward by eight years due to rapid advancements in quantum computing. The decision forces agencies and technology partners to migrate to more secure systems. The change redefines global standards for information security and cyberspace.","link":"https://japan.cnet.com/article/35257184/","categoria":"SECURITY","lang":"en"},{"fonte":"新京报","pais":"China","titulo":"Looking Ahead to 2027: Integrated Innovation Capacity is Key in the AI Era","resumo":"Experts discuss the directions of the medical and technological sectors in the face of transformations brought by artificial intelligence. The ability to integrate new technologies has become the main competitive differentiator in today's market. The scenario demands rapid adaptation by companies to maintain leadership.","link":"https://www.bjnews.com.cn/detail/1798779220168475.html","categoria":"INNOVATION","lang":"en"},{"fonte":"The Hindu","pais":"India","titulo":"New RBI Rules Effective January 1: Key Changes for Bank Customers and Borrowers","resumo":"The Reserve Bank of India announced new regulatory guidelines taking effect at the beginning of the year, directly impacting customers and borrowers. The measures aim to increase transparency in financial transactions and protect consumer rights within the banking system. These changes will require institutions to adapt their processes and customer service systems.","link":"https://www.thehindu.com/business/Economy/new-rbi-rules-from-january-1-key-changes-for-bank-customers-and-borrowers/article71877827.ece","categoria":"FINANCE","lang":"en"},{"fonte":"LUSA","pais":"Portugal","titulo":"Whoop Now Detects Strength Training Exercises","resumo":"The popular smart wearable Whoop announced a significant update focused on monitoring intense physical activities. The new feature allows users to detect and quantify strength exercises with greater precision. As a result, wearable technology strengthens its role in the detailed tracking of performance and health.","link":"https://sapo.pt/artigo/whoop-passa-a-detetar-exercicios-de-forca-6b36ef2f8a37cc8e25ecdfde","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Portal Amazônia","pais":"Brazil","titulo":"Brazil and China establish science and technology partnership to protect the Amazon","resumo":"Brazil and China have signed a cooperation agreement focused on developing technologies applied to the preservation of the Amazon ecosystem. The initiative provides for the joint use of monitoring satellites, remote sensors, and artificial intelligence to combat illegal deforestation. In addition, researchers from both countries will work on collecting climate data to predict extreme events in the region. The project strengthens bilateral relations with a direct commitment to global sustainability.","link":"https://portalamazonia.com/economia/brasil-china-ciencia-amazonia/","categoria":"SCIENCE","lang":"en"},{"fonte":"Mashable","pais":"United States","titulo":"Microsoft AI chief's predictions for 2027 sound like science fiction","resumo":"Microsoft's head of artificial intelligence has released bold predictions about the technological future up to 2027. The projections address profound transformations reminiscent of classic sci-fi scenarios. Experts are debating the feasibility and impact of these innovations on global daily life.","link":"https://mashable.com/tech/microsoft-ceo-mustafa-suleyman-ai-predictions-2027","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Actu.fr","pais":"France","titulo":"Yes, the Vikings went to America, and science revealed exactly when","resumo":"Researchers used advanced scientific dating techniques to confirm the exact period of Viking presence on the American continent. Tree-ring analysis made it possible to determine the precise year of Norse constructions in the territory. This discovery puts to rest long-standing historical debates regarding the first transatlantic voyages.","link":"https://actu.fr/histoire-patrimoine/personnages-historiques/oui-les-vikings-sont-alles-en-amerique-et-on-sait-exactement-quand-grace-a-la-science_65191995.html","categoria":"SCIENCE","lang":"en"},{"fonte":"Legal 500","pais":"United Kingdom","titulo":"Advanced Media and Technology Law Blog","resumo":"A new legal content platform focused on media and technology law has been launched to discuss modern regulations. The space analyzes the impact of digital innovations on existing laws and discusses the legal challenges faced by companies in the sector. The initiative is crucial for professionals navigating the intersection of innovation and legal compliance.","link":"https://www.legal500.com/intelligence/united-states/media-telecoms-it-entertainment/advanced-media-and-technology-law-blog","categoria":"LAW","lang":"en"},{"fonte":"Revista Semana","pais":"Spain","titulo":"Want to keep your New Year's resolutions? Technology has tools that could help you achieve it","resumo":"With the arrival of the New Year, many people seek to achieve challenging personal and professional goals. Current technology offers a wide range of apps and devices designed to optimize habits and monitor daily progress. Artificial intelligence and productivity tools have become fundamental allies to maintain focus and discipline. The article explores how to integrate these digital innovations into daily life to ensure success with resolutions.","link":"https://www.semana.com/tecnologia/articulo/quiere-cumplir-sus-propositos-de-ano-nuevo-la-tecnologia-tiene-herramientas-que-podrian-ayudarle-a-lograrlo/202633/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"PZ-news.de","pais":"Germany","titulo":"CSU demands automatic compensation for bracket creep","resumo":"The CSU party in Germany has introduced new political demands aimed at protecting citizens' income against the effects of inflation. The proposed automatic compensation aims to prevent nominal wage increases from being wiped out by higher tax brackets. The discussion promises to drive economic and legislative debates in the German political landscape in the coming months.","link":"https://www.pz-news.de/politik_artikel,-CSU-fordert-automatischen-Ausgleich-der-kalten-Progression-_arid,2384318.html","categoria":"POLITICS","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"Kyushu University venture software technology supports artificial satellite operations... 'I want to expand business with an international outlook'","resumo":"An innovative startup originating from Kyushu University has developed fundamental software for satellite control. The technology optimizes operational precision and space engineering monitoring. With success in the domestic market, the company now plans to expand its operations to the international stage. The milestone reinforces Japan's potential in the commercial aerospace sector.","link":"https://news.yahoo.co.jp/articles/208f3b32260eac3b0f63fb79076551edb5721369","categoria":"INNOVATION","lang":"en"},{"fonte":"东方财富","pais":"China","titulo":"Anthropic CTO announces complete overhaul of supplier partnerships","resumo":"The leadership of the artificial intelligence company has confirmed a comprehensive audit of its supply chain. The measure seeks to optimize the security and efficiency of global technology operations. The impact of this decision is expected to ripple across the entire AI ecosystem.","link":"https://finance.eastmoney.com/a/202701013969817426.html","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Whispers in the Corridors","pais":"India","titulo":"Virendra Kumar Yadav is appointed Director of the Centre for Advanced Maintenance Technology","resumo":"Virendra Kumar Yadav has officially taken office as Director at the Centre for Advanced Maintenance Technology in India. His leadership will be fundamental in driving engineering projects, predictive maintenance, and technical modernization. The appointment promises to bring new strategic guidelines to optimize public sector industrial processes.","link":"https://whispersinthecorridors.com/news/virendra-kumar-yadav-posted-as-director-centre-for-advanced-maintenance-technology","categoria":"APPOINTMENTS","lang":"en"},{"fonte":"Portugal no Mundo","pais":"Portugal","titulo":"University of Coimbra develops technology to reduce suffering for adults with autism","resumo":"Researchers at the University of Coimbra have created a new technological solution aimed at improving the quality of life for autistic adults. The tool focuses on reducing stressful stimuli and supporting patients' daily well-being. The project highlights Portugal's prominent role in innovation applied to health and social inclusion.","link":"https://bomdia.eu/universidade-de-coimbra-desenvolve-tecnologia-para-reduzir-sofrimento-de-adultos-com-autismo/","categoria":"SCIENCE","lang":"en"},{"fonte":"Times Brasil | CNBC","pais":"Brazil","titulo":"Sony alters PlayStation privacy policy regarding the use of artificial intelligence","resumo":"Sony has announced a major update to the terms and privacy policies of the PlayStation network regarding the use of AI. The change clarifies how players' voice, text, and interaction data can be processed by intelligent security and moderation systems. The measure aims to combat toxic behavior and optimize real-time assistance during online matches. Transparency in the update seeks to reassure the community regarding the protection of their personal information.","link":"https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/sony-altera-a-politica-de-privacidade-do-playstation/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"El Planeta","pais":"United States","titulo":"CES 2027: dates, speakers, and which gadgets to expect in Las Vegas","resumo":"The 2027 edition of CES, the world's largest tech trade show, already has set dates and promises major news in Las Vegas. The event will bring together global leaders to showcase the market's most innovative gadgets. Expectations revolve around advances in AI, mobility, and consumer electronics.","link":"https://elplaneta.com/2026/12/31/tecnologia/ces-2027-que-esperar-feria-tecnologia-las-vegas-6-enero-precios-memoria/","categoria":"EVENTS","lang":"en"},{"fonte":"RTL","pais":"France","titulo":"Financial motivation rather than political: FrenchBreaches co-founder reveals hacker's goal in cyberattacks","resumo":"Digital security experts point out that recent cyberattacks against French institutions were primarily motivated by financial profit. Statements from sources linked to the sector clarify that the intruders prioritized monetary gain over political ideologies. The case reinforces the vulnerability of strategic bodies in the face of organized cybercrime.","link":"https://www.rtl.fr/actu/sciences-tech/une-motivation-plus-financiere-que-politique-ou-ideologique-sur-rtl-sebastien-latombe-cofondateur-de-frenchbreaches-revele-l-objectif-du-hacker-derriere-les-cyberattaques-d-instituts-francais-7900712224","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Información","pais":"Spain","titulo":"The Alicante secret behind Cristina Pedroche's dress: Alcoy technology to illuminate the New Year's countdown","resumo":"Cristina Pedroche's traditional and highly anticipated New Year's Eve dress featured cutting-edge technological innovation developed in Alcoy. The garment incorporated advanced lighting systems that impressed viewers during the countdown. This fusion of haute couture and Spanish engineering highlights the creative potential of the region. The project demonstrates how technology can transform traditional garments into true visual spectacles.","link":"https://www.informacion.es/alcoy/2027/01/01/secreto-alicantino-vestido-cristina-pedroche-137966711.html","categoria":"TRENDING","lang":"en"},{"fonte":"SZ.de","pais":"Germany","titulo":"Gambling - New Year's Lottery: First millionaire of 2027 is confirmed","resumo":"The traditional New Year's lottery in Germany has already crowned its first major millionaire for 2027, generating widespread public enthusiasm. The draw, which attracts millions of hopeful bettors across the country, marks the festive start of the prize calendar. Historically, events of this magnitude drive the betting market and create expectations of prosperity.","link":"https://www.sueddeutsche.de/wirtschaft/gluecksspiel-silvesterlotterie-erster-millionaer-2027-steht-fest-dpa.urn-newsml-dpa-com-20090101-261231-930-225018","categoria":"SOCIETY","lang":"en"},{"fonte":"朝日新聞","pais":"Japan","titulo":"'What is made breaks': Young engineers explore sustainable water infrastructure in Noto","resumo":"Young engineers have launched an innovative water infrastructure project on the Noto Peninsula following seismic tremors. The focus of the work is to develop durable and sustainable solutions for vulnerable communities. The initiative combines practical field testing with new high-strength materials. The effort seeks to prevent catastrophic failures in future climate or geological crises.","link":"https://www.asahi.com/articles/ASVDX2CT2VDXUTFL02XM.html","categoria":"SCIENCE","lang":"en"},{"fonte":"21财经","pais":"China","titulo":"Protecting Silk Road artifacts with AI and 3D technology","resumo":"An academic team from Guangdong province won a national award for applying advanced technologies to cultural preservation. The project uses artificial intelligence and three-dimensional scanning to digitize historical heritage. The initiative demonstrates the potential of technology in safeguarding history.","link":"https://m.21jingji.com/article/20270101/herald/3f7a5efde5620e27c8ec1b0b31c8e82e.html","categoria":"SCIENCE","lang":"en"},{"fonte":"ANI News","pais":"India","titulo":"Chinese spokesperson pays tribute to Admiral Zheng He and highlights Chinese fishing nets in Kochi","resumo":"A Chinese government spokesperson highlighted the historical significance of a traditional technology rooted in India, specifically the Chinese fishing nets in Fort Kochi. The statement underscores enduring cultural ties and the historical exchange of maritime knowledge between the two Asian nations. The event generated significant traction in local trending topics regarding heritage.","link":"https://www.aninews.in/news/world/asia/8220one-humble-technology-took-lasting-root8221-chinese-spokesperson-pays-tribute-to-ming-admiral-zheng-he-highlights-the-chinese-fishing-net-in-fort-kochi20270101105252/","categoria":"CULTURE","lang":"en"},{"fonte":"welectric.pt","pais":"Portugal","titulo":"CIIMAR releases technology to prevent the loss of fishing nets","resumo":"CIIMAR has introduced a technological innovation aimed at combating the discarding and loss of fishing nets in the oceans. The tool helps locate and retrieve lost equipment, mitigating negative impacts on marine life. The initiative reinforces the importance of technology in environmental preservation and ocean sustainability.","link":"https://welectric.pt/2026/12/31/ciimar-disponibiliza-tecnologia-para-prevenir-a-perda-de-redes-de-pesca/","categoria":"SCIENCE","lang":"en"},{"fonte":"Folha de S.Paulo","pais":"Brazil","titulo":"António Damásio, internationally renowned Portuguese neuroscientist, passes away","resumo":"Renowned Portuguese neuroscientist António Damásio has passed away, widely regarded as one of the world's leading authorities on the study of the mind and brain. His research revolutionized the understanding of the role of emotions in decision-making and human consciousness. Author of acclaimed works such as Descartes' Error, he influenced generations of scientists, philosophers, and psychologists around the globe. Damásio's enduring legacy remains a fundamental pillar for contemporary neuroscience.","link":"https://www1.folha.uol.com.br/ciencia/2026/12/morre-o-portugues-antonio-damasio-referencia-mundial-da-neurociencia.shtml","categoria":"SCIENCE","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
