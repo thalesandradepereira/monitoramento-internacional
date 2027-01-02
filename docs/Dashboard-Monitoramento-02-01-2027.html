@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'nonce-+jct6DCylsH9v0mmoKSTxgqy'; script-src 'nonce-+jct6DCylsH9v0mmoKSTxgqy'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoramento Mídia Internacional | Global Media Monitoring</title>
+  <style nonce="+jct6DCylsH9v0mmoKSTxgqy">
+    :root {
+      --bg-main: #0B0F19;
+      --bg-panel: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-hover: #FDE047;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 400px);
+    }
+    header {
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-img {
+      height: 48px; /* Altura ajustável do logo */
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Caso não seja transparente */
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .logo-text .title-light,
+    .logo-text .title-separator {
+      color: #fff;
+    }
+    .logo-text .title-accent {
+      color: var(--accent);
+    }
+    .date-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .container {
+      padding: 2rem 5%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .filters {
+      flex: 0 0 300px;
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 6rem;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    select option {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    .results {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .results-count {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .category {
+      color: var(--accent);
+    }
+    .country {
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 1rem 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .card-summary ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .card-summary li {
+      margin-bottom: 0.25rem;
+    }
+    .card-footer {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+    }
+    .read-more {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .read-more:hover {
+      color: var(--accent-hover);
+    }
+    .source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .btn-clear {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-clear:hover {
+      background: var(--accent);
+      color: var(--bg-main);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Simple CSS reset/scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-panel); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .filters {
+        flex: none;
+        width: 100%;
+        position: static;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.jpg" alt="TAP Logo" class="logo-img">
+    <div class="logo-text" aria-label="Monitoramento Mídia Internacional | Global Media Monitoring"><span class="title-light">Monitoramento Mídia</span><span class="title-accent">Internacional</span><span class="title-separator">|</span><span class="title-light">Global Media</span><span class="title-accent">Monitoring</span></div>
+  </div>
+  <div class="date-badge">02/01/2027</div>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <div class="filter-group">
+      <label for="search">Busca / Search</label>
+      <input type="text" id="search" placeholder="Palavra-chave...">
+    </div>
+    
+    <div class="filter-group">
+      <label for="lang">Idioma / Language</label>
+      <select id="lang">
+        <option value="pt">Português (PT-BR)</option>
+        <option value="en">English (US)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="country">País / Country</label>
+      <select id="country">
+        <option value="all">Todos / All</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Categoria / Category</label>
+      <select id="category">
+        <option value="all">Todas / All</option>
+      </select>
+    </div>
+    
+    <button id="clear-filters" class="btn-clear">Limpar / Clear</button>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <h2 class="results-title">Resultados</h2>
+      <span class="results-count" id="count">0 notícias</span>
+    </div>
+    <div class="news-grid" id="grid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<script nonce="+jct6DCylsH9v0mmoKSTxgqy">
+  // Injeta os dados originais no frontend
+  const data = [{"fonte":"Mundo Conectado","pais":"Brasil","titulo":"Nova tecnologia promete notebooks mais finos sem ventoinhas","resumo":"A indústria de hardware avança com soluções inovadoras de resfriamento para computadores pessoais. Uma nova tecnologia de refrigeração sem ventoinhas promete revolucionar o design dos notebooks, tornando-os significativamente mais finos e silenciosos. A inovação impacta diretamente a eficiência energética e a mobilidade dos novos dispositivos no mercado.","link":"https://www.mundoconectado.com.br/notebooks/airjet-mini-g3-notebooks-finos-sem-ventoinhas-ces-2027/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Reuters","pais":"Estados Unidos","titulo":"EUA e Israel atacam o Irã em grande escalada de guerra de 10 meses","resumo":"Os Estados Unidos e Israel realizaram ataques coordenados contra alvos no Irã, representando uma escalada significativa no conflito militar de dez meses. A ação militar gera forte tensão geopolítica global e levanta preocupações sobre a estabilidade no Oriente Médio. Mercados internacionais e analistas monitoram de perto os desdobramentos e os impactos econômicos e diplomáticos desse confronto.","link":"https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/","categoria":"GEOPOLÍTICA","lang":"pt"},{"fonte":"Science et vie","pais":"França","titulo":"Em 2012, uma nova espécie de inseto foi descrita graças à foto de um amador publicada no Flickr","resumo":"Em 2012, a descoberta da espécie de crisopídeo Semachrysa jade marcou um feito inédito para a ciência moderna ao ser identificada inicialmente por meio de uma fotografia compartilhada no Flickr. Um fotógrafo amador registrou o inseto na Malásia e postou a imagem online, chamando a atenção de um entomologista. Após a coleta de um espécime físico para confirmação, a espécie foi formalmente descrita e catalogada. O caso destacou o papel fundamental da ciência cidadã e das redes sociais na identificação de novas biodiversidades pelo mundo.","link":"https://www.science-et-vie.com/nature-et-environnement/animaux/2012-nouvelle-espece-insecte-a-ete-decrite-grace-a-la-photo-dun-amateur-publiee-sur-flickr-264421.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Guardian","pais":"Inglaterra","titulo":"Mercados de eletrônicos de segunda mão bombaram em 2026 com a disparada dos preços dos dispositivos","resumo":"Em 2026, o mercado de eletrônicos de segunda mão registrou um crescimento vertiginoso impulsionado pela alta expressiva nos preços dos dispositivos novos. Consumidores em todo o mundo passaram a buscar alternativas mais acessíveis para atualizar seus smartphones, computadores e outros gadgets. Esse movimento fortaleceu a economia circular e forçou grandes fabricantes a revisarem suas estratégias de revenda e suporte para acompanhar o novo comportamento do consumidor.","link":"https://www.theguardian.com/technology/2027/jan/01/used-smartphones-secondhand-electronics","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Industry Talks","pais":"Espanha","titulo":"Membranas industriais e osmose reversa: a tecnologia que permite reutilizar a água e reduzir o consumo industrial","resumo":"A aplicação de membranas industriais e sistemas de osmose reversa está revolucionando a gestão hídrica no setor fabril. Essa tecnologia possibilita a purificação avançada do efluente, garantindo o reuso da água em processos de alta exigência. Além de diminuir drasticamente o consumo de recursos naturais, a medida reduz os custos operacionais das empresas. O impacto ambiental positivo posiciona essa inovação como um elemento essencial para a sustentabilidade industrial nos próximos anos.","link":"https://industrytalks.es/membranas-industriales-y-osmosis-inversa-la-tecnologia-que-permite-reutilizar-el-agua-y-reducir-el-consumo-industrial/","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"Yahoo!ニュース","pais":"Japão","titulo":"Expectativas locais para a recuperação do Ikanago: acordo de tecnologia de criação entre a Cooperativa Pesqueria de Akashiura e a Kawasaki Heavy Industries. A iniciativa ocorre ao redor do Porto de Akashi.","resumo":"A cooperativa de pesca local uniu forças com a Kawasaki Heavy Industries para desenvolver tecnologias de criação e recuperação da espécie de peixe ikanago. O projeto visa revitalizar a economia pesqueira da região ao redor do Porto de Akashi. A iniciativa representa uma fusão inovadora entre a biologia marinha e a engenharia industrial moderna.","link":"https://news.yahoo.co.jp/articles/9817dfa5507ca610655d2dfb00ad67f8a454bdc3","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"证券之星","pais":"China","titulo":"Criadores de conteúdo científico do Xiaohongshu participam do discurso de Ano Novo da Academia Chinesa de Ciências","resumo":"Três criadores populares da plataforma Xiaohongshu marcaram presença no evento científico de fim de ano da Academia Chinesa de Ciências de 2027. A iniciativa destaca a crescente importância da divulgação científica nas redes sociais e o engajamento do público jovem com temas de tecnologia. O evento reforça a ponte entre a comunidade acadêmica e as novas gerações por meio de formatos digitais inovadores.","link":"https://finance.stockstar.com/SS2027010200001501.shtml","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"The Hans India","pais":"Índia","titulo":"Festival Internacional de Ciência da Índia de 2026 explorará oportunidades emergentes","resumo":"O evento visa reunir cientistas, pesquisadores e entusiastas para debater as inovações que moldarão o futuro do país. A iniciativa busca incentivar o desenvolvimento tecnológico e a cooperação científica em setores estratégicos. O festival servirá como uma plataforma crucial para destacar o avanço da Índia no cenário global de pesquisa.","link":"https://www.thehansindia.com/business/india-international-science-festival-2026-to-explore-emerging-opportunities-1158646","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Público","pais":"Portugal","titulo":"Nova ferramenta de inteligência artificial detecta inflamação oculta associada ao risco de ataque cardíaco","resumo":"Uma nova ferramenta baseada em inteligência artificial foi desenvolvida para identificar inflamações ocultas no organismo que podem indicar riscos elevados de ataques cardíacos. A tecnologia promete revolucionar a cardiologia preventiva ao permitir diagnósticos mais precoces e precisos. Com isso, médicos poderão intervir antes que eventos cardiovasculares graves ocorram nos pacientes.","link":"https://www.publico.pt/2027/01/01/ciencia/noticia/nova-ferramenta-ia-detecta-inflamacao-oculta-associada-risco-ataque-cardiaco-2199806","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Repórter MT","pais":"Brasil","titulo":"Governo investe R$ 6,8 milhões em tecnologia para desbloquear celulares e acessar dados de iPhones","resumo":"O governo federal destinou R$ 6,8 milhões para a aquisição de ferramentas avançadas de perícia digital. O objetivo é capacitar órgãos de segurança na extração de dados e desbloqueio de dispositivos móveis como iPhones. A medida busca fortalecer investigações criminais e combater o crime organizado com auxílio tecnológico.","link":"https://www.reportermt.com.br/noticias/governo-investe-r-68-milhoes-em-tecnologia-para-desbloquear-celulares-e-acessar-dados-de-iphones","categoria":"SEGURANÇA DIGITAL","lang":"pt"},{"fonte":"OrangeSlices AI","pais":"Estados Unidos","titulo":"JV de FedTec Reply e Prudent Technology ganha contrato de US$ 11 mi dos Fuzileiros Navais","resumo":"A joint venture formada pelas empresas FedTec Reply e Prudent Technology superou 11 concorrentes para obter um contrato de 11 milhões de dólares. O projeto fornecerá suporte ao sistema MCRTAMS do Comando de Educação e Treinamento do Corpo de Fuzileiros Navais dos EUA. A conquista reforça a presença das empresas no setor de tecnologia militar e defesa governamental.","link":"https://orangeslices.ai/fedtec-reply-and-prudent-technology-jv-beats-out-11-to-win-11m-marine-corps-tecom-mcrtams-task/","categoria":"TECNOLOGIA MILITAR","lang":"pt"},{"fonte":"tv5monde","pais":"França","titulo":"Sistemas informáticos da Michelin são atingidos por um ataque cibernético","resumo":"A gigante fabricante de pneus Michelin confirmou ter sido vítima de um severo ataque cibernético que afetou parte de seus sistemas informáticos globais. As equipes de TI e segurança digital da empresa foram prontamente acionadas para conter o incidente e isolar a rede afetada. Até o momento, investigações estão em andamento para avaliar o impacto total e verificar se houve vazamento de dados confidenciais. A companhia segue trabalhando na restauração segura de suas operações computacionais.","link":"https://information.tv5monde.com/economie/les-systemes-informatiques-de-michelin-touches-par-une-cyberattaque-2850959","categoria":"CIBERSEGURANÇA","lang":"pt"},{"fonte":"Noroeste Madrid","pais":"Espanha","titulo":"O G6 da ciência europeia faz um apelo para proteger a pesquisa astronômica contra as megaconstelações de satélites","resumo":"As principais instituições científicas da Europa, reunidas no grupo G6, emitiram um alerta sobre os perigos do avanço descontrolado de satélites comerciais em órbita baixa. A poluição luminosa e as interferências de rádio geradas por essas megaconstelações ameaçam inviabilizar observações astronômicas vitais. Os pesquisadores exigem regulamentações internacionais mais rígidas para preservar a observação do universo. A iniciativa busca equilibrar o avanço da conectividade global com a preservação da ciência espacial essencial.","link":"https://www.noroestemadrid.com/2027/01/el-g6-de-la-ciencia-europea-hace-un-llamamiento-para-proteger-la-investigacion-astronomica-frente-a-las-megaconstelaciones-de-satelites/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"中日BIZナビ","pais":"Japão","titulo":"Tecnologia de Aichi 'para prosperar com o envelhecimento e descarbonização': as recomendações de Jacques Attali são disponibilizadas gratuitamente pela província.","resumo":"O renomado pensador Jacques Attali apresentou propostas estratégicas para que a província de Aichi utilize sua base tecnológica no combate aos desafios do envelhecimento populacional e da descarbonização. O governo provincial disponibilizou o conteúdo do relatório de forma totalmente gratuita para o público. A medida busca inspirar novas indústrias sustentáveis e soluções focadas na longevidade.","link":"https://biz.chunichi.co.jp/news/article/10/135414/36/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Bloomberg Línea","pais":"China","titulo":"Caminhões elétricos: a tecnologia de troca de baterias que a China impulsiona globalmente","resumo":"A China está liderando a expansão global da tecnologia de troca rápida de baterias voltada para o setor de caminhões elétricos pesados. Essa inovação visa solucionar os gargalos tradicionais de tempo de recarga e autonomia na logística rodoviária de grande escala. Especialistas apontam que a medida fortalece a competitividade da indústria chinesa e acelera a descarbonização do transporte de cargas mundialmente.","link":"https://www.bloomberglinea.com/tecnologia/innovacion/camiones-electricos-la-tecnologia-de-intercambio-de-baterias-que-china-impulsa-y-busca-expandir-a-todo-el-mundo/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"The Indian Express","pais":"Índia","titulo":"O WhatsApp pode ler suas conversas? Eis o que um novo estudo descobriu","resumo":"Uma nova pesquisa analisou os protocolos de privacidade e criptografia do aplicativo de mensagens mais popular do mundo. O estudo traz luz sobre como os dados dos usuários são processados e quais são os limites reais da segurança digital na plataforma. A revelação gera debates importantes sobre a proteção de dados pessoais e a confiança dos usuários na tecnologia atual.","link":"https://indianexpress.com/article/technology/can-whatsapp-read-your-chats-11030272/","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"LUSA","pais":"Portugal","titulo":"Tecnologia da Universidade de Coimbra para autismo será testada em ensaio clínico europeu","resumo":"Desenvolvida em Portugal, uma tecnologia inovadora voltada para a redução do sofrimento sensorial em adultos com autismo avança para uma nova fase. O projeto será testado em um importante ensaio clínico de âmbito europeu para validar sua eficácia. A iniciativa destaca a capacidade científica nacional no desenvolvimento de soluções inclusivas e de impacto social.","link":"https://sapo.pt/artigo/tecnologia-desenvolvida-pela-universidade-de-coimbra-para-reduzir-o-sofrimento-sensorial-de-adultos-com-autismo-vai-ser-testada-em-ensaio-clinico-europeu-6b379efe4ecad1b7e52d2cb3","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Portal Lago Sul","pais":"Brasil","titulo":"IA e tecnologia impulsionam mercado de trabalho e devem criar 217 milhões de vagas até 2032","resumo":"A transformação digital promovida pela inteligência artificial está remodelando o mercado de trabalho global. Estudo aponta a criação potencial de 217 milhões de novos postos de trabalho focados em habilidades tecnológicas nos próximos anos. Essa mudança exige requalificação profissional massiva para atender às demandas de novas indústrias emergentes.","link":"https://lagosul.com.br/ia-e-tecnologia-impulsionam-mercado-de-trabalho-e-devem-criar-217-milhoes-de-novas-vagas-ate-2032/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"cadernomercado.com.br","pais":"Estados Unidos","titulo":"Gastos em inteligência artificial farão cinco big techs superarem S\u0026P 500","resumo":"Os investimentos massivos em infraestrutura e desenvolvimento de inteligência artificial estão impulsionando o crescimento financeiro das cinco maiores empresas de tecnologia do mundo. Estimativas indicam que o retorno gerado por essas soluções fará com que o desempenho dessas corporações supere o índice S\u0026P 500. O cenário evidencia o papel central da IA como o principal motor econômico e de inovação do mercado corporativo atual.","link":"https://cadernomercado.com.br/tecnologia-e-inovacao/gastos-com-ia-devem-fazer-cinco-big-techs-superarem-o-restante-do-sp-500/","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"El Cierre Digital","pais":"Espanha","titulo":"O que espera a economia mundial em 2027: O risco de uma bolha de IA e a chegada de Hernández de Cos ao BCE","resumo":"Analistas econômicos alertam para potenciais turbulências financeiras até 2027 decorrentes dos investimentos massivos no setor de inteligência artificial. O alto custo de infraestrutura e a incerteza sobre o retorno financeiro geram receios de uma bolha especulativa no mercado de tecnologia. Simultaneamente, mudanças operacionais no Banco Central Europeu prometem moldar as políticas monetárias diante deste cenário instável. O alinhamento entre regulação financeira e inovação tecnológica será decisivo para mitigar riscos globais.","link":"https://elcierredigital.com/economia/que-le-espera-economia-2027-cuba-riesgo-burbuja-ia-llegada-hernandez-de-cos-bce","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"Quantum Zeitgeist","pais":"Japão","titulo":"Instituto de Ciência e Tecnologia de Okinawa do Japão conecta a gravidade ao modelo SYK","resumo":"Pesquisadores do prestigiado Instituto de Ciência e Tecnologia de Okinawa alcançaram um marco importante ao conectar a força da gravidade com o modelo teórico SYK. O estudo oferece novas perspectivas para a compreensão da gravidade quântica e dos buracos negros. A descoberta fortalece a posição do Japão na vanguarda da física teórica e pesquisa científica global.","link":"https://quantumzeitgeist.com/okinawa-institute-science-technology-links-gravity-syk/","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"ThePaper.cn","pais":"China","titulo":"O grande plano do acadêmico nonagenário Wang Pinxian para atualizar a ciência do sistema terrestre","resumo":"Aos noventa anos, o renomado acadêmico chinês Wang Pinxian propôs um projeto ambicioso para revolucionar e atualizar os estudos do sistema terrestre. A iniciativa busca integrar diferentes disciplinas científicas para compreender melhor as complexas interações globais do planeta. O plano reflete o compromisso contínuo da China em fomentar pesquisas de ponta lideradas por cientistas seniores de alto renome.","link":"https://www.thepaper.cn/newsDetail_forward_34838071","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Moneycontrol.com","pais":"Índia","titulo":"RBI contratará chefes de inteligência artificial, cibersegurança e tecnologia diante do aumento de ameaças cibernéticas aos bancos","resumo":"O banco central da Índia decidiu reforçar drasticamente sua infraestrutura digital para combater o crescimento de crimes cibernéticos no setor financeiro. A medida inclui a contratação de especialistas de ponta focados em inteligência artificial e segurança da informação. Com essa estratégia, a instituição busca proteger o sistema bancário nacional contra ataques cada vez mais sofisticados.","link":"https://www.moneycontrol.com/banking/rbi-to-hire-ai-cybersecurity-and-technology-chiefs-amid-rising-cyber-threats-to-banks-article-14115124.html","categoria":"SEGURANÇA","lang":"pt"},{"fonte":"Forbes Portugal","pais":"Portugal","titulo":"Taiwan prevê crescimento de 13,6% em 2026 impulsionado pela procura global de tecnologia de IA","resumo":"A economia de Taiwan projeta um crescimento expressivo impulsionado principalmente pelo boom mundial da inteligência artificial. A alta demanda por semicondutores e soluções tecnológicas avançadas consolida o país como peça central na cadeia de suprimentos global. Esse cenário reflete a forte expansão do setor tecnológico e seu impacto direto na economia internacional.","link":"https://www.forbespt.com/taiwan-devera-crescer-136-em-2026-procura-de-tecnologia-de-ia-e-o-motor-de-crescimento/","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"TI INSIDE Online","pais":"Brasil","titulo":"MadeiraMadeira estrutura infraestrutura de tecnologia para escalar IA e acelerar experimentação","resumo":"A gigante do setor de varejo de móveis modernizou sua arquitetura de dados para suportar modelos avançados de IA. A nova infraestrutura permite otimizar processos logísticos, personalizar a experiência do cliente e acelerar testes. A iniciativa posiciona a empresa como referência no uso prático de inteligência artificial no comércio eletrônico brasileiro.","link":"https://tiinside.com.br/01/01/2027/madeiramadeira-estrutura-infraestrutura-de-tecnologia-para-escalar-ia-e-acelerar-experimentacao/","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"TV Sim Brasil","pais":"Estados Unidos","titulo":"Hakeem Jeffries, futuro chefe da Câmara dos EUA, pede pausa na IA","resumo":"O líder democrata Hakeem Jeffries defendeu publicamente uma desaceleração no ritmo de avanço e implantação da inteligência artificial nos Estados Unidos. A declaração reflete a crescente preocupação dos legisladores em relação aos impactos socioeconômicos e aos riscos de segurança associados à tecnologia não regulamentada. O debate político sobre os limites éticos da IA ganha força no Congresso norte-americano.","link":"https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdllXRENYNmtra09LWTZLb3Q4RXRFbnlZaUczS0Q0ZXFlX2lwclFPTTJzLUx1UGtCZngtcmhCMFFzc2taNDBsN1p6ajRFLVFJLUp2QUw2emV6cUE1b2JRc3NhNndsZEt2MUh0NjFEc3ZzZHlMcGwxaW9GMl81eWcwcG52NmJtWlBtMUxiT0wybVRIeldXMTZlcGVGUFlmaHBsejAzQm50eFhYMzI5cjNmTk9UOWJ3UlNO?oc=5","categoria":"POLÍTICA","lang":"pt"},{"fonte":"El Mundo","pais":"Espanha","titulo":"Charlotte Eisner (Bolt): \"A tecnologia para carros autônomos está pronta e a situação melhoraria se houvesse uma regulamentação única na Europa\"","resumo":"A executiva da Bolt afirma que os sistemas de condução autônoma já atingiram a maturidade técnica necessária para a implantação comercial em larga escala. No entanto, a fragmentação regulatória entre os países europeus surge como o principal entrave para a expansão do serviço. A criação de uma legislação comunitária padronizada aceleraria a adoção de frotas autônomas e aumentaria a segurança viária na região. Essa padronização é vista como um passo crítico para posicionar a Europa na vanguarda da mobilidade inteligente.","link":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOU1xUHlSVDYxU2tKeEtEbl9CT2F1WlRfQTI0U2VKcmV3OUdIYllkdFZuQ3hHLU1vZXkxZDdaZEZOZmhpNzFNMS1vcjJHV21yQVFWSUF4TkNjXzZsejhaZ1hpMmh1b3ZINFhHWTVqbGhqclRjdjRYTVdBUXQ2UmpLN1A2X3J5NmlN0gGIAUFVX3lxTE5tWmJmNkZPTFpnMjFDa3RCVHNnc0t4SHktbEpKQTB4Wk1GX05lN296QjJ5VXE4ejc1RHAtbkpNeFRxSVFQMTZFblYyYUlrMmEyNWhPdXFDcVFKVTdGRGRaQTNKUW9xYkQycnZNS3ZXb19LeDkydUNjRlNpdDVLZERKU0RWZGxycmc?oc=5","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"北京日报","pais":"China","titulo":"Dados de celulares antigos podem ser realmente apagados? Nova norma nacional obrigatória esclarece","resumo":"Uma nova norma nacional obrigatória foi estabelecida na China para garantir a exclusão definitiva de dados pessoais em smartphones usados. A medida surge para proteger a privacidade dos consumidores no mercado de revenda de eletrônicos, que movimenta bilhões anualmente. Com diretrizes técnicas rigorosas, a regulação traz mais segurança e transparência para a comercialização de dispositivos móveis de segunda mão.","link":"https://mobile.bjd.com.cn/pages/article/detail?id=s6b3872b3e4b054cd15d0fb23\u0026columnId=5b16573ae4b02a9fe2d558f9","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"SAPO Mag","pais":"Portugal","titulo":"Novo SUV híbrido plug-in da Renault com tecnologia da Geely pode ser lançado na Europa","resumo":"O mercado automobilístico europeu aguarda a possível chegada do novo SUV híbrido plug-in da marca, que contará com tecnologias avançadas desenvolvidas em parceria com a Geely. O modelo promete unir eficiência energética, maior autonomia e inovação digital para atrair consumidores exigentes. A iniciativa reforça a tendência de colaborações estratégicas entre montadoras globais para o futuro da mobilidade.","link":"https://sapo.pt/artigo/renault-filante-podera-chegar-a-europa-como-suv-phev-com-tecnologia-da-geely-6b3779658a37cc8e25f438d4","categoria":"MERCADO","lang":"pt"},{"fonte":"Times Brasil | CNBC","pais":"Brasil","titulo":"iPhone 20 pode utilizar tecnologia produzida pela Samsung","resumo":"Rumores e relatórios da cadeia de suprimentos indicam uma aproximação estratégica entre a Apple e a Samsung. A gigante sul-coreana pode fornecer componentes essenciais e telas avançadas para as futuras gerações de smartphones da maçã. A parceria reforça a dependência mútua entre as duas líderes globais na corrida por inovação móvel.","link":"https://news.google.com/rss/articles/CBMisgFBVV95cUxPRnlNWGFYcEplS1lLMFFudTR0dUkwU0llQnR1ci1PY1JPLWNWSW1DWEllRjJhRTRWMWI0TlpMeG5USFV1TXJBMDVWQURJdXNkM2NoRXVZcGxIdzJQYzBGRWJqTW5jcUlwenNqTGxvQXR2ZEZRS3Z4cVhuekhORW5oeV9SU1c1empjQzJ0R3dEbFk4amJLN0dYaTlLWGRMNFZRTjFmcFJlNmRYQU05MjNuVDV3?oc=5","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"Phys.org","pais":"Estados Unidos","titulo":"Nova tecnologia de imagem identifica genes que moldam as raízes da soja","resumo":"Pesquisadores desenvolveram um sistema inovador de tecnologia de imagem capaz de mapear a estrutura genética responsável pelo crescimento das raízes da soja. A descoberta possibilita o desenvolvimento de cultivos mais resistentes à seca e com maior eficiência na absorção de nutrientes. O avanço científico promete revolucionar a biotecnologia agrícola e aumentar a produtividade sustentável no campo.","link":"https://phys.org/news/2026-12-imaging-technology-genes-soybean-roots.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"elDiario.es","pais":"Espanha","titulo":"A IA abandona sua zona de conforto: a euforia do mercado financeiro dá lugar ao risco por sua fatura bilionária","resumo":"O entusiasmo inicial do mercado de capitais com a inteligência artificial generativa está sendo confrontado pelos elevados custos de operação e infraestrutura. Investidores começam a questionar a rentabilidade real dos projetos frente a gastos bilionários com data centers e processadores de última geração. Esse ajuste de expectativas força as empresas de tecnologia a demonstrarem valor comercial palpável para além das promessas. A transição representa uma fase de maturação rigorosa para o ecossistema global de tecnologia.","link":"https://www.eldiario.es/economia/ia-abandona-espacio-confort-euforia-bursatil-cede-paso-riesgo-factura-billonaria_129_13762465.html","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Xerox e Kodak podem ressuscitar? Por que a tecnologia retrô está em alta na era da inteligência artificial","resumo":"Marcas clássicas como Xerox e Kodak estão experimentando um ressurgimento inesperado no interesse público durante a era da inteligência artificial. O fenômeno reflete uma tendência de valorização de tecnologias analógicas e retrô em um mundo cada vez mais digitalizado. Analistas apontam que essa busca por nostalgia e tangibilidade contrasta com o ritmo acelerado da automação moderna.","link":"https://www.thepaper.cn/newsDetail_forward_34827928","categoria":"TRENDING","lang":"pt"},{"fonte":"IT Forum","pais":"Brasil","titulo":"Tendências para a tecnologia corporativa em 2027: O que orientará o setor","resumo":"Especialistas do setor de TI mapearam as principais forças tecnológicas que moldarão as empresas até 2027. Temas como inteligência artificial autônoma, biossegurança digital e computação sustentável lideram as prioridades corporativas. O planejamento antecipado dessas tendências promete garantir vantagem competitiva e resiliência operacional para as organizações.","link":"https://itforum.com.br/governanca-ia-tendencias-2027/","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"Axios","pais":"Estados Unidos","titulo":"Perspectiva da IA para 2027 ditará o rumo de toda a economia","resumo":"Analistas apontam que as projeções para a inteligência artificial no ano de 2027 estarão intrinsecamente ligadas à saúde econômica global. A integração profunda do aprendizado de máquina em diversos setores industriais redefinirá a produtividade e os modelos de negócios vigentes. Com isso, o avanço tecnológico deixa de ser um nicho e passa a ser o indicador fundamental do crescimento macroeconômico.","link":"https://www.axios.com/2027/01/01/ai-economy-2027-outlook","categoria":"TENDÊNCIAS","lang":"pt"},{"fonte":"OkDiario","pais":"Espanha","titulo":"Táxis autônomos e baterias substituíveis, a tecnologia que nos espera em 2027","resumo":"O setor de transporte caminha para uma transformação profunda com a consolidação de veículos sem motorista e novos modelos de recarga rápida. A tecnologia de baterias substituíveis promete eliminar o tempo de espera em estações de carregamento, viabilizando frotas comerciais contínuas. Espera-se que até 2027 essas inovações redefinam a mobilidade urbana nas grandes metrópoles mundiais. O avanço combinado trará maior eficiência energética e custos operacionais reduzidos para o transporte público e privado.","link":"https://okdiario.com/tecnologia/tecnologia-2027-lanzamientos-esperados-retos-21500813","categoria":"INOVAÇÃO","lang":"pt"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Diário Econômico: Cerco externo não consegue impedir o avanço e a quebra de barreiras dos chips na China","resumo":"O jornal econômico oficial destacou que as restrições e o cerco tecnológico internacional não têm sido capazes de travar o avanço dos semicondutores chineses. A indústria local tem demonstrado resiliência impressionante ao alcançar sucessivas inovações e substituir gradualmente componentes estrangeiros. O cenário evidencia o fortalecimento da autossuficiência da China no setor crítico de chips e alta tecnologia.","link":"https://www.thepaper.cn/newsDetail_forward_34837412","categoria":"TECNOLOGIA","lang":"pt"},{"fonte":"maringaatual.com.br","pais":"Brasil","titulo":"Paraná consolida legado na ciência e amplia acesso às universidades estaduais","resumo":"O estado do Paraná reafirma sua posição de destaque no cenário científico nacional por meio de novos investimentos. A expansão de vagas e programas de incentivo à pesquisa nas universidades estaduais fortalece a formação acadêmica. A iniciativa visa impulsionar o desenvolvimento tecnológico regional e a produção de conhecimento científico de ponta.","link":"https://maringaatual.com.br/noticia/3090966/parana-consolida-legado-na-ciencia-e-amplia-acesso-as-universidades-estaduais","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Xataka","pais":"Espanha","titulo":"China já tem em pauta sua grande lei de IA: 81 artigos para controlar uma tecnologia estratégica","resumo":"O governo chinês apresentou um projeto legislativo abrangente composto por 81 artigos para regulamentar o desenvolvimento e uso da inteligência artificial. O texto foca no controle estatal sobre dados, segurança nacional e diretrizes éticas aplicadas a algoritmos avançados. A medida busca consolidar a liderança tecnológica do país enquanto impõe limites rígidos às empresas do setor. O impacto dessa legislação pode influenciar padrões regulatórios globais de IA nos próximos anos.","link":"https://www.xataka.com/robotica-e-ia/china-tiene-mesa-su-gran-ley-ia-81-articulos-para-controlar-tecnologia-estrategica","categoria":"INTELIGÊNCIA ARTIFICIAL","lang":"pt"},{"fonte":"O GLOBO","pais":"China","titulo":"Vendas da BYD fora da China ultrapassam 1,8 milhão de unidades pela primeira vez","resumo":"A montadora chinesa BYD atingiu um marco histórico ao superar a marca de 1,8 milhão de veículos vendidos no mercado internacional em um único período. Esse crescimento expressivo consolida a expansão global da marca e a preferência por seus veículos elétricos e híbridos em várias regiões. O resultado reforça a liderança da China na transformação verde da indústria automotiva em nível mundial.","link":"https://oglobo.globo.com/economia/noticia/2027/01/01/vendas-da-byd-fora-da-china-ultrapassam-18-milhao-de-unidades-pela-primeira-vez.ghtml","categoria":"MERCADO","lang":"pt"},{"fonte":"Valor Econômico","pais":"Brasil","titulo":"Calendário da inovação 2027: veja os principais eventos de tecnologia e negócios","resumo":"O setor de tecnologia e negócios já projeta os principais encontros e conferências globais previstos para 2027. O calendário reúne grandes feiras de inovação, fóruns de inteligência artificial e ecossistemas de startups. Esses eventos são fundamentais para impulsionar networking, atração de investimentos e apresentação de tecnologias disruptivas.","link":"https://valor.globo.com/inovacao/noticia/2027/01/01/calendario-da-inovacao-2027-veja-quais-sao-os-principais-eventos-de-tecnologia-e-negocios-deste-ano.ghtml","categoria":"EVENTOS","lang":"pt"},{"fonte":"Comunica GVA","pais":"Espanha","titulo":"Ivace+i Innovación financia pesquisa de tecnologia pioneira para recuperar couro a partir de bolsas e sapatos usados","resumo":"Uma iniciativa financiada na Espanha desenvolve um processo tecnológico inovador capaz de reciclar e regenerar materiais de couro pós-consumo. O projeto visa transformar resíduos de bolsas e calçados descartados em matéria-prima de alta qualidade para novas indústrias. A solução aborda os desafios da economia circular ao reduzir a pegada ecológica do setor de moda e manufatura. O avanço fortalece a pesquisa aplicada em biotecnologia e sustentabilidade de materiais.","link":"https://comunica.gva.es/va/detalle?id=419053970\u0026site=373432074","categoria":"SUSTENTABILIDADE","lang":"pt"},{"fonte":"中国科技网","pais":"China","titulo":"Tecnologia-chave da fonte de íons de feixe neutro de alto parâmetro da China alcança grande avanço","resumo":"Cientistas chineses anunciaram um avanço tecnológico crucial no desenvolvimento de fontes de íons de feixe neutro de alto parâmetro de fabricação nacional. Essa conquista representa um passo fundamental para o avanço de pesquisas avançadas em física de plasmas e energia de fusão controlada. O sucesso consolide a capacidade do país em dominar componentes altamente complexos para a infraestrutura científica do futuro.","link":"https://www.stdaily.com/web/gdxw/2027-01/01/content_639721.html","categoria":"CIÊNCIA","lang":"pt"},{"fonte":"Mundo Conectado","pais":"Brazil","titulo":"New technology promises thinner, fanless laptops","resumo":"The hardware industry is advancing with innovative cooling solutions for personal computers. A new fanless cooling technology promises to revolutionize laptop design, making them significantly thinner and quieter. The innovation directly impacts energy efficiency and the mobility of new devices on the market.","link":"https://www.mundoconectado.com.br/notebooks/airjet-mini-g3-notebooks-finos-sem-ventoinhas-ces-2027/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Reuters","pais":"United States","titulo":"US and Israel strike Iran in major escalation of 10-month war","resumo":"The United States and Israel carried out coordinated strikes against targets in Iran, representing a significant escalation in the ten-month military conflict. The military action generates intense global geopolitical tension and raises concerns over stability in the Middle East. International markets and analysts are closely monitoring developments and the economic and diplomatic impacts of this confrontation.","link":"https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/","categoria":"GEOPOLITICS","lang":"en"},{"fonte":"Science et vie","pais":"France","titulo":"In 2012, a new insect species was described thanks to an amateur photograph published on Flickr","resumo":"In 2012, the discovery of the green lacewing species Semachrysa jade marked an unprecedented feat for modern science by being initially identified through a photograph shared on Flickr. An amateur photographer captured the insect in Malaysia and posted the image online, catching the attention of an entomologist. Following the collection of a physical specimen for confirmation, the species was formally described and cataloged. The case highlighted the fundamental role of citizen science and social networks in identifying new biodiversity worldwide.","link":"https://www.science-et-vie.com/nature-et-environnement/animaux/2012-nouvelle-espece-insecte-a-ete-decrite-grace-a-la-photo-dun-amateur-publiee-sur-flickr-264421.html","categoria":"SCIENCE","lang":"en"},{"fonte":"The Guardian","pais":"England","titulo":"Second-hand electronics markets surged in 2026 as device prices spiked","resumo":"In 2026, the second-hand electronics market recorded explosive growth driven by the sharp rise in the prices of new devices. Consumers worldwide began seeking more affordable alternatives to upgrade their smartphones, computers, and other gadgets. This movement strengthened the circular economy and forced major manufacturers to revise their resale and support strategies to keep pace with new consumer behavior.","link":"https://www.theguardian.com/technology/2027/jan/01/used-smartphones-secondhand-electronics","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Industry Talks","pais":"Spain","titulo":"Industrial membranes and reverse osmosis: the technology enabling water reuse and reduced industrial consumption","resumo":"The application of industrial membranes and reverse osmosis systems is revolutionizing water management in the manufacturing sector. This technology enables advanced wastewater purification, ensuring water reuse in high-demand processes. In addition to drastically decreasing natural resource consumption, the measure reduces companies' operational costs. The positive environmental impact positions this innovation as an essential element for industrial sustainability in the coming years.","link":"https://industrytalks.es/membranas-industriales-y-osmosis-inversa-la-tecnologia-que-permite-reutilizar-el-agua-y-reducir-el-consumo-industrial/","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"Yahoo!ニュース","pais":"Japan","titulo":"Local expectations for Ikanago recovery: breeding technology agreement between Akashiura Fisheries Cooperative and Kawasaki Heavy Industries. The initiative takes place around Akashi Port.","resumo":"The local fishing cooperative has joined forces with Kawasaki Heavy Industries to develop breeding and recovery technologies for the ikanago fish species. The project aims to revitalize the fishing economy in the region around Akashi Port. The initiative represents an innovative fusion of marine biology and modern industrial engineering.","link":"https://news.yahoo.co.jp/articles/9817dfa5507ca610655d2dfb00ad67f8a454bdc3","categoria":"SCIENCE","lang":"en"},{"fonte":"证券之星","pais":"China","titulo":"Xiaohongshu science content creators participate in Chinese Academy of Sciences New Year speech","resumo":"Three popular creators from the Xiaohongshu platform attended the Chinese Academy of Sciences year-end scientific event for 2027. The initiative highlights the growing importance of science communication on social media and young audience engagement with technology topics. The event reinforces the bridge between the academic community and new generations through innovative digital formats.","link":"https://finance.stockstar.com/SS2027010200001501.shtml","categoria":"SCIENCE","lang":"en"},{"fonte":"The Hans India","pais":"India","titulo":"India International Science Festival 2026 to explore emerging opportunities","resumo":"The event aims to bring together scientists, researchers, and enthusiasts to debate the innovations that will shape the country's future. The initiative seeks to encourage technological development and scientific cooperation in strategic sectors. The festival will serve as a crucial platform to highlight India's progress on the global research stage.","link":"https://www.thehansindia.com/business/india-international-science-festival-2026-to-explore-emerging-opportunities-1158646","categoria":"SCIENCE","lang":"en"},{"fonte":"Público","pais":"Portugal","titulo":"New artificial intelligence tool detects hidden inflammation associated with heart attack risk","resumo":"A new artificial intelligence-based tool has been developed to identify hidden inflammation in the body that may indicate elevated heart attack risks. The technology promises to revolutionize preventive cardiology by enabling earlier and more precise diagnoses. Consequently, physicians will be able to intervene before severe cardiovascular events occur in patients.","link":"https://www.publico.pt/2027/01/01/ciencia/noticia/nova-ferramenta-ia-detecta-inflamacao-oculta-associada-risco-ataque-cardiaco-2199806","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Repórter MT","pais":"Brazil","titulo":"Government invests R$ 6.8 million in technology to unlock cell phones and access iPhone data","resumo":"The federal government has allocated R$ 6.8 million to acquire advanced digital forensics tools. The goal is to equip security agencies in data extraction and the unlocking of mobile devices such as iPhones. The measure seeks to strengthen criminal investigations and combat organized crime with technological assistance.","link":"https://www.reportermt.com.br/noticias/governo-investe-r-68-milhoes-em-tecnologia-para-desbloquear-celulares-e-acessar-dados-de-iphones","categoria":"DIGITAL SECURITY","lang":"en"},{"fonte":"OrangeSlices AI","pais":"United States","titulo":"FedTec Reply and Prudent Technology JV wins $11M Marine Corps contract","resumo":"The joint venture formed by FedTec Reply and Prudent Technology beat out 11 competitors to secure an $11 million contract. The project will provide support for the MCRTAMS system of the US Marine Corps Education and Command Training. The achievement reinforces the companies' presence in the military technology and government defense sector.","link":"https://orangeslices.ai/fedtec-reply-and-prudent-technology-jv-beats-out-11-to-win-11m-marine-corps-tecom-mcrtams-task/","categoria":"MILITARY TECHNOLOGY","lang":"en"},{"fonte":"tv5monde","pais":"France","titulo":"Michelin IT systems hit by cyberattack","resumo":"Tire manufacturing giant Michelin has confirmed it was the victim of a severe cyberattack that affected part of its global IT systems. The company's IT and digital security teams were promptly deployed to contain the incident and isolate the affected network. To date, investigations are underway to assess the total impact and verify whether confidential data was leaked. The company continues working on the secure restoration of its computer operations.","link":"https://information.tv5monde.com/economie/les-systemes-informatiques-de-michelin-touches-par-une-cyberattaque-2850959","categoria":"CYBERSECURITY","lang":"en"},{"fonte":"Noroeste Madrid","pais":"Spain","titulo":"European science G6 makes an appeal to protect astronomical research against satellite mega-constellations","resumo":"Leading European scientific institutions, gathered in the G6 group, have issued a warning regarding the dangers of the uncontrolled advance of commercial satellites in low Earth orbit. Light pollution and radio interference generated by these mega-constellations threaten to render vital astronomical observations unfeasible. Researchers are demanding stricter international regulations to preserve the observation of the universe. The initiative seeks to balance the advancement of global connectivity with the preservation of essential space science.","link":"https://www.noroestemadrid.com/2027/01/el-g6-de-la-ciencia-europea-hace-un-llamamiento-para-proteger-la-investigacion-astronomica-frente-a-las-megaconstelaciones-de-satelites/","categoria":"SCIENCE","lang":"en"},{"fonte":"中日BIZナビ","pais":"Japan","titulo":"Aichi technology 'to thrive on aging and decarbonization': Jacques Attali's recommendations made freely available by the prefecture.","resumo":"Renowned thinker Jacques Attali presented strategic proposals for Aichi Prefecture to utilize its technological base in combating the challenges of population aging and decarbonization. The prefectural government has made the report's content available completely free of charge to the public. The measure aims to inspire new sustainable industries and solutions focused on longevity.","link":"https://biz.chunichi.co.jp/news/article/10/135414/36/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Bloomberg Línea","pais":"China","titulo":"Electric trucks: the battery-swapping technology China is pushing globally","resumo":"China is leading the global expansion of fast battery-swapping technology aimed at the heavy electric truck sector. This innovation aims to solve traditional bottlenecks of recharge time and range in large-scale road logistics. Experts point out that the measure strengthens the competitiveness of Chinese industry and accelerates the decarbonization of freight transportation worldwide.","link":"https://www.bloomberglinea.com/tecnologia/innovacion/camiones-electricos-la-tecnologia-de-intercambio-de-baterias-que-china-impulsa-y-busca-expandir-a-todo-el-mundo/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"The Indian Express","pais":"India","titulo":"Can WhatsApp read your chats? Here is what a new study found","resumo":"A new research analyzed the privacy and encryption protocols of the world's most popular messaging app. The study sheds light on how user data is processed and what the real limits of digital security are on the platform. The revelation sparks important debates about personal data protection and user trust in current technology.","link":"https://indianexpress.com/article/technology/can-whatsapp-read-your-chats-11030272/","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"LUSA","pais":"Portugal","titulo":"University of Coimbra autism technology to be tested in European clinical trial","resumo":"Developed in Portugal, an innovative technology aimed at reducing sensory distress in adults with autism is advancing to a new phase. The project will be tested in a major European clinical trial to validate its efficacy. The initiative highlights the national scientific capability in developing inclusive solutions with social impact.","link":"https://sapo.pt/artigo/tecnologia-desenvolvida-pela-universidade-de-coimbra-para-reduzir-o-sofrimento-sensorial-de-adultos-com-autismo-vai-ser-testada-em-ensaio-clinico-europeu-6b379efe4ecad1b7e52d2cb3","categoria":"SCIENCE","lang":"en"},{"fonte":"Portal Lago Sul","pais":"Brazil","titulo":"AI and technology boost the job market and are expected to create 217 million jobs by 2032","resumo":"The digital transformation driven by artificial intelligence is reshaping the global labor market. A study points to the potential creation of 217 million new jobs focused on technological skills over the coming years. This shift demands massive professional reskilling to meet the demands of emerging new industries.","link":"https://lagosul.com.br/ia-e-tecnologia-impulsionam-mercado-de-trabalho-e-devem-criar-217-milhoes-de-novas-vagas-ate-2032/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"cadernomercado.com.br","pais":"United States","titulo":"Artificial intelligence spending to drive five big tech companies past the S\u0026P 500","resumo":"Massive investments in artificial intelligence infrastructure and development are driving the financial growth of the world's five largest technology companies. Estimates indicate that the returns generated by these solutions will cause the performance of these corporations to surpass the S\u0026P 500 index. The scenario highlights AI's central role as the main economic and innovation engine of the current corporate market.","link":"https://cadernomercado.com.br/tecnologia-e-inovacao/gastos-com-ia-devem-fazer-cinco-big-techs-superarem-o-restante-do-sp-500/","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"El Cierre Digital","pais":"Spain","titulo":"What awaits the global economy in 2027: The risk of an AI bubble and Hernández de Cos joining the ECB","resumo":"Economic analysts warn of potential financial turbulence by 2027 stemming from massive investments in the artificial intelligence sector. High infrastructure costs and uncertainty regarding financial returns raise fears of a speculative bubble in the tech market. Simultaneously, operational changes at the European Central Bank promise to shape monetary policies in the face of this unstable scenario. The alignment between financial regulation and technological innovation will be decisive in mitigating global risks.","link":"https://elcierredigital.com/economia/que-le-espera-economia-2027-cuba-riesgo-burbuja-ia-llegada-hernandez-de-cos-bce","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"Quantum Zeitgeist","pais":"Japan","titulo":"Japan's Okinawa Institute of Science and Technology links gravity to the SYK model","resumo":"Researchers at the prestigious Okinawa Institute of Science and Technology have achieved a major milestone by connecting the force of gravity to the theoretical SYK model. The study offers new perspectives for understanding quantum gravity and black holes. The discovery strengthens Japan's position at the forefront of theoretical physics and global scientific research.","link":"https://quantumzeitgeist.com/okinawa-institute-science-technology-links-gravity-syk/","categoria":"SCIENCE","lang":"en"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Nonagenarian academic Wang Pinxian's grand plan to upgrade Earth system science","resumo":"At ninety years old, renowned Chinese academic Wang Pinxian has proposed an ambitious project to revolutionize and upgrade Earth system studies. The initiative seeks to integrate different scientific disciplines to better understand the planet's complex global interactions. The plan reflects China's ongoing commitment to fostering cutting-edge research led by highly renowned senior scientists.","link":"https://www.thepaper.cn/newsDetail_forward_34838071","categoria":"SCIENCE","lang":"en"},{"fonte":"Moneycontrol.com","pais":"India","titulo":"RBI to hire artificial intelligence, cybersecurity, and technology chiefs amid rising cyber threats to banks","resumo":"India's central bank has decided to drastically reinforce its digital infrastructure to combat the growth of cybercrime in the financial sector. The measure includes hiring top specialists focused on artificial intelligence and information security. With this strategy, the institution aims to protect the national banking system against increasingly sophisticated attacks.","link":"https://www.moneycontrol.com/banking/rbi-to-hire-ai-cybersecurity-and-technology-chiefs-amid-rising-cyber-threats-to-banks-article-14115124.html","categoria":"SECURITY","lang":"en"},{"fonte":"Forbes Portugal","pais":"Portugal","titulo":"Taiwan forecasts 13.6% growth in 2026 driven by global demand for AI technology","resumo":"Taiwan's economy is projecting expressive growth driven primarily by the worldwide artificial intelligence boom. High demand for semiconductors and advanced technological solutions consolidates the country as a central piece in the global supply chain. This scenario reflects the strong expansion of the tech sector and its direct impact on the international economy.","link":"https://www.forbespt.com/taiwan-devera-crescer-136-em-2026-procura-de-tecnologia-de-ia-e-o-motor-de-crescimento/","categoria":"TRENDS","lang":"en"},{"fonte":"TI INSIDE Online","pais":"Brazil","titulo":"MadeiraMadeira structures tech infrastructure to scale AI and accelerate experimentation","resumo":"The furniture retail giant has modernized its data architecture to support advanced AI models. The new infrastructure allows for optimized logistics processes, personalized customer experiences, and accelerated testing. The initiative positions the company as a benchmark in the practical use of artificial intelligence in Brazilian e-commerce.","link":"https://tiinside.com.br/01/01/2027/madeiramadeira-estrutura-infraestrutura-de-tecnologia-para-escalar-ia-e-acelerar-experimentacao/","categoria":"INNOVATION","lang":"en"},{"fonte":"TV Sim Brasil","pais":"United States","titulo":"Hakeem Jeffries, future US House leader, calls for AI pause","resumo":"Democratic leader Hakeem Jeffries publicly advocated for a slowdown in the pace of advancement and deployment of artificial intelligence in the United States. The statement reflects lawmakers' growing concern regarding socioeconomic impacts and security risks associated with unregulated technology. The political debate over the ethical limits of AI is gaining traction in the US Congress.","link":"https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdllXRENYNmtra09LWTZLb3Q4RXRFbnlZaUczS0Q0ZXFlX2lwclFPTTJzLUx1UGtCZngtcmhCMFFzc2taNDBsN1p6ajRFLVFJLUp2QUw2emV6cUE1b2JRc3NhNndsZEt2MUh0NjFEc3ZzZHlMcGwxaW9GMl81eWcwcG52NmJtWlBtMUxiT0wybVRIeldXMTZlcGVGUFlmaHBsejAzQm50eFhYMzI5cjNmTk9UOWJ3UlNO?oc=5","categoria":"POLITICS","lang":"en"},{"fonte":"El Mundo","pais":"Spain","titulo":"Charlotte Eisner (Bolt): \"Autonomous car technology is ready, and the situation would improve with a single regulation in Europe\"","resumo":"The Bolt executive states that autonomous driving systems have already reached the technical maturity required for large-scale commercial deployment. However, regulatory fragmentation among European countries emerges as the main obstacle to the service's expansion. The creation of standardized community legislation would accelerate the adoption of autonomous fleets and increase road safety in the region. This standardization is seen as a critical step to position Europe at the forefront of smart mobility.","link":"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOU1xUHlSVDYxU2tKeEtEbl9CT2F1WlRfQTI0U2VKcmV3OUdIYllkdFZuQ3hHLU1vZXkxZDdaZEZOZmhpNzFNMS1vcjJHV21yQVFWSUF4TkNjXzZsejhaZ1hpMmh1b3ZINFhHWTVqbGhqclRjdjRYTVdBUXQ2UmpLN1A2X3J5NmlN0gGIAUFVX3lxTE5tWmJmNkZPTFpnMjFDa3RCVHNnc0t4SHktbEpKQTB4Wk1GX05lN296QjJ5VXE4ejc1RHAtbkpNeFRxSVFQMTZFblYyYUlrMmEyNWhPdXFDcVFKVTdGRGRaQTNKUW9xYkQycnZNS3ZXb19LeDkydUNjRlNpdDVLZERKU0RWZGxycmc?oc=5","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"北京日报","pais":"China","titulo":"Can old cell phone data really be erased? New mandatory national standard clarifies","resumo":"A new mandatory national standard has been established in China to guarantee the definitive deletion of personal data on used smartphones. The measure arises to protect consumer privacy in the electronics resale market, which moves billions annually. With rigorous technical guidelines, the regulation brings more security and transparency to the commercialization of second-hand mobile devices.","link":"https://mobile.bjd.com.cn/pages/article/detail?id=s6b3872b3e4b054cd15d0fb23\u0026columnId=5b16573ae4b02a9fe2d558f9","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"SAPO Mag","pais":"Portugal","titulo":"New Renault plug-in hybrid SUV with Geely technology may be launched in Europe","resumo":"The European automotive market awaits the possible arrival of the brand's new plug-in hybrid SUV, which will feature advanced technologies developed in partnership with Geely. The model promises to combine energy efficiency, greater driving range, and digital innovation to attract demanding consumers. The initiative reinforces the trend of strategic collaborations between global automakers for the future of mobility.","link":"https://sapo.pt/artigo/renault-filante-podera-chegar-a-europa-como-suv-phev-com-tecnologia-da-geely-6b3779658a37cc8e25f438d4","categoria":"MARKET","lang":"en"},{"fonte":"Times Brasil | CNBC","pais":"Brazil","titulo":"iPhone 20 may use technology produced by Samsung","resumo":"Rumors and supply chain reports indicate a strategic rapprochement between Apple and Samsung. The South Korean giant may supply essential components and advanced displays for future generations of Apple's smartphones. The partnership reinforces the mutual dependence between the two global leaders in the race for mobile innovation.","link":"https://news.google.com/rss/articles/CBMisgFBVV95cUxPRnlNWGFYcEplS1lLMFFudTR0dUkwU0llQnR1ci1PY1JPLWNWSW1DWEllRjJhRTRWMWI0TlpMeG5USFV1TXJBMDVWQURJdXNkM2NoRXVZcGxIdzJQYzBGRWJqTW5jcUlwenNqTGxvQXR2ZEZRS3Z4cVhuekhORW5oeV9SU1c1empjQzJ0R3dEbFk4amJLN0dYaTlLWGRMNFZRTjFmcFJlNmRYQU05MjNuVDV3?oc=5","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"Phys.org","pais":"United States","titulo":"New imaging technology identifies genes that shape soybean roots","resumo":"Researchers have developed an innovative imaging technology system capable of mapping the genetic structure responsible for soybean root growth. The discovery enables the development of crops that are more drought-resistant and have greater efficiency in nutrient absorption. This scientific advancement promises to revolutionize agricultural biotechnology and increase sustainable productivity in the field.","link":"https://phys.org/news/2026-12-imaging-technology-genes-soybean-roots.html","categoria":"SCIENCE","lang":"en"},{"fonte":"elDiario.es","pais":"Spain","titulo":"AI leaves its comfort zone: Financial market euphoria gives way to risk over its billion-dollar bill","resumo":"The initial enthusiasm of the capital markets for generative AI is being confronted by high operating and infrastructure costs. Investors are beginning to question the real profitability of projects in the face of billion-dollar expenses for data centers and state-of-the-art processors. This adjustment in expectations is forcing technology companies to demonstrate tangible commercial value beyond promises. The transition represents a phase of rigorous maturation for the global technology ecosystem.","link":"https://www.eldiario.es/economia/ia-abandona-espacio-confort-euforia-bursatil-cede-paso-riesgo-factura-billonaria_129_13762465.html","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Can Xerox and Kodak make a comeback? Why retro technology is surging in the age of artificial intelligence","resumo":"Classic brands like Xerox and Kodak are experiencing an unexpected resurgence in public interest during the age of artificial intelligence. The phenomenon reflects a trend of valuing analog and retro technologies in an increasingly digitalized world. Analysts point out that this search for nostalgia and tangibility contrasts with the fast-paced nature of modern automation.","link":"https://www.thepaper.cn/newsDetail_forward_34827928","categoria":"TRENDING","lang":"en"},{"fonte":"IT Forum","pais":"Brazil","titulo":"Corporate technology trends for 2027: What will guide the sector","resumo":"IT sector specialists have mapped out the main technological forces that will shape companies through 2027. Topics such as autonomous artificial intelligence, digital biosecurity, and sustainable computing are leading corporate priorities. Advance planning for these trends promises to ensure competitive advantage and operational resilience for organizations.","link":"https://itforum.com.br/governanca-ia-tendencias-2027/","categoria":"TRENDS","lang":"en"},{"fonte":"Axios","pais":"United States","titulo":"2027 AI outlook will dictate the direction of the entire economy","resumo":"Analysts point out that projections for artificial intelligence in 2027 will be inextricably linked to global economic health. The deep integration of machine learning across various industrial sectors will redefine productivity and current business models. As a result, technological advancement is moving from a niche to the fundamental indicator of macroeconomic growth.","link":"https://www.axios.com/2027/01/01/ai-economy-2027-outlook","categoria":"TRENDS","lang":"en"},{"fonte":"OkDiario","pais":"Spain","titulo":"Autonomous taxis and swappable batteries, the technology awaiting us in 2027","resumo":"The transportation sector is heading toward a profound transformation with the consolidation of driverless vehicles and new fast-charging models. Swappable battery technology promises to eliminate waiting times at charging stations, making continuous commercial fleets viable. These innovations are expected to redefine urban mobility in major global metropolises by 2027. The combined advancement will bring greater energy efficiency and reduced operating costs for public and private transportation.","link":"https://okdiario.com/tecnologia/tecnologia-2027-lanzamientos-esperados-retos-21500813","categoria":"INNOVATION","lang":"en"},{"fonte":"ThePaper.cn","pais":"China","titulo":"Economic Daily: External encirclement fails to stop China's chip advancement and barrier breaking","resumo":"The official economic newspaper highlighted that international restrictions and technological encirclement have not been able to halt the progress of Chinese semiconductors. The local industry has demonstrated impressive resilience by achieving successive innovations and gradually replacing foreign components. The scenario highlights the strengthening of China's self-sufficiency in the critical chips and high-tech sector.","link":"https://www.thepaper.cn/newsDetail_forward_34837412","categoria":"TECHNOLOGY","lang":"en"},{"fonte":"maringaatual.com.br","pais":"Brazil","titulo":"Paraná consolidates legacy in science and expands access to state universities","resumo":"The state of Paraná is reaffirming its prominent position on the national scientific scene through new investments. The expansion of openings and research incentive programs in state universities strengthens academic training. The initiative aims to boost regional technological development and the production of cutting-edge scientific knowledge.","link":"https://maringaatual.com.br/noticia/3090966/parana-consolida-legado-na-ciencia-e-amplia-acesso-as-universidades-estaduais","categoria":"SCIENCE","lang":"en"},{"fonte":"Xataka","pais":"Spain","titulo":"China already has its major AI law on the table: 81 articles to control a strategic technology","resumo":"The Chinese government has presented a comprehensive legislative draft composed of 81 articles to regulate the development and use of artificial intelligence. The text focuses on state control over data, national security, and ethical guidelines applied to advanced algorithms. The measure seeks to consolidate the country's technological leadership while imposing strict limits on companies in the sector. The impact of this legislation could influence global AI regulatory standards in the coming years.","link":"https://www.xataka.com/robotica-e-ia/china-tiene-mesa-su-gran-ley-ia-81-articulos-para-controlar-tecnologia-estrategica","categoria":"ARTIFICIAL INTELLIGENCE","lang":"en"},{"fonte":"O GLOBO","pais":"China","titulo":"BYD sales outside China exceed 1.8 million units for the first time","resumo":"Chinese automaker BYD has reached a historic milestone by surpassing 1.8 million vehicles sold in the international market in a single period. This expressive growth consolidates the brand's global expansion and the preference for its electric and hybrid vehicles in various regions. The result reinforces China's leadership in the green transformation of the automotive industry globally.","link":"https://oglobo.globo.com/economia/noticia/2027/01/01/vendas-da-byd-fora-da-china-ultrapassam-18-milhao-de-unidades-pela-primeira-vez.ghtml","categoria":"MARKET","lang":"en"},{"fonte":"Valor Econômico","pais":"Brazil","titulo":"2027 Innovation calendar: see the main technology and business events","resumo":"The technology and business sector is already planning the main global meetings and conferences scheduled for 2027. The calendar brings together major innovation fairs, artificial intelligence forums, and startup ecosystems. These events are fundamental for boosting networking, attracting investments, and presenting disruptive technologies.","link":"https://valor.globo.com/inovacao/noticia/2027/01/01/calendario-da-inovacao-2027-veja-quais-sao-os-principais-eventos-de-tecnologia-e-negocios-deste-ano.ghtml","categoria":"EVENTS","lang":"en"},{"fonte":"Comunica GVA","pais":"Spain","titulo":"Ivace+i Innovación funds pioneering technology research to recover leather from used bags and shoes","resumo":"An initiative funded in Spain is developing an innovative technological process capable of recycling and regenerating post-consumer leather materials. The project aims to transform discarded bag and footwear waste into high-quality raw material for new industries. The solution addresses circular economy challenges by reducing the ecological footprint of the fashion and manufacturing sector. The advancement strengthens applied research in biotechnology and material sustainability.","link":"https://comunica.gva.es/va/detalle?id=419053970\u0026site=373432074","categoria":"SUSTAINABILITY","lang":"en"},{"fonte":"中国科技网","pais":"China","titulo":"Key technology for China's high-parameter neutral beam ion source achieves major breakthrough","resumo":"Chinese scientists have announced a crucial technological breakthrough in the development of domestically manufactured high-parameter neutral beam ion sources. This achievement represents a fundamental step forward for advanced research in plasma physics and controlled fusion energy. The success consolidates the country's capability to master highly complex components for the scientific infrastructure of the future.","link":"https://www.stdaily.com/web/gdxw/2027-01/01/content_639721.html","categoria":"SCIENCE","lang":"en"}];
+
+  const searchInput = document.getElementById('search');
+  const langSelect = document.getElementById('lang');
+  const countrySelect = document.getElementById('country');
+  const categorySelect = document.getElementById('category');
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const clearBtn = document.getElementById('clear-filters');
+
+  // Escapa texto inserido em templates HTML. Links passam por validação adicional.
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(value) {
+    try {
+      const parsed = new URL(String(value || ''));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '#';
+    } catch {
+      return '#';
+    }
+  }
+
+  function populateSelects() {
+    const lang = langSelect.value;
+    const currentData = data.filter(d => d.lang === lang);
+
+    const countries = [...new Set(currentData.map(d => d.pais))].filter(Boolean).sort();
+    const categories = [...new Set(currentData.map(d => d.categoria))].filter(Boolean).sort();
+
+    const currentCountry = countrySelect.value;
+    const currentCategory = categorySelect.value;
+
+    countrySelect.innerHTML = '<option value="all">Todos / All</option>';
+    categorySelect.innerHTML = '<option value="all">Todas / All</option>';
+
+    countries.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      countrySelect.appendChild(opt);
+    });
+
+    categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+
+    if (currentCountry !== 'all' && countries.includes(currentCountry)) {
+      countrySelect.value = currentCountry;
+    }
+    if (currentCategory !== 'all' && categories.includes(currentCategory)) {
+      categorySelect.value = currentCategory;
+    }
+  }
+
+  function render(items) {
+    countEl.textContent = `${items.length} notícia${items.length !== 1 ? 's' : ''}`;
+    
+    grid.innerHTML = items.map(item => {
+      const readMoreTxt = item.lang === 'pt' ? 'Ler mais' : 'Read more';
+      
+      const bulletList = (item.resumo || '').split('\n')
+        .filter(Boolean)
+        .map(line => `<li>${esc(line.replace(/^- /, ''))}</li>`)
+        .join('');
+
+      return `
+        <div class="news-card">
+          <div class="card-meta">
+            <span class="category">${esc(item.categoria) || 'Geral'}</span>
+            <span class="country">${esc(item.pais) || 'Global'}</span>
+          </div>
+          <h3 class="card-title">${esc(item.titulo)}</h3>
+          <div class="card-summary">
+            <ul>${bulletList}</ul>
+          </div>
+          <div class="card-footer">
+            <a href="${esc(safeHttpUrl(item.link))}" target="_blank" rel="noopener noreferrer" class="read-more">
+              ${readMoreTxt} &rarr;
+            </a>
+            <span class="source">${esc(item.fonte)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterData() {
+    const query = searchInput.value.toLowerCase();
+    const lang = langSelect.value;
+    const country = countrySelect.value;
+    const category = categorySelect.value;
+
+    const filtered = data.filter(item => {
+      const matchLang = item.lang === lang;
+      const matchCountry = country === 'all' || item.pais === country;
+      const matchCategory = category === 'all' || item.categoria === category;
+      const matchSearch = query === '' 
+        || (item.titulo || '').toLowerCase().includes(query)
+        || (item.resumo || '').toLowerCase().includes(query)
+        || (item.fonte || '').toLowerCase().includes(query);
+
+      return matchLang && matchCountry && matchCategory && matchSearch;
+    });
+
+    render(filtered);
+  }
+
+  // Binds
+  searchInput.addEventListener('input', filterData);
+  langSelect.addEventListener('change', () => {
+    populateSelects();
+    filterData();
+  });
+  countrySelect.addEventListener('change', filterData);
+  categorySelect.addEventListener('change', filterData);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    countrySelect.value = 'all';
+    categorySelect.value = 'all';
+    filterData();
+  });
+
+  // Initialization
+  populateSelects();
+  filterData(); // trigger first render
+
+  // Contagem anônima de visualizações. Nenhum cookie, credencial ou conteúdo
+  // da página é enviado; a CSP permite somente este endpoint de analytics.
+  (function trackDashboardView() {
+    try {
+      const pageKey = location.pathname.split('/').pop()?.replace(/.html$/, '') || '';
+      if (!pageKey.startsWith('Dashboard-Monitoramento-')) return;
+
+      fetch('https://abacus.jasoncameron.dev/hit/tap-intl-monitor/' + encodeURIComponent(pageKey), {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }).catch(function() {
+        // Analytics nunca deve impedir o uso do dashboard.
+      });
+    } catch (_error) {
+      // Analytics nunca deve impedir o uso do dashboard.
+    }
+  })();
+</script>
+</body>
+</html>
